@@ -18,7 +18,7 @@ pub struct DecodedText {
 }
 
 /// Failure to decode subtitle bytes.
-#[derive(Debug, Error, Clone, PartialEq, Eq)]
+#[derive(Debug, Error, Clone, Copy, PartialEq, Eq)]
 pub enum DecodeError {
     /// A UTF-16 stream had an odd number of bytes.
     #[error("UTF-16 input has an odd byte length")]
@@ -66,7 +66,7 @@ pub fn decode_subtitle(bytes: &[u8]) -> Result<DecodedText, DecodeError> {
     }
 
     let mut detector = EncodingDetector::new(Iso2022JpDetection::Deny);
-    detector.feed(bytes, true);
+    let _ = detector.feed(bytes, true);
     let encoding: &'static encoding_rs::Encoding = detector.guess(None, Utf8Detection::Deny);
     let (decoded, _, had_errors) = encoding.decode(bytes);
     if had_errors {

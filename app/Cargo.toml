@@ -43,6 +43,9 @@ unfulfilled_lint_expectations = "deny"
 rust_2018_idioms = { level = "deny", priority = -1 }
 variant_size_differences = "deny"
 unused_crate_dependencies = "deny"
+unused_results = "deny"
+missing_debug_implementations = "deny"
+missing_copy_implementations = "deny"
 
 [lints.clippy]
 all = "deny"

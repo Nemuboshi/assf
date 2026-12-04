@@ -63,6 +63,17 @@ pub struct PlatformProvider {
     family_cache: RefCell<HashMap<String, Rc<Vec<KitHandle>>>>,
 }
 
+impl std::fmt::Debug for PlatformProvider {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("PlatformProvider")
+            .field("label", &platform_label())
+            .field("families", &self.faces)
+            .field("cache", &self.cache)
+            .finish_non_exhaustive()
+    }
+}
+
 impl PlatformProvider {
     /// Opens the native system font collection.
     ///
@@ -279,7 +290,8 @@ impl PlatformProvider {
             .select_family_by_name(family)
             .map_or_else(|_| Vec::new(), |family| family.fonts().to_vec());
         let handles = Rc::new(handles);
-        self.family_cache
+        let _ = self
+            .family_cache
             .borrow_mut()
             .insert(family.to_owned(), Rc::clone(&handles));
         handles.as_ref().clone()

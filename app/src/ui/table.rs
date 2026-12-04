@@ -230,9 +230,9 @@ fn table_row(
                         .hover(move |style| style.bg(theme.get().inset))
                         .on_press(move || {
                             if let Some(path) = path.clone() {
-                                spawn(async move {
+                                drop(spawn(async move {
                                     let _ = set_clipboard(path).await;
-                                });
+                                }));
                             }
                         })
                         .child(icon(icon::COPY, 14.0, theme.get().text_muted))

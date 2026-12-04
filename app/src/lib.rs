@@ -16,5 +16,5 @@ use nsh_core::prelude::*;
 /// The app's UI set (`nsh.json` `"rust"`): what a TSX entry may import.
 #[native_module("assf/native")]
 fn native(registry: &mut Registry) {
-    registry.register::<App>();
+    let _ = registry.register::<App>();
 }

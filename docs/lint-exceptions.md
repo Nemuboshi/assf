@@ -32,6 +32,24 @@ panels, and each carries a reason in the source:
 No other exception is approved. Any new exception needs a reason here and in the
 attribute, plus review by the leader.
 
+## Newly denied lints
+
+`unused_results`, `missing_debug_implementations` and
+`missing_copy_implementations` are denied crate-wide in `app/Cargo.toml`; no
+allowance exists for them.
+
+- `unused_results`: every discarded value is spelled out. Cache inserts and set
+  mutations use `let _ = ...` because the returned previous value is `Copy` or a
+  reference; `spawn`/`set_timeout` handles use `drop(...)` because `Spawned<T>`
+  is an owned future that `let _ =` would not release.
+- `missing_debug_implementations`: `FaceCache`, `PlatformProvider`,
+  `ProviderSet`, `PackUi` and `Ui` carry hand-written `Debug` impls in the
+  `SystemFontProvider` style, because their fields are nsh `Signal`/`Memo` or
+  font-kit handles that do not implement `Debug`. Each prints counts and flags
+  through `finish_non_exhaustive`, never font bytes or paths.
+- `missing_copy_implementations`: `DecodeError` derives `Copy`; it is a plain
+  data enum whose only field is a `&'static str`.
+
 ## Windows FFI boundary
 
 `app/gdi-font` is a separate, Windows-only crate with

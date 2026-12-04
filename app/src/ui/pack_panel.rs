@@ -57,6 +57,18 @@ pub(super) struct PackUi {
     progress: Signal<String>,
 }
 
+impl std::fmt::Debug for PackUi {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("PackUi")
+            .field("open", &self.open.get())
+            .field("stage", &self.stage.get())
+            .field("mode", &self.mode.get())
+            .field("fonts", &self.fonts.get().len())
+            .finish_non_exhaustive()
+    }
+}
+
 impl PackUi {
     /// Creates the pack signals.
     pub(super) fn new() -> Self {
@@ -150,7 +162,7 @@ impl PackUi {
         let key = key.to_owned();
         self.selected.update(|selected| {
             if !selected.remove(&key) {
-                selected.insert(key);
+                let _ = selected.insert(key);
             }
         });
     }
@@ -177,9 +189,9 @@ impl PackUi {
                 if matches!(font.source, PackSource::Embedded { .. }) {
                     let key = font.source.key();
                     if include {
-                        selected.insert(key);
+                        let _ = selected.insert(key);
                     } else {
-                        selected.remove(&key);
+                        let _ = selected.remove(&key);
                     }
                 }
             }
@@ -196,7 +208,7 @@ impl PackUi {
         match mode {
             PackMode::Copy => {
                 let picked = pick_paths(OpenDialog::folders());
-                spawn(async move {
+                drop(spawn(async move {
                     match picked.await {
                         Ok(Some(paths)) => {
                             if let Some(path) = paths.first() {
@@ -206,7 +218,7 @@ impl PackUi {
                         Ok(None) => {}
                         Err(error) => destination.set(format!("无法选择文件夹：{error}")),
                     }
-                });
+                }));
             }
             PackMode::Zip => {
                 let suggested = self
@@ -227,13 +239,13 @@ impl PackUi {
                         .filter(FileFilter::new("ZIP", ["zip"]))
                         .directory(directory),
                 );
-                spawn(async move {
+                drop(spawn(async move {
                     match picked.await {
                         Ok(Some(path)) => destination.set(path.display().to_string()),
                         Ok(None) => {}
                         Err(error) => destination.set(format!("无法选择保存位置：{error}")),
                     }
-                });
+                }));
             }
         }
     }
@@ -276,9 +288,9 @@ impl PackUi {
         status.set("正在打包…".to_owned());
         let pack = *self;
         let request = Arc::new(request);
-        set_timeout(Duration::from_millis(0), move || {
+        drop(set_timeout(Duration::from_millis(0), move || {
             pack.run(request.as_ref(), status);
-        });
+        }));
     }
 
     fn run(&self, request: &PackRequest, status: Signal<String>) {
@@ -318,12 +330,12 @@ impl PackUi {
             return;
         };
         let path = report.output;
-        spawn(async move {
+        drop(spawn(async move {
             match reveal_path(path).await {
                 Ok(()) => {}
                 Err(error) => status.set(format!("无法在文件夹中显示：{error}")),
             }
-        });
+        }));
     }
 }
 

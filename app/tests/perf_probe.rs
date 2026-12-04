@@ -235,7 +235,7 @@ fn report_reverse_lookup_timings() -> Result<(), Box<dyn std::error::Error>> {
     let registry_time = start.elapsed();
 
     let mut provider = ProviderSet::load()?;
-    provider.set_backend(nsh_app_assf::core::platform::Backend::Gdi);
+    let _ = provider.set_backend(nsh_app_assf::core::platform::Backend::Gdi);
     let start = Instant::now();
     let mut directwrite_found = 0_usize;
     for (requested, _) in &goldens {

@@ -49,7 +49,7 @@ impl NameProbe {
             return cached.clone();
         }
         let found = probe(names);
-        self.cache.borrow_mut().insert(key, found.clone());
+        let _ = self.cache.borrow_mut().insert(key, found.clone());
         found
     }
 }

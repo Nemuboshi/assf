@@ -98,6 +98,19 @@ pub struct Ui {
     pack: PackUi,
 }
 
+impl std::fmt::Debug for Ui {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("Ui")
+            .field("documents", &self.docs.get().len())
+            .field("active", &self.active.get())
+            .field("aggregate", &self.aggregate.get())
+            .field("dark", &self.dark.get())
+            .field("status", &self.status.get())
+            .finish_non_exhaustive()
+    }
+}
+
 impl Default for Ui {
     fn default() -> Self {
         Self::new()
@@ -235,7 +248,7 @@ impl Ui {
             }
             let cache = Rc::clone(&cache_for_preview);
             let generation = Rc::clone(&preview_generation);
-            spawn(async move {
+            drop(spawn(async move {
                 let bytes = std::fs::read(&path);
                 if generation.get() != token {
                     return;
@@ -243,14 +256,14 @@ impl Ui {
                 match bytes {
                     Ok(bytes) => match register_font(bytes).await {
                         Ok(family) => {
-                            cache.borrow_mut().insert(key, family.clone());
+                            let _ = cache.borrow_mut().insert(key, family.clone());
                             family_for_preview.set(family);
                         }
                         Err(error) => error_for_preview.set(error),
                     },
                     Err(error) => error_for_preview.set(error.to_string()),
                 }
-            });
+            }));
         });
         let status_text = "拖入 .ass / .ssa 开始检查".to_owned();
         let pack = PackUi::new();
@@ -306,8 +319,8 @@ impl Ui {
         #[cfg(not(debug_assertions))]
         let fixtures: Vec<PathBuf> = Vec::new();
         let ui = self.clone();
-        spawn(async move {
-            next_frame().await;
+        drop(spawn(async move {
+            let _ = next_frame().await;
             if !ui.ensure_provider() {
                 return;
             }
@@ -317,7 +330,7 @@ impl Ui {
             } else {
                 ui.import_paths(fixtures);
             }
-        });
+        }));
     }
 
     /// The responsive layout for the current native window.
@@ -916,13 +929,13 @@ impl Ui {
                 .multiple(true)
                 .filter(FileFilter::new("字幕", ["ass", "ssa"])),
         );
-        spawn(async move {
+        drop(spawn(async move {
             match picked.await {
                 Ok(Some(paths)) => ui.import_paths(paths),
                 Ok(None) => {}
                 Err(error) => ui.status.set(format!("无法打开文件对话框：{error}")),
             }
-        });
+        }));
     }
 
     fn ensure_provider(&self) -> bool {
@@ -1395,9 +1408,9 @@ fn inspector_body(
                                 let copy = copy.clone();
                                 move || {
                                     if let Some(path) = copy.clone() {
-                                        spawn(async move {
+                                        drop(spawn(async move {
                                             let _ = set_clipboard(path.display().to_string()).await;
-                                        });
+                                        }));
                                     }
                                 }
                             })

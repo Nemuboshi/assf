@@ -514,7 +514,8 @@ impl SystemFontProvider {
                 let mut missing = Vec::new();
                 for character in chars {
                     let present = face.glyph_index(*character).is_some();
-                    self.coverage_cache
+                    let _ = self
+                        .coverage_cache
                         .borrow_mut()
                         .insert((record.id, *character), present);
                     if !present {
@@ -633,7 +634,8 @@ impl SystemFontProvider {
                     .is_some()
             })
             .unwrap_or(false);
-        self.coverage_cache
+        let _ = self
+            .coverage_cache
             .borrow_mut()
             .insert((record.id, character), present);
         present

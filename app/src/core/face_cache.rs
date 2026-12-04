@@ -131,6 +131,16 @@ pub struct FaceCache {
     metas: RefCell<HashMap<FaceKey, FaceMeta>>,
 }
 
+impl std::fmt::Debug for FaceCache {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("FaceCache")
+            .field("files", &self.files.borrow().len())
+            .field("metas", &self.metas.borrow().len())
+            .finish_non_exhaustive()
+    }
+}
+
 impl FaceCache {
     /// An empty cache; nothing is read until asked.
     #[must_use]
@@ -147,7 +157,8 @@ impl FaceCache {
             return Some(Rc::clone(bytes));
         }
         let bytes = Rc::new(std::fs::read(path).ok()?);
-        self.files
+        let _ = self
+            .files
             .borrow_mut()
             .insert(path.to_path_buf(), Rc::clone(&bytes));
         Some(bytes)
@@ -187,7 +198,7 @@ impl FaceCache {
                 index,
             )
         })?;
-        self.metas.borrow_mut().insert(key, meta.clone());
+        let _ = self.metas.borrow_mut().insert(key, meta.clone());
         Some(meta)
     }
 }

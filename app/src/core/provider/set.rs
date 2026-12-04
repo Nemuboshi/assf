@@ -87,6 +87,17 @@ pub struct ProviderSet {
     gdi_available: bool,
 }
 
+impl std::fmt::Debug for ProviderSet {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("ProviderSet")
+            .field("backend", &self.backend)
+            .field("platform", &self.platform)
+            .field("fontdb", &self.fontdb)
+            .finish_non_exhaustive()
+    }
+}
+
 impl ProviderSet {
     /// Loads the native source and the portable fallback.
     ///
