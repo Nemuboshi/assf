@@ -28,10 +28,6 @@ panels, and each carries a reason in the source:
   closures own their strings. `doc_row` and `drop_zone` live in `ui::chrome`
   after the shell split; `inspector_body` stays in `ui::app`.
 
-- `clippy::too_many_lines` on `PlatformProvider::lookup` in `core::platform.rs`:
-  GDI lookup keeps selection, coverage, reverse lookup and status semantics in
-  one place; splitting it would duplicate the provider boundary.
-
 
 No other exception is approved. Any new exception needs a reason here and in the
 attribute, plus review by the leader.

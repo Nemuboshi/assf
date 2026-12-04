@@ -298,18 +298,7 @@ impl PlatformProvider {
         request: &StyleFontRequest,
         embedded: &[EmbeddedFont],
     ) -> LookupResult {
-        if let Some(mut result) = embedded_result(request, embedded) {
-            if !result.coverage.is_complete() {
-                let plan = fallback::plan(&result.face, request, &result.coverage.missing, self);
-                if !plan.fallbacks.is_empty() {
-                    result.reason = format!(
-                        "字幕内嵌字体；主字面缺 {} 个字，已由 {} 个回退字面补足",
-                        result.coverage.missing_count(),
-                        plan.fallbacks.len()
-                    );
-                }
-                result.glyph_plan = plan;
-            }
+        if let Some(result) = self.embedded_lookup(request, embedded) {
             return result;
         }
         let family = substituted_family(&request.family);
@@ -356,6 +345,28 @@ impl PlatformProvider {
             };
         }
         self.glyph_result(request, face, coverage)
+    }
+
+    /// The embedded-font result, with its own glyph plan, when the request
+    /// names an embedded face. Both backends start here.
+    fn embedded_lookup(
+        &self,
+        request: &StyleFontRequest,
+        embedded: &[EmbeddedFont],
+    ) -> Option<LookupResult> {
+        let mut result = embedded_result(request, embedded)?;
+        if !result.coverage.is_complete() {
+            let plan = fallback::plan(&result.face, request, &result.coverage.missing, self);
+            if !plan.fallbacks.is_empty() {
+                result.reason = format!(
+                    "字幕内嵌字体；主字面缺 {} 个字，已由 {} 个回退字面补足",
+                    result.coverage.missing_count(),
+                    plan.fallbacks.len()
+                );
+            }
+            result.glyph_plan = plan;
+        }
+        Some(result)
     }
 
     fn glyph_result(
@@ -665,23 +676,8 @@ impl PlatformProvider {
     }
 
     #[cfg(target_os = "windows")]
-    #[allow(
-        clippy::too_many_lines,
-        reason = "GDI lookup keeps selection, coverage, reverse lookup and status semantics in one place; splitting would duplicate the provider boundary"
-    )]
     fn lookup_gdi(&self, request: &StyleFontRequest, embedded: &[EmbeddedFont]) -> LookupResult {
-        if let Some(mut result) = embedded_result(request, embedded) {
-            if !result.coverage.is_complete() {
-                let plan = fallback::plan(&result.face, request, &result.coverage.missing, self);
-                if !plan.fallbacks.is_empty() {
-                    result.reason = format!(
-                        "字幕内嵌字体；主字面缺 {} 个字，已由 {} 个回退字面补足",
-                        result.coverage.missing_count(),
-                        plan.fallbacks.len()
-                    );
-                }
-                result.glyph_plan = plan;
-            }
+        if let Some(result) = self.embedded_lookup(request, embedded) {
             return result;
         }
         let charset = encoding_to_charset(request.encoding);
