@@ -151,6 +151,12 @@ struct ParsedMeta {
     italic: bool,
 }
 
+/// One face's metadata, path and collection index.
+type FaceMeta = (ParsedMeta, Option<PathBuf>, u32);
+
+/// A face file and its index inside a collection.
+type FaceKey = (PathBuf, u32);
+
 impl ParsedMeta {
     fn from_ttf(parsed: &ttf_parser::Face<'_>, fallback_family: &str) -> Self {
         let mut family = String::new();
@@ -240,6 +246,8 @@ pub struct PlatformProvider {
     faces: usize,
     file_cache: RefCell<HashMap<PathBuf, Rc<Vec<u8>>>>,
     name_cache: RefCell<HashMap<String, Option<gdi_font::probe::FontMatch>>>,
+    meta_cache: RefCell<HashMap<FaceKey, FaceMeta>>,
+    family_cache: RefCell<HashMap<String, Rc<Vec<KitHandle>>>>,
 }
 
 impl PlatformProvider {
@@ -268,6 +276,8 @@ impl PlatformProvider {
             faces: families,
             file_cache: RefCell::new(HashMap::new()),
             name_cache: RefCell::new(HashMap::new()),
+            meta_cache: RefCell::new(HashMap::new()),
+            family_cache: RefCell::new(HashMap::new()),
         })
     }
 
@@ -435,9 +445,21 @@ impl PlatformProvider {
     }
 
     fn family_handles(&self, family: &str) -> Vec<KitHandle> {
-        self.source
+        if let Some(cached) = self.family_cache.borrow().get(family) {
+            return cached.as_ref().clone();
+        }
+        // The family list is immutable for the process lifetime, and the
+        // fallback planner re-asks for the same families per missing
+        // character; each DirectWrite query costs tens of microseconds.
+        let handles = self
+            .source
             .select_family_by_name(family)
-            .map_or_else(|_| Vec::new(), |family| family.fonts().to_vec())
+            .map_or_else(|_| Vec::new(), |family| family.fonts().to_vec());
+        let handles = Rc::new(handles);
+        self.family_cache
+            .borrow_mut()
+            .insert(family.to_owned(), Rc::clone(&handles));
+        handles.as_ref().clone()
     }
 
     fn find_face_cached(&self, names: &[&str]) -> Option<gdi_font::probe::FontMatch> {
@@ -505,7 +527,19 @@ impl PlatformProvider {
         }
     }
 
-    fn face_meta(&self, handle: &KitHandle) -> Option<(ParsedMeta, Option<PathBuf>, u32)> {
+    fn face_meta(&self, handle: &KitHandle) -> Option<FaceMeta> {
+        // A font file's name table never changes while the process runs. The
+        // fallback planner re-asks for the same faces for every missing
+        // character, and each miss re-reads and re-parses the whole file.
+        let key = match handle {
+            KitHandle::Path { path, font_index } => Some((path.clone(), *font_index)),
+            KitHandle::Memory { .. } => None,
+        };
+        if let Some(key) = key.as_ref()
+            && let Some(cached) = self.meta_cache.borrow().get(key)
+        {
+            return Some(cached.clone());
+        }
         if let Some(meta) = self.with_parsed(handle, |parsed, path, index| {
             (
                 ParsedMeta::from_ttf(parsed, &fallback_family_name(path)),
@@ -513,6 +547,9 @@ impl PlatformProvider {
                 index,
             )
         }) {
+            if let Some(key) = key {
+                self.meta_cache.borrow_mut().insert(key, meta.clone());
+            }
             return Some(meta);
         }
         let font = font_from_handle(handle)?;

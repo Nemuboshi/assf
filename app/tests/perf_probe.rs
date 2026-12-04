@@ -6,11 +6,64 @@
 use std::{collections::BTreeSet, io::Write as _, time::Instant};
 
 use nsh_app_assf::core::{
-    font::SystemFontProvider,
+    font::{FontProvider, SystemFontProvider},
     model::StyleFontRequest,
     pack::{ConflictPolicy, PackFont, PackMode, PackRequest, pack},
     platform::{PlatformProvider, ProviderSet},
 };
+
+fn first_and_median(
+    sorted: &[std::time::Duration],
+) -> Option<(std::time::Duration, std::time::Duration)> {
+    let median = sorted.get(sorted.len().div_ceil(2))?;
+    Some((*sorted.first()?, *median))
+}
+
+#[test]
+#[ignore = "manual timing probe"]
+fn report_glyph_probe_costs() -> Result<(), Box<dyn std::error::Error>> {
+    let mut out = std::io::stderr();
+    let provider = PlatformProvider::load()?;
+    let request = StyleFontRequest {
+        style_name: "Default".to_owned(),
+        family: "Arial".to_owned(),
+        bold: false,
+        italic: false,
+        encoding: 1,
+        usage: 1,
+        chars: BTreeSet::from(['A', '永']),
+        char_order: vec!['A', '永'],
+        sample: String::new(),
+    };
+    // Cold lookup: a fresh provider each round, so every round pays the
+    // uncached cost. Warm: the same provider, so caches are already filled.
+    let mut cold = Vec::new();
+    for _ in 0..8 {
+        let provider = PlatformProvider::load()?;
+        let start = Instant::now();
+        let _ = provider.lookup(&request, &[]);
+        cold.push(start.elapsed());
+    }
+    cold.sort_unstable();
+    writeln!(
+        out,
+        "platform lookup cold min/median: {:?}",
+        first_and_median(&cold)
+    )?;
+    let mut warm = Vec::new();
+    for _ in 0..8 {
+        let start = Instant::now();
+        let _ = provider.lookup(&request, &[]);
+        warm.push(start.elapsed());
+    }
+    warm.sort_unstable();
+    writeln!(
+        out,
+        "platform lookup warm min/median: {:?}",
+        first_and_median(&warm)
+    )?;
+    Ok(())
+}
 
 #[test]
 #[ignore = "manual timing probe"]
