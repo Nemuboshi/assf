@@ -399,3 +399,28 @@ virtualization, per-axis preview controls). Import/analysis remains on the UI
 thread because nsh's platform font source is not `Send`; the measured provider
 load is 230–263 ms and async detail jobs use a generation token. This is a
 recorded performance budget, not a claim of background work.
+
+## Measured: keep the `FaceCache` file bytes
+
+`FaceCache` holds parsed font file bytes for the process lifetime. This was
+questioned — a Windows API (`IDWriteFont::HasCharacter`) can answer coverage
+without any cache — and then measured. **Keep the cache.**
+
+Same machine, `tests/perf_probe.rs`, `--test-threads=1`, release:
+
+| Design | Resident font bytes | Cold lookup | Warm lookup |
+|---|---|---|---|
+| Cache bytes (current) | 81.2 MB / 14 files | 36 ms | 5 ms |
+| Cache answers only, re-read per ask | 0 MB | 119 ms | 8 ms |
+
+Dropping the bytes saves 81 MB but makes a cold lookup 3.3x slower, because
+`std::fs::read` of a CJK face costs 7–17 ms while everything downstream is
+cheap: `ttf_parser::Face::parse` is 0.008–0.063 ms and 100 `glyph_index`
+queries are 0.01–0.04 ms. The API path is not cheaper either — DirectWrite
+`fallback_family` costs 0.01–0.12 ms per character, the same order as a cache
+hit. **The file read is the only cost that matters, so the bytes are exactly
+what the cache should hold.**
+
+The 81 MB is a real cost and the reason it is paid is fan-out: one lookup over
+four families touched 14 font files. A bounded/LRU byte cache would cap this
+without giving up the read saving; it is not implemented.
