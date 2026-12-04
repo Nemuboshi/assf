@@ -6,7 +6,7 @@ DOM.
 
 ## Run
 
-Requires the latest stable Rust and `nsh` 0.7.2.
+Requires the latest stable Rust and `nsh` 0.8.1.
 
 ```powershell
 cargo run --manifest-path app/Cargo.toml

@@ -6,8 +6,7 @@
 version = 2
 yanked = "deny"
 ignore = [
-  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek AVX-512 backend is nightly-only; this app builds on stable, and the crate is transitive through nsh-updater" },
-  { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained; nsh 0.7.2 and fontdb expose no maintained alternative in the current API" },
+  { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained; nsh 0.8.1 and fontdb expose no maintained alternative in the current API" },
 ]
 
 [licenses]

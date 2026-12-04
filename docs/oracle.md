@@ -156,7 +156,7 @@ is seconds, so a name miss instead asks DirectWrite metadata through
 | `fontdb` has no native `get_fallback(codepoint)` | fontdb is a portable index, not a platform matcher | `fontdb` uses a small script→family heuristic and reports unresolved characters; not claimed as libass parity |
 | DirectWrite/fontconfig alias differences | fontconfig has alias rules (e.g. Arial→Liberation Sans on Linux); DirectWrite does not | `fontconfig_oracle` only compares direct family hits; README says the backends differ |
 | `libass` DirectWrite log has no file path | the provider supplies memory fonts; `ass_fontselect.c` prints the PostScript name in the path slot | compare face identity; validate files via registry/fontTools/GDI tests |
-| TTC preview uses `register_font` without a face index | nsh 0.7.2 exposes bytes only | preview note says “当前字面”; metadata shows the true face index |
+| TTC preview uses `register_font` without a face index | nsh 0.8.1 exposes bytes only | preview note says “当前字面”; metadata shows the true face index |
 | VSFilter build | the vendored snapshot needs DirectShow; no filter binary is registered in this workspace | GDI P/Invoke is the external truth; the decision is recorded in `docs/p1-p2-audit.md` §10 |
 
 ## 7. Product decisions that experiments cannot make

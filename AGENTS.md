@@ -10,7 +10,7 @@ Read `docs/app-design.md` (especially §5–§7 and §9), `design/preview.html`,
 ## Toolchain and scope
 
 - Rust **stable latest** (currently 1.100.1), edition 2024.
-- `nsh` CLI 0.7.2 and the `nsh-*` crates 0.7.2; do not silently upgrade one without the other.
+- `nsh` CLI 0.8.1 and the `nsh-*` crates 0.8.1; do not silently upgrade one without the other.
 - Target a **vertical slice**: nsh window, drop/file import, `.ass`/`.ssa` parse, platform font providers behind the `FontProvider` trait, table/filter/search, right inspector, copy path, font-index rebuild, metadata/preview, backend switching, and copy/ZIP/manifest packing.
 - Platform providers are DirectWrite (Windows), CoreText (macOS) and fontconfig (Linux) through font-kit, with `fontdb` as the portable fallback. GDI/VSFilter is follow-up work; keep the trait and document the gap in `app/README.md`. Do not claim exact libass parity where the provider differs.
 - Use `font-kit` + `fontdb` + `ttf-parser`; no shelling out to system tools for core behavior.

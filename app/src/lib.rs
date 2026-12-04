@@ -1,7 +1,7 @@
 //! ASSF: subtitle font inspection on Native Shell.
 #![allow(
     clippy::multiple_crate_versions,
-    reason = "nsh 0.7.2's platform and rendering dependency graph pins incompatible major versions of Windows, TOML and crypto crates; this app cannot unify transitive dependencies it does not control"
+    reason = "nsh 0.8.1's platform and rendering dependency graph pins incompatible major versions of Windows, TOML and crypto crates; this app cannot unify transitive dependencies it does not control"
 )]
 
 /// Pure-Rust subtitle parsing, font matching and packing.

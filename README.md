@@ -34,7 +34,7 @@ design/preview.html?tab=engines&backend=dwrite&select=JP%20Sign
 
 ## Rust 应用
 
-[`app/`](app/) 是实际的 Rust + nsh 应用，不是原型：`nsh-core` / `nsh-base` / `nsh-platform-*` 固定 0.7.2，Rust 使用最新 stable（当前 1.100.1），Edition 2024。
+[`app/`](app/) 是实际的 Rust + nsh 应用，不是原型：`nsh-core` / `nsh-base` / `nsh-platform-*` 固定 0.8.1，Rust 使用最新 stable（当前 1.100.1），Edition 2024。
 
 ```powershell
 cargo run --manifest-path app/Cargo.toml   # Windows/macOS/Linux 原生窗口
@@ -80,6 +80,6 @@ Clippy 使用 `all + pedantic + nursery + cargo` 以及 `unwrap/expect/panic/tod
 
 
 
-供应链例外（均为 nsh 0.7.2 传递依赖）记录在 [`docs/supply-chain.md`](docs/supply-chain.md)。
+供应链例外（均为 nsh 0.8.1 传递依赖）记录在 [`docs/supply-chain.md`](docs/supply-chain.md)。
 
 

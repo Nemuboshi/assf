@@ -5,7 +5,7 @@ Strict lints are the default. Accepted exceptions:
 ## `clippy::multiple_crate_versions`
 
 - Applies to the whole crate (`src/lib.rs`, `src/main.rs`).
-- Reason: nsh 0.7.2's platform/rendering dependency graph pins incompatible major
+- Reason: nsh 0.8.1's platform/rendering dependency graph pins incompatible major
   versions of `windows-sys`/`windows-targets`, `toml_edit`, `thiserror`, `webpki-roots`
   and `winnow`. These are transitive dependencies the app cannot unify.
 - The crate-level `#[allow(..., reason = "...")]` is intentional; do not add
