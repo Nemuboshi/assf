@@ -8,7 +8,7 @@
 
 use std::collections::BTreeSet;
 
-use crate::core::font::FontFace;
+use crate::core::face::FontFace;
 use crate::core::model::StyleFontRequest;
 
 /// libass's `ASS_FONT_MAX_FACES` (`ass_font.h`).
@@ -176,7 +176,7 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::{GlyphPlan, GlyphResolver, MAX_FACES, plan};
-    use crate::core::font::{FontFace, FontSource};
+    use crate::core::face::{FontFace, FontSource};
     use crate::core::model::StyleFontRequest;
 
     struct FakeResolver {

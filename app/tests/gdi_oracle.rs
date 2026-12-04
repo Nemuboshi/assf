@@ -15,7 +15,7 @@ use std::{
 };
 
 use nsh_app_assf::core::{
-    font::FontSource,
+    face::FontSource,
     model::StyleFontRequest,
     platform::{Backend, ProviderSet, encoding_to_charset},
 };

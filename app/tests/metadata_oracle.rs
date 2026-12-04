@@ -10,7 +10,7 @@ use std::io::Write as _;
 use std::{collections::BTreeMap, fs, path::PathBuf};
 
 use nsh_app_assf::core::{
-    font::{FontFace, FontSource},
+    face::{FontFace, FontSource},
     metadata::read_metadata,
 };
 use serde::Deserialize;

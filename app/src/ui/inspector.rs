@@ -10,7 +10,7 @@ use nsh_core::prelude::*;
 
 use super::theme::Theme;
 use crate::core::{
-    font::Coverage,
+    face::Coverage,
     metadata::FontMetadata,
     platform::{Backend, EngineOutcome},
     script::script_line,

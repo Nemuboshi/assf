@@ -4,7 +4,8 @@
 use std::{collections::BTreeSet, path::PathBuf};
 
 use crate::core::{
-    font::{Coverage, FontFace, LookupResult, LookupStatus},
+    face::{Coverage, FontFace},
+    font::{LookupResult, LookupStatus},
     model::{StyleFontRequest, SubtitleDoc},
 };
 
@@ -409,7 +410,8 @@ mod tests {
     use std::{collections::BTreeSet, path::PathBuf};
 
     use crate::core::{
-        font::{Coverage, FontFace, FontSource, LookupResult, LookupStatus},
+        face::{Coverage, FontFace, FontSource},
+        font::{LookupResult, LookupStatus},
         model::{SourceEncoding, StyleFontRequest, SubtitleDoc},
     };
 

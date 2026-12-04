@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use thiserror::Error;
 use ttf_parser::{Face, Permissions, name_id};
 
-use crate::core::font::FontFace;
+use crate::core::face::FontFace;
 
 /// One variation axis from a variable font.
 #[derive(Debug, Clone, PartialEq)]
@@ -208,7 +208,7 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::{MetadataError, permission_label, read_metadata};
-    use crate::core::font::FontFace;
+    use crate::core::face::FontFace;
     use crate::core::model::StyleFontRequest;
     use ttf_parser::Permissions;
 

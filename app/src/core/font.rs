@@ -15,7 +15,7 @@ use std::{
 use fontdb::{Database, Family, Query, Source, Stretch, Style as DbStyle, Weight as DbWeight};
 use thiserror::Error;
 
-pub use crate::core::face::{Coverage, FontFace, FontSource};
+use crate::core::face::{Coverage, FontFace, FontSource};
 use crate::core::fallback::{self, GlyphFallback, GlyphPlan, GlyphResolver};
 use crate::core::matching::{self, FaceAttributes, StyleAttributes};
 use crate::core::model::{EmbeddedFont, StyleFontRequest, SubtitleDoc};

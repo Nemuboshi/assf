@@ -23,7 +23,7 @@ use std::{
 use nsh_app_assf::core::{
     ass::parse_ass,
     encoding::decode_subtitle,
-    font::FontFace,
+    face::FontFace,
     model::SubtitleDoc,
     platform::{Backend, ProviderSet},
 };
