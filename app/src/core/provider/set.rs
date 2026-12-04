@@ -5,7 +5,7 @@
 
 use crate::core::font::{FontProvider, LookupResult, ProviderError, SystemFontProvider};
 use crate::core::model::{EmbeddedFont, StyleFontRequest};
-use crate::core::platform::{PlatformProvider, platform_label};
+use crate::core::provider::platform::{PlatformProvider, platform_label};
 
 /// Which native backend analyses fonts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -164,7 +164,11 @@ impl ProviderSet {
                 {
                     self.platform.as_ref().map_or_else(
                         || self.fontdb.lookup(request, embedded),
-                        |provider| provider.lookup_gdi(request, embedded),
+                        |provider| {
+                            crate::core::provider::gdi_lookup::lookup_gdi(
+                                provider, request, embedded,
+                            )
+                        },
                     )
                 }
                 #[cfg(not(target_os = "windows"))]
@@ -227,10 +231,9 @@ impl ProviderSet {
         }
         #[cfg(target_os = "windows")]
         {
-            let result = self
-                .platform
-                .as_ref()
-                .map(|platform| platform.lookup_gdi(request, embedded));
+            let result = self.platform.as_ref().map(|platform| {
+                crate::core::provider::gdi_lookup::lookup_gdi(platform, request, embedded)
+            });
             engines.push(EngineOutcome {
                 label: "VSFilter（GDI）".to_owned(),
                 available: result.is_some(),

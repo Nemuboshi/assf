@@ -127,7 +127,13 @@ src/
     matching.rs          libass-compatible name/style scoring
     script.rs            writing-system classification
     font.rs              FontProvider, fontdb index, matching, coverage
-    platform.rs          font-kit platform provider, GDI backend, engine compare
+    face_cache.rs        cached font file bytes and parsed name tables
+    provider/
+      platform.rs        font-kit platform provider and name resolution
+      set.rs             backend switch and engine compare
+      name_probe.rs      DirectWrite name-table seam (portable boundary)
+      gdi_lookup.rs      VSFilter/GDI selection, Windows only
+    platform.rs          re-exports of the above for existing callers
     metadata.rs          ttf-parser full font metadata and variable axes
     pack.rs              copy/ZIP + manifest + SHA-256
   ui/
@@ -146,6 +152,13 @@ src/
 `core` has no nsh dependency. `ui` reads pure records through narrow behavior
 interfaces. The view helpers take signals/callbacks rather than reaching into
 `Ui`, and `Ui` owns actions.
+
+`core/provider` is the only place that knows about operating systems.
+`name_probe` is the seam: `gdi-font` is a Windows-only dependency, so the
+portable provider asks `name_probe` for a name match instead of naming
+`gdi_font` itself, and off Windows the probe always misses and the provider
+falls back to its own index. `gdi_lookup` holds everything that genuinely
+needs GDI and is compiled only on Windows.
 
 ## Strict checks
 

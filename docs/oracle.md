@@ -94,7 +94,8 @@ per-glyph fallback plan, so missing characters stay unresolved and the UI says
 so instead of pretending to mirror libass.
 
 `Encoding → charset` is locked by
-`core::platform::tests::charset_mapping_matches_vsfilter_table` (0/1/2/128/129/
+`core::provider::gdi_lookup::tests::charset_mapping_matches_vsfilter_table`
+(0/1/2/128/129/
 130/134/136/161/162/163/177/178/186/204/222/238/255, default 1).
 
 ## 4. Metadata and reverse-lookup cross-checks

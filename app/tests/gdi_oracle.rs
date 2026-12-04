@@ -17,7 +17,8 @@ use std::{
 use nsh_app_assf::core::{
     face::FontSource,
     model::StyleFontRequest,
-    platform::{Backend, ProviderSet, encoding_to_charset},
+    platform::{Backend, ProviderSet},
+    provider::gdi_lookup::encoding_to_charset,
 };
 use serde::Deserialize;
 

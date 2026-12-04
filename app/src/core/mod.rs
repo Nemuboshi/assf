@@ -23,9 +23,9 @@ pub mod metadata;
 pub mod model;
 /// Copy/ZIP packing and manifest generation.
 pub mod pack;
-/// Native platform font providers and backend switching.
+/// Re-exports for the native providers.
 pub mod platform;
-/// The backend switch over the indexed providers.
-pub mod provider_set;
+/// The font providers and the backend switch over them.
+pub mod provider;
 /// Writing-system classification for the coverage panel.
 pub mod script;
