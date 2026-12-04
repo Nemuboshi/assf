@@ -25,5 +25,7 @@ pub mod model;
 pub mod pack;
 /// Native platform font providers and backend switching.
 pub mod platform;
+/// The backend switch over the indexed providers.
+pub mod provider_set;
 /// Writing-system classification for the coverage panel.
 pub mod script;
