@@ -9,7 +9,6 @@
 use std::{
     cell::RefCell,
     collections::{BTreeSet, HashMap},
-    path::{Path, PathBuf},
     rc::Rc,
 };
 
@@ -22,6 +21,7 @@ use font_kit::{
 };
 
 use crate::core::face::{Coverage, FontFace, FontSource};
+use crate::core::face_cache::{FaceCache, FaceMeta, ParsedMeta};
 use crate::core::fallback::{self, GlyphPlan, GlyphResolver};
 use crate::core::font::{
     FontProvider, LookupResult, LookupStatus, ProviderError, SystemFontProvider, embedded_result,
@@ -141,112 +141,12 @@ pub struct EngineOutcome {
     pub result: Option<LookupResult>,
 }
 
-/// The metadata read from a parsed face, without loading a rasterizer.
-#[derive(Debug, Clone)]
-struct ParsedMeta {
-    family: String,
-    full_name: String,
-    postscript_name: String,
-    weight: u16,
-    italic: bool,
-}
-
-/// One face's metadata, path and collection index.
-type FaceMeta = (ParsedMeta, Option<PathBuf>, u32);
-
-/// A face file and its index inside a collection.
-type FaceKey = (PathBuf, u32);
-
-impl ParsedMeta {
-    fn from_ttf(parsed: &ttf_parser::Face<'_>, fallback_family: &str) -> Self {
-        let mut family = String::new();
-        let mut full_name = String::new();
-        let mut postscript_name = String::new();
-        let mut mac_postscript = String::new();
-        for name in parsed.names() {
-            if name.name_id == ttf_parser::name_id::POST_SCRIPT_NAME {
-                let Some(value) = postscript_record_text(&name) else {
-                    continue;
-                };
-                if name.platform_id == ttf_parser::PlatformId::Macintosh
-                    && mac_postscript.is_empty()
-                {
-                    mac_postscript = value;
-                } else if postscript_name.is_empty() {
-                    postscript_name = value;
-                }
-                continue;
-            }
-            let Some(value) = name.to_string() else {
-                continue;
-            };
-            if value.is_empty() {
-                continue;
-            }
-            if !name.is_unicode() {
-                continue;
-            }
-            if matches!(
-                name.name_id,
-                ttf_parser::name_id::FAMILY | ttf_parser::name_id::TYPOGRAPHIC_FAMILY
-            ) && family.is_empty()
-            {
-                family = value;
-            } else if name.name_id == ttf_parser::name_id::FULL_NAME && full_name.is_empty() {
-                full_name = value;
-            }
-        }
-        if !mac_postscript.is_empty() {
-            postscript_name = mac_postscript;
-        }
-        let family = if family.is_empty() {
-            fallback_family.to_owned()
-        } else {
-            family
-        };
-        if full_name.is_empty() {
-            full_name.clone_from(&family);
-        }
-        Self {
-            family,
-            full_name,
-            postscript_name,
-            weight: parsed.weight().to_number(),
-            italic: parsed.is_italic() || parsed.is_oblique(),
-        }
-    }
-
-    fn face(&self, path: Option<PathBuf>, face_index: u32) -> FontFace {
-        let subfamily = if self.italic && self.weight >= 600 {
-            "Bold Italic"
-        } else if self.weight >= 600 {
-            "Bold"
-        } else if self.italic {
-            "Italic"
-        } else {
-            "Regular"
-        };
-        FontFace {
-            family: self.family.clone(),
-            subfamily: subfamily.to_owned(),
-            full_name: self.full_name.clone(),
-            postscript_name: self.postscript_name.clone(),
-            path,
-            face_index,
-            weight: self.weight,
-            italic: self.italic,
-            source: FontSource::System,
-        }
-    }
-}
-
 /// A platform-native provider through font-kit.
 pub struct PlatformProvider {
     source: SystemSource,
     faces: usize,
-    file_cache: RefCell<HashMap<PathBuf, Rc<Vec<u8>>>>,
+    cache: FaceCache,
     name_cache: RefCell<HashMap<String, Option<gdi_font::probe::FontMatch>>>,
-    meta_cache: RefCell<HashMap<FaceKey, FaceMeta>>,
     family_cache: RefCell<HashMap<String, Rc<Vec<KitHandle>>>>,
 }
 
@@ -274,9 +174,8 @@ impl PlatformProvider {
         Ok(Self {
             source,
             faces: families,
-            file_cache: RefCell::new(HashMap::new()),
+            cache: FaceCache::new(),
             name_cache: RefCell::new(HashMap::new()),
-            meta_cache: RefCell::new(HashMap::new()),
             family_cache: RefCell::new(HashMap::new()),
         })
     }
@@ -512,55 +411,8 @@ impl PlatformProvider {
         best
     }
 
-    fn file_bytes(&self, path: &Path) -> Option<Rc<Vec<u8>>> {
-        if let Some(bytes) = self.file_cache.borrow().get(path) {
-            return Some(Rc::clone(bytes));
-        }
-        let bytes = Rc::new(std::fs::read(path).ok()?);
-        self.file_cache
-            .borrow_mut()
-            .insert(path.to_path_buf(), Rc::clone(&bytes));
-        Some(bytes)
-    }
-
-    fn with_parsed<T>(
-        &self,
-        handle: &KitHandle,
-        action: impl FnOnce(&ttf_parser::Face<'_>, &Path, u32) -> T,
-    ) -> Option<T> {
-        match handle {
-            KitHandle::Path { path, font_index } => {
-                let bytes = self.file_bytes(path)?;
-                let parsed = ttf_parser::Face::parse(&bytes, *font_index).ok()?;
-                Some(action(&parsed, path, *font_index))
-            }
-            KitHandle::Memory { .. } => None,
-        }
-    }
-
     fn face_meta(&self, handle: &KitHandle) -> Option<FaceMeta> {
-        // A font file's name table never changes while the process runs. The
-        // fallback planner re-asks for the same faces for every missing
-        // character, and each miss re-reads and re-parses the whole file.
-        let key = match handle {
-            KitHandle::Path { path, font_index } => Some((path.clone(), *font_index)),
-            KitHandle::Memory { .. } => None,
-        };
-        if let Some(key) = key.as_ref()
-            && let Some(cached) = self.meta_cache.borrow().get(key)
-        {
-            return Some(cached.clone());
-        }
-        if let Some(meta) = self.with_parsed(handle, |parsed, path, index| {
-            (
-                ParsedMeta::from_ttf(parsed, &fallback_family_name(path)),
-                Some(path.to_path_buf()),
-                index,
-            )
-        }) {
-            if let Some(key) = key {
-                self.meta_cache.borrow_mut().insert(key, meta.clone());
-            }
+        if let Some(meta) = self.cache.meta(handle) {
             return Some(meta);
         }
         let font = font_from_handle(handle)?;
@@ -580,24 +432,21 @@ impl PlatformProvider {
         handle: &KitHandle,
         chars: &BTreeSet<char>,
     ) -> Option<(FontFace, Coverage)> {
-        if let Some(result) = self.with_parsed(handle, |parsed, path, index| {
-            let meta = ParsedMeta::from_ttf(parsed, &fallback_family_name(path));
-            let face = meta.face(Some(path.to_path_buf()), index);
-            let mut missing = Vec::new();
-            for character in chars {
-                if parsed.glyph_index(*character).is_none() {
-                    missing.push(*character);
+        if let Some((meta, path, index)) = self.cache.meta(handle) {
+            let face = meta.face(path, index);
+            let coverage = self.cache.with_parsed(handle, |parsed, _, _| {
+                let mut missing = Vec::new();
+                for character in chars {
+                    if parsed.glyph_index(*character).is_none() {
+                        missing.push(*character);
+                    }
                 }
-            }
-            (
-                face,
                 Coverage {
                     requested: chars.len(),
                     missing,
-                },
-            )
-        }) {
-            return Some(result);
+                }
+            })?;
+            return Some((face, coverage));
         }
         let font = font_from_handle(handle)?;
         let face = face_from_kit(&font, handle);
@@ -644,7 +493,7 @@ impl PlatformProvider {
     fn coverage_for_face(&self, face: &FontFace, chars: &BTreeSet<char>) -> Option<Coverage> {
         let path = face.path.as_ref()?;
         let handle = KitHandle::from_path(path.clone(), face.face_index);
-        self.with_parsed(&handle, |parsed, _, _| {
+        self.cache.with_parsed(&handle, |parsed, _, _| {
             let mut missing = Vec::new();
             for character in chars {
                 if parsed.glyph_index(*character).is_none() {
@@ -781,10 +630,11 @@ impl GlyphResolver for PlatformProvider {
             return false;
         };
         let handle = KitHandle::from_path(path.clone(), face.face_index);
-        self.with_parsed(&handle, |parsed, _, _| {
-            parsed.glyph_index(character).is_some()
-        })
-        .unwrap_or(false)
+        self.cache
+            .with_parsed(&handle, |parsed, _, _| {
+                parsed.glyph_index(character).is_some()
+            })
+            .unwrap_or(false)
     }
 
     fn family_face_covering(
@@ -815,6 +665,7 @@ impl GlyphResolver for PlatformProvider {
                 continue;
             };
             let covers = self
+                .cache
                 .with_parsed(&handle, |parsed, _, _| {
                     parsed.glyph_index(character).is_some()
                 })
@@ -853,6 +704,7 @@ impl GlyphResolver for PlatformProvider {
             .select_best_match(&[FamilyName::SansSerif], &KitProperties::new())
             .ok()?;
         let covers = self
+            .cache
             .with_parsed(&handle, |parsed, _, _| {
                 parsed.glyph_index(character).is_some()
             })
@@ -957,24 +809,6 @@ fn face_from_match(matched: &gdi_font::probe::FontMatch) -> FontFace {
         italic: matched.italic,
         source: FontSource::System,
     }
-}
-
-fn postscript_record_text(name: &ttf_parser::name::Name<'_>) -> Option<String> {
-    name.to_string().or_else(|| {
-        (name.platform_id == ttf_parser::PlatformId::Macintosh).then(|| {
-            name.name
-                .iter()
-                .map(|byte| char::from(*byte))
-                .collect::<String>()
-        })
-    })
-}
-
-fn fallback_family_name(path: &Path) -> String {
-    path.file_stem()
-        .and_then(std::ffi::OsStr::to_str)
-        .unwrap_or("unknown")
-        .to_owned()
 }
 
 fn face_from_kit(font: &KitFont, handle: &KitHandle) -> FontFace {

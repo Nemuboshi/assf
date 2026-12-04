@@ -9,6 +9,8 @@ pub mod ass;
 pub mod encoding;
 /// Font-face and coverage records shared by providers and the UI.
 pub mod face;
+/// Cached font file bytes and parsed name tables.
+pub mod face_cache;
 /// Per-glyph fallback planning with libass's ten-face limit.
 pub mod fallback;
 /// Font matching, system indexing and character coverage.
