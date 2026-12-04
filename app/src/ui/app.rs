@@ -85,14 +85,7 @@ pub struct Ui {
     backend: Signal<Backend>,
     platform_available: Signal<bool>,
     gdi_available: Signal<bool>,
-    preview_family: Signal<String>,
-    preview_error: Signal<String>,
-    preview_note: Signal<String>,
-    preview_text: Signal<String>,
-    preview_size: Signal<f32>,
-    preview_bg: Signal<PreviewBg>,
-    metadata: Signal<Option<FontMetadata>>,
-    metadata_error: Signal<String>,
+    preview: PreviewState,
     inspector_tab: Signal<InspectorTab>,
     backend_menu: Signal<bool>,
     engines: Signal<Vec<EngineOutcome>>,
@@ -133,14 +126,16 @@ impl Ui {
         let backend = signal(backend_value);
         let platform_available = signal(platform_available_value);
         let gdi_available = signal(false);
-        let preview_family = signal(String::new());
-        let preview_error = signal(String::new());
-        let preview_note = signal(String::new());
-        let preview_text = signal(String::from("Aa 永字八法 123"));
-        let preview_size = signal(28.0_f32);
-        let preview_bg = signal(PreviewBg::Light);
-        let metadata = signal(None::<FontMetadata>);
-        let metadata_error = signal(String::new());
+        let preview = PreviewState {
+            family: signal(String::new()),
+            error: signal(String::new()),
+            note: signal(String::new()),
+            text: signal(String::from("Aa 永字八法 123")),
+            size: signal(28.0_f32),
+            bg: signal(PreviewBg::Light),
+            metadata: signal(None::<FontMetadata>),
+            metadata_error: signal(String::new()),
+        };
         let inspector_tab = signal(InspectorTab::Meta);
         let backend_menu = signal(false);
         let engines = signal(Vec::<EngineOutcome>::new());
@@ -166,9 +161,9 @@ impl Ui {
         });
         let theme = computed(move || Theme::for_dark(dark.get()));
         let selected_for_metadata = selected_row;
-        let metadata_signal = metadata;
-        let metadata_error_signal = metadata_error;
-        let note_signal = preview_note;
+        let metadata_signal = preview.metadata;
+        let metadata_error_signal = preview.metadata_error;
+        let note_signal = preview.note;
         effect(move || {
             let row = selected_for_metadata.get();
             metadata_signal.set(None);
@@ -192,7 +187,7 @@ impl Ui {
             }
         });
         let selected_for_text = selected_row;
-        let text_signal = preview_text;
+        let text_signal = preview.text;
         effect(move || {
             if let Some(row) = selected_for_text.get() {
                 let sample = row.request.sample.clone();
@@ -217,8 +212,8 @@ impl Ui {
             engines_signal.set(outcomes);
         });
         let selected_for_preview = selected_row;
-        let family_for_preview = preview_family;
-        let error_for_preview = preview_error;
+        let family_for_preview = preview.family;
+        let error_for_preview = preview.error;
         let cache_for_preview = Rc::clone(&preview_cache);
         let preview_generation = Rc::clone(&detail_generation);
         effect(move || {
@@ -272,14 +267,7 @@ impl Ui {
             backend,
             platform_available,
             gdi_available,
-            preview_family,
-            preview_error,
-            preview_note,
-            preview_text,
-            preview_size,
-            preview_bg,
-            metadata,
-            metadata_error,
+            preview,
             inspector_tab,
             backend_menu,
             engines,
@@ -876,16 +864,7 @@ impl Ui {
         let tab = self.inspector_tab;
         let engines = self.engines;
         let backend = self.backend;
-        let preview = PreviewState {
-            family: self.preview_family,
-            error: self.preview_error,
-            note: self.preview_note,
-            text: self.preview_text,
-            size: self.preview_size,
-            bg: self.preview_bg,
-            metadata: self.metadata,
-            metadata_error: self.metadata_error,
-        };
+        let preview = self.preview;
         view()
             .w(px(layout.inspector))
             .flex_shrink(0.0)
