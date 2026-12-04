@@ -1,0 +1,8 @@
+{
+  "name": "ASSF",
+  "id": "com.example.assf",
+  "version": "1.0.0",
+  "build": 1,
+  "rust": ".",
+  "root": "App"
+}

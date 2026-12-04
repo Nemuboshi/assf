@@ -1,0 +1,4 @@
+msrv = "1.100"
+avoid-breaking-exported-api = true
+allow-unwrap-in-tests = false
+allow-expect-in-tests = false

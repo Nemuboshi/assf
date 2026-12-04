@@ -1,0 +1,10 @@
+[Script Info]
+Title: 繁體測試
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, Bold, Italic, Encoding
+Style: 預設,微軟正黑體,20,&H00FFFFFF,0,0,136
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:02.00,預設,,0,0,0,,你好，世界\N第二行，測試
+[Fonts]
+fontname: 微軟正黑體

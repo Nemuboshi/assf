@@ -1,0 +1,30 @@
+{
+  "case": "missing_family",
+  "fixture": "tests/fixtures/oracle/missing_family.ass",
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "libass": "commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072",
+  "styles": [
+    {
+      "family": "ZZZ Definitely Not A Font 9000",
+      "bold": false,
+      "italic": false,
+      "encoding": 1,
+      "initial": {
+        "face": "ArialMT",
+        "index": 0,
+        "postscript": "ArialMT"
+      },
+      "fallbacks": [
+        {
+          "codepoint": 20013,
+          "face": {
+            "face": "MicrosoftYaHeiUI",
+            "index": 1,
+            "postscript": "MicrosoftYaHeiUI"
+          }
+        }
+      ],
+      "unresolved": []
+    }
+  ]
+}

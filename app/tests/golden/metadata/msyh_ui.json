@@ -1,0 +1,44 @@
+{
+  "case": "msyh_ui",
+  "path": "C:/Windows/Fonts/msyh.ttc",
+  "face_index": 1,
+  "face_count": 2,
+  "names": {
+    "family": [
+      "Microsoft YaHei UI"
+    ],
+    "subfamily": [
+      "Normal",
+      "obyčejné",
+      "Standard",
+      "Κανονικά",
+      "Regular",
+      "Normaali",
+      "Normál",
+      "Normale",
+      "Standaard",
+      "Normalny",
+      "Обычный",
+      "Normálne",
+      "Navadno",
+      "Arrunta"
+    ],
+    "full_name": [
+      "Microsoft YaHei UI",
+      "Microsoft Yahei UI"
+    ],
+    "postscript_name": [
+      "MicrosoftYaHeiUI",
+      "MicrosoftYaHeiUIRegular"
+    ]
+  },
+  "weight": 400,
+  "units_per_em": 2048,
+  "glyph_count": 30209,
+  "ascender": 2080,
+  "descender": -521,
+  "is_variable": false,
+  "color_font": false,
+  "fs_type": 8,
+  "axes": []
+}

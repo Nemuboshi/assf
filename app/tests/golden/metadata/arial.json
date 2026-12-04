@@ -1,0 +1,44 @@
+{
+  "case": "arial",
+  "path": "C:/Windows/Fonts/arial.ttf",
+  "face_index": 0,
+  "face_count": 1,
+  "names": {
+    "family": [
+      "Arial"
+    ],
+    "subfamily": [
+      "Regular",
+      "Normal",
+      "obyčejné",
+      "normal",
+      "Standard",
+      "Κανονικά",
+      "Normaali",
+      "Normál",
+      "Normale",
+      "Standaard",
+      "Normalny",
+      "Обычный",
+      "Normálne",
+      "Navadno",
+      "thường",
+      "Arrunta"
+    ],
+    "full_name": [
+      "Arial"
+    ],
+    "postscript_name": [
+      "ArialMT"
+    ]
+  },
+  "weight": 400,
+  "units_per_em": 2048,
+  "glyph_count": 4652,
+  "ascender": 1854,
+  "descender": -434,
+  "is_variable": false,
+  "color_font": false,
+  "fs_type": 8,
+  "axes": []
+}

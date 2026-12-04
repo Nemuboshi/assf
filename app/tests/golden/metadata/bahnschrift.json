@@ -1,0 +1,42 @@
+{
+  "case": "bahnschrift",
+  "path": "C:/Windows/Fonts/bahnschrift.ttf",
+  "face_index": 0,
+  "face_count": 1,
+  "names": {
+    "family": [
+      "Bahnschrift"
+    ],
+    "subfamily": [
+      "Regular"
+    ],
+    "full_name": [
+      "Bahnschrift"
+    ],
+    "postscript_name": [
+      "Bahnschrift"
+    ]
+  },
+  "weight": 400,
+  "units_per_em": 2048,
+  "glyph_count": 961,
+  "ascender": 1626,
+  "descender": -422,
+  "is_variable": true,
+  "color_font": false,
+  "fs_type": 8,
+  "axes": [
+    {
+      "tag": "wght",
+      "min": 300.0,
+      "default": 400.0,
+      "max": 700.0
+    },
+    {
+      "tag": "wdth",
+      "min": 75.0,
+      "default": 100.0,
+      "max": 100.0
+    }
+  ]
+}

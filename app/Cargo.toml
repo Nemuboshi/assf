@@ -1,0 +1,88 @@
+[package]
+name = "nsh-app-assf"
+version = "0.1.0"
+edition = "2024"
+publish = false
+rust-version = "1.100"
+license = "MIT"
+
+[workspace]
+exclude = ["gdi-font"]
+
+[dependencies]
+nsh-core = "0.7.2"
+env_logger = "0.11"
+fontdb = "0.24"
+font-kit = "0.14"
+ttf-parser = "0.25"
+encoding_rs = "0.8"
+chardetng = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+zip = { version = "9.9", default-features = false }
+sha2 = "0.11"
+time = { version = "0.3", features = ["formatting", "local-offset"] }
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+missing_docs = "deny"
+unreachable_pub = "deny"
+unused_qualifications = "deny"
+non_ascii_idents = "deny"
+noop_method_call = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+unused_lifetimes = "deny"
+single_use_lifetimes = "deny"
+unfulfilled_lint_expectations = "deny"
+rust_2018_idioms = { level = "deny", priority = -1 }
+variant_size_differences = "deny"
+unused_crate_dependencies = "deny"
+
+[lints.clippy]
+all = "deny"
+pedantic = "deny"
+nursery = "deny"
+cargo = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+allow_attributes_without_reason = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+integer_division = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nsh-platform-linux = { version = "0.7.2", default-features = false }
+font-kit = { version = "0.14", features = ["source-fontconfig-default", "loader-freetype"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nsh-platform-macos = { version = "0.7.2", default-features = false }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+nsh-platform-windows = { version = "0.7.2", default-features = false }
+gdi-font = { version = "0.1.0", path = "gdi-font" }
+
+
+
+
+
+

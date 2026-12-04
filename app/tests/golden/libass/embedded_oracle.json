@@ -1,0 +1,21 @@
+{
+  "case": "embedded_oracle",
+  "fixture": "tests/fixtures/oracle/embedded_oracle.ass",
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "libass": "commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072",
+  "styles": [
+    {
+      "family": "ASSF Embedded Test",
+      "bold": false,
+      "italic": false,
+      "encoding": 1,
+      "initial": {
+        "face": "ASSFEmbeddedTest-Regular",
+        "index": 0,
+        "postscript": "ASSFEmbeddedTest-Regular"
+      },
+      "fallbacks": [],
+      "unresolved": []
+    }
+  ]
+}

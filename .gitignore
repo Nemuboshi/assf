@@ -1,0 +1,6 @@
+# 参考用的第三方源码（仅本地分析，不入库）
+/xy-VSFilter/
+/libass/
+
+# codegraph 索引产物
+**/.codegraph/

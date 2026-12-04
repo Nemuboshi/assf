@@ -1,0 +1,10 @@
+{
+  "case": "arial_bold_italic",
+  "requested": "Arial",
+  "bold": true,
+  "italic": true,
+  "encoding": 1,
+  "charset": 1,
+  "actual": "Arial",
+  "os": "Microsoft Windows NT 10.0.26100.0"
+}

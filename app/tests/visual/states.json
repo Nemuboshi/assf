@@ -1,0 +1,267 @@
+{
+  "preview": "../../../design/preview.html",
+  "deviceScaleFactor": 1,
+  "locale": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "themes": ["light", "dark"],
+  "viewports": [
+    { "id": "1440x900", "width": 1440, "height": 900 },
+    { "id": "1200x800", "width": 1200, "height": 800 },
+    { "id": "900x800", "width": 900, "height": 800 }
+  ],
+  "cssVars": [
+    "--ink", "--bg", "--window", "--panel", "--sidebar", "--inset",
+    "--border", "--border-strong", "--text", "--text-2", "--text-3",
+    "--accent", "--accent-strong", "--accent-weak", "--accent-text", "--accent-ring",
+    "--green", "--green-bg", "--blue", "--blue-bg", "--amber", "--amber-bg",
+    "--orange", "--orange-bg", "--red", "--red-bg", "--purple", "--purple-bg",
+    "--shadow", "--hard-shadow", "--key-shadow",
+    "--sans", "--mono", "--radius", "--row-h", "--preview-size"
+  ],
+  "styleProps": [
+    "display", "position", "box-sizing", "width", "height", "min-height", "max-height",
+    "padding-top", "padding-right", "padding-bottom", "padding-left",
+    "margin-top", "margin-right", "margin-bottom", "margin-left",
+    "gap", "row-gap", "column-gap",
+    "border-top-width", "border-right-width", "border-bottom-width", "border-left-width",
+    "border-top-style", "border-right-style", "border-bottom-style", "border-left-style",
+    "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
+    "border-top-left-radius", "border-top-right-radius",
+    "border-bottom-right-radius", "border-bottom-left-radius",
+    "background-color", "background-image",
+    "color", "font-family", "font-size", "font-weight", "line-height", "letter-spacing",
+    "text-align", "white-space", "text-overflow",
+    "box-shadow", "opacity", "overflow-x", "overflow-y",
+    "flex-direction", "align-items", "justify-content", "flex-grow", "flex-shrink",
+    "grid-template-columns", "transform", "outline-width", "outline-color",
+    "outline-style", "outline-offset", "z-index", "backdrop-filter"
+  ],
+  "selectors": {
+    "window": { "selector": "#window" },
+    "titlebar": { "selector": ".titlebar" },
+    "brand": { "selector": ".brand" },
+    "docTitle": { "selector": "#docTitle" },
+    "themeButton": { "selector": "#themeBtn" },
+    "toolbar": { "selector": ".toolbar" },
+    "addButton": { "selector": "#addBtn" },
+    "rescanButton": { "selector": "#rescanBtn" },
+    "search": { "selector": ".search" },
+    "backendButton": { "selector": "#backendBtn" },
+    "packButton": { "selector": "#packBtn" },
+    "workspace": { "selector": ".workspace" },
+    "sidebar": { "selector": ".sidebar" },
+    "docModes": { "selector": "#docModes" },
+    "docActive": { "selector": ".doc-item.active" },
+    "docAggregate": { "selector": ".doc-item.aggregate" },
+    "docMeta": { "selector": ".doc-item .doc-meta" },
+    "filterActive": { "selector": ".filter.active" },
+    "filterRow": { "selector": ".filter" },
+    "indexCard": { "selector": ".index-card" },
+    "main": { "selector": "#mainPane" },
+    "summary": { "selector": "#summaryBar" },
+    "progressLine": { "selector": "#progressLine" },
+    "tableWrap": { "selector": "#tableWrap" },
+    "thead": { "selector": ".thead" },
+    "thName": { "selector": ".th.th-name" },
+    "row": { "selector": ".row" },
+    "rowSelected": { "selector": ".row.selected" },
+    "cellName": { "selector": ".row .cell-name" },
+    "cellResult": { "selector": ".row .cell-result" },
+    "cellFile": { "selector": ".row .cell-file" },
+    "reqName": { "selector": ".req-name" },
+    "reqMeta": { "selector": ".req-meta" },
+    "fileDir": { "selector": ".file-dir" },
+    "cellUsed": { "selector": ".row .cell-used" },
+    "usedIn": { "selector": ".used-in" },
+    "statusText": { "selector": ".row .status-text" },
+    "copyMini": { "selector": ".row .copy-mini" },
+    "empty": { "selector": ".empty" },
+    "dropzone": { "selector": ".dropzone" },
+    "dropIcon": { "selector": ".drop-icon" },
+    "inspector": { "selector": "#inspector" },
+    "inspHead": { "selector": ".insp-head" },
+    "inspTitle": { "selector": ".insp-title" },
+    "inspSub": { "selector": ".insp-sub" },
+    "previewCard": { "selector": ".preview-card" },
+    "previewSurface": { "selector": ".preview-surface" },
+    "previewText": { "selector": ".preview-text" },
+    "previewControls": { "selector": ".preview-controls" },
+    "pathLine": { "selector": ".path-line" },
+    "tabs": { "selector": ".tabs" },
+    "tabActive": { "selector": ".tab.active" },
+    "tab": { "selector": ".tab" },
+    "inspBody": { "selector": ".insp-body" },
+    "metaGrid": { "selector": ".meta-grid" },
+    "metaItem": { "selector": ".meta-item" },
+    "covTrack": { "selector": ".cov-track" },
+    "charChip": { "selector": ".char-chip" },
+    "engineRow": { "selector": ".engine-row" },
+    "engineActive": { "selector": ".engine-row.active" },
+    "statusbar": { "selector": "#statusbar" },
+    "dialog": { "selector": ".dialog" },
+    "dialogHead": { "selector": ".dialog-head" },
+    "dialogBody": { "selector": ".dialog-body" },
+    "dialogFoot": { "selector": ".dialog-foot" },
+    "packList": { "selector": ".pack-list" },
+    "packItem": { "selector": ".pack-item" },
+    "packModeActive": { "selector": ".seg-wide button.active" },
+    "checkOn": { "selector": ".check.on" },
+    "packProgress": { "selector": ".progress" },
+    "success": { "selector": ".success" },
+    "menu": { "selector": ".menu" },
+    "menuActive": { "selector": ".menu-item.active" },
+    "tooltip": { "selector": "#tooltip" },
+    "toast": { "selector": ".toast" }
+  },
+  "states": [
+    {
+      "id": "empty",
+      "params": "empty=1",
+      "matrix": ["1440x900", "1200x800", "900x800"],
+      "covers": "空状态、无右栏、无筛选"
+    },
+    {
+      "id": "single",
+      "params": "doc=2",
+      "matrix": ["1440x900", "1200x800", "900x800"],
+      "covers": "单文件、默认选中行、字体信息页"
+    },
+    {
+      "id": "aggregate",
+      "params": "",
+      "matrix": ["1440x900", "1200x800", "900x800"],
+      "covers": "多文件聚合、用于列、默认选中行"
+    },
+    {
+      "id": "filter-missing",
+      "params": "",
+      "matrix": ["1440x900", "1200x800", "900x800"],
+      "covers": "未安装筛选、筛选高亮与计数",
+      "actions": [{ "type": "click", "selector": "[data-filter=\"fallback\"]" }]
+    },
+    {
+      "id": "filter-glyph",
+      "params": "",
+      "covers": "缺字筛选",
+      "actions": [{ "type": "click", "selector": "[data-filter=\"glyph\"]" }]
+    },
+    {
+      "id": "search-empty",
+      "params": "",
+      "matrix": ["1440x900", "1200x800", "900x800"],
+      "covers": "搜索无结果、紧凑空卡片、不渲染表头",
+      "actions": [{ "type": "fill", "selector": "#searchInput", "value": "zzzz-no-such-font" }]
+    },
+    {
+      "id": "search-filtered",
+      "params": "",
+      "covers": "搜索命中",
+      "actions": [{ "type": "fill", "selector": "#searchInput", "value": "yahei" }]
+    },
+    {
+      "id": "sort-status",
+      "params": "",
+      "covers": "检查结果排序箭头与顺序",
+      "actions": [{ "type": "click", "selector": ".th.th-status" }]
+    },
+    {
+      "id": "scanning",
+      "params": "",
+      "covers": "重新扫描：进度条、表格降透明、骨架行",
+      "actions": [
+        { "type": "click", "selector": "#rescanBtn" },
+        { "type": "wait", "ms": 60 }
+      ]
+    },
+    {
+      "id": "inspector-meta",
+      "params": "select=Chinese&tab=meta",
+      "matrix": ["1440x900", "1200x800"],
+      "covers": "右栏字体信息、TTC 元数据"
+    },
+    {
+      "id": "inspector-glyph",
+      "params": "select=Chinese&tab=glyph",
+      "matrix": ["1440x900", "1200x800"],
+      "covers": "右栏字符覆盖、缺失字符方框"
+    },
+    {
+      "id": "inspector-engines",
+      "params": "select=Chinese&tab=engines",
+      "matrix": ["1440x900", "1200x800"],
+      "covers": "右栏查找对比、当前方式高亮"
+    },
+    {
+      "id": "inspector-embedded",
+      "params": "select=Insert%20Song&tab=meta",
+      "covers": "字幕内嵌字体行与右栏"
+    },
+    {
+      "id": "backend-menu",
+      "params": "menu=1",
+      "covers": "查找方式菜单、不可用项置灰"
+    },
+    {
+      "id": "pack-setup",
+      "params": "dialog=pack",
+      "matrix": ["1440x900", "1200x800", "900x800"],
+      "covers": "打包对话框：列表、目标、方式、选项"
+    },
+    {
+      "id": "pack-zip",
+      "params": "dialog=pack&packmode=zip",
+      "covers": "打包对话框 ZIP 模式"
+    },
+    {
+      "id": "pack-running",
+      "params": "dialog=pack",
+      "covers": "打包进行中：进度、禁用主按钮",
+      "actions": [
+        { "type": "click", "selector": "#startPack" },
+        { "type": "wait", "ms": 60 }
+      ]
+    },
+    {
+      "id": "pack-success",
+      "params": "dialog=pack",
+      "covers": "打包成功页",
+      "actions": [
+        { "type": "click", "selector": "#startPack" },
+        { "type": "waitFor", "selector": ".success", "timeout": 15000 }
+      ]
+    },
+    {
+      "id": "pack-zip-success",
+      "params": "dialog=pack&packmode=zip",
+      "covers": "ZIP 成功页",
+      "actions": [
+        { "type": "click", "selector": "#startPack" },
+        { "type": "waitFor", "selector": ".success", "timeout": 15000 }
+      ]
+    },
+    {
+      "id": "tooltip-used",
+      "params": "",
+      "covers": "聚合“用于”tooltip",
+      "actions": [
+        { "type": "hover", "selector": ".used-in" },
+        { "type": "wait", "ms": 160 }
+      ]
+    },
+    {
+      "id": "long-names",
+      "params": "empty=1",
+      "covers": "超长文件名 / 样式名 / family 的省略与换行",
+      "actions": [
+        {
+          "type": "setInputFiles",
+          "selector": "#fileInput",
+          "files": ["fixtures/[Subs] A Very Long Subtitle File Name For Ellipsis Testing - 01.ass"]
+        },
+        { "type": "waitFor", "selector": ".doc-item", "timeout": 5000 },
+        { "type": "waitFor", "selector": ".toast", "state": "hidden", "timeout": 5000 },
+        { "type": "wait", "ms": 120 }
+      ]
+    }
+  ]
+}

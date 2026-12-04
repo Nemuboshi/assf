@@ -1,0 +1,10 @@
+{
+  "case": "yahei_ui",
+  "requested": "Microsoft YaHei UI",
+  "bold": false,
+  "italic": false,
+  "encoding": 1,
+  "charset": 1,
+  "actual": "Microsoft YaHei UI",
+  "os": "Microsoft Windows NT 10.0.26100.0"
+}

@@ -1,0 +1,2337 @@
+[
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial (TrueType)",
+    "file": "arial.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Black (TrueType)",
+    "file": "ariblk.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Bold (TrueType)",
+    "file": "arialbd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Bold Italic (TrueType)",
+    "file": "arialbi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Italic (TrueType)",
+    "file": "ariali.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Bahnschrift (TrueType)",
+    "file": "bahnschrift.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Calibri (TrueType)",
+    "file": "calibri.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Calibri Bold (TrueType)",
+    "file": "calibrib.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Calibri Bold Italic (TrueType)",
+    "file": "calibriz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Calibri Italic (TrueType)",
+    "file": "calibrii.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Calibri Light (TrueType)",
+    "file": "calibril.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Calibri Light Italic (TrueType)",
+    "file": "calibrili.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Cambria & Cambria Math (TrueType)",
+    "file": "cambria.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Cambria Bold (TrueType)",
+    "file": "cambriab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Cambria Bold Italic (TrueType)",
+    "file": "cambriaz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Cambria Italic (TrueType)",
+    "file": "cambriai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Candara (TrueType)",
+    "file": "candara.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Candara Bold (TrueType)",
+    "file": "candarab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Candara Bold Italic (TrueType)",
+    "file": "candaraz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Candara Italic (TrueType)",
+    "file": "candarai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Candara Light (TrueType)",
+    "file": "candaral.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Candara Light Italic (TrueType)",
+    "file": "candarali.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Comic Sans MS (TrueType)",
+    "file": "comic.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Comic Sans MS Bold (TrueType)",
+    "file": "comicbd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Comic Sans MS Bold Italic (TrueType)",
+    "file": "comicz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Comic Sans MS Italic (TrueType)",
+    "file": "comici.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Consolas (TrueType)",
+    "file": "consola.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Consolas Bold (TrueType)",
+    "file": "consolab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Consolas Bold Italic (TrueType)",
+    "file": "consolaz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Consolas Italic (TrueType)",
+    "file": "consolai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Constantia (TrueType)",
+    "file": "constan.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Constantia Bold (TrueType)",
+    "file": "constanb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Constantia Bold Italic (TrueType)",
+    "file": "constanz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Constantia Italic (TrueType)",
+    "file": "constani.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Corbel (TrueType)",
+    "file": "corbel.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Corbel Bold (TrueType)",
+    "file": "corbelb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Corbel Bold Italic (TrueType)",
+    "file": "corbelz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Corbel Italic (TrueType)",
+    "file": "corbeli.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Corbel Light (TrueType)",
+    "file": "corbell.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Corbel Light Italic (TrueType)",
+    "file": "corbelli.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Courier New (TrueType)",
+    "file": "cour.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Courier New Bold (TrueType)",
+    "file": "courbd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Courier New Bold Italic (TrueType)",
+    "file": "courbi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Courier New Italic (TrueType)",
+    "file": "couri.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Ebrima (TrueType)",
+    "file": "ebrima.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Ebrima Bold (TrueType)",
+    "file": "ebrimabd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Franklin Gothic Medium (TrueType)",
+    "file": "framd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Franklin Gothic Medium Italic (TrueType)",
+    "file": "framdit.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Gabriola (TrueType)",
+    "file": "Gabriola.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Gadugi (TrueType)",
+    "file": "gadugi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Gadugi Bold (TrueType)",
+    "file": "gadugib.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Georgia (TrueType)",
+    "file": "georgia.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Georgia Bold (TrueType)",
+    "file": "georgiab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Georgia Bold Italic (TrueType)",
+    "file": "georgiaz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Georgia Italic (TrueType)",
+    "file": "georgiai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Impact (TrueType)",
+    "file": "impact.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Ink Free (TrueType)",
+    "file": "Inkfree.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Javanese Text (TrueType)",
+    "file": "javatext.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Leelawadee UI (TrueType)",
+    "file": "leelawui.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Leelawadee UI Bold (TrueType)",
+    "file": "leelauib.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Leelawadee UI Semilight (TrueType)",
+    "file": "leeluisl.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Lucida Console (TrueType)",
+    "file": "lucon.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Lucida Sans Unicode (TrueType)",
+    "file": "l_10646.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Malgun Gothic (TrueType)",
+    "file": "malgun.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Malgun Gothic Bold (TrueType)",
+    "file": "malgunbd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Malgun Gothic SemiLight (TrueType)",
+    "file": "malgunsl.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Himalaya (TrueType)",
+    "file": "himalaya.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft JhengHei & Microsoft JhengHei UI (TrueType)",
+    "file": "msjh.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft JhengHei Bold & Microsoft JhengHei UI Bold (TrueType)",
+    "file": "msjhbd.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft JhengHei Light & Microsoft JhengHei UI Light (TrueType)",
+    "file": "msjhl.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft New Tai Lue (TrueType)",
+    "file": "ntailu.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft New Tai Lue Bold (TrueType)",
+    "file": "ntailub.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft PhagsPa (TrueType)",
+    "file": "phagspa.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft PhagsPa Bold (TrueType)",
+    "file": "phagspab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Sans Serif (TrueType)",
+    "file": "micross.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Tai Le (TrueType)",
+    "file": "taile.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Tai Le Bold (TrueType)",
+    "file": "taileb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft YaHei & Microsoft YaHei UI (TrueType)",
+    "file": "msyh.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft YaHei Bold & Microsoft YaHei UI Bold (TrueType)",
+    "file": "msyhbd.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft YaHei Light & Microsoft YaHei UI Light (TrueType)",
+    "file": "msyhl.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Yi Baiti (TrueType)",
+    "file": "msyi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MingLiU-ExtB & PMingLiU-ExtB & MingLiU_HKSCS-ExtB (TrueType)",
+    "file": "mingliub.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Modern (All res)",
+    "file": "modern.fon"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Mongolian Baiti (TrueType)",
+    "file": "monbaiti.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Gothic & MS UI Gothic & MS PGothic (TrueType)",
+    "file": "msgothic.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MV Boli (TrueType)",
+    "file": "mvboli.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Myanmar Text (TrueType)",
+    "file": "mmrtext.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Myanmar Text Bold (TrueType)",
+    "file": "mmrtextb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Nirmala UI & Nirmala UI Bold & Nirmala UI Semilight & Nirmala Text & Nirmala Text Bold & Nirmala Text Semilight (TrueType)",
+    "file": "Nirmala.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Palatino Linotype (TrueType)",
+    "file": "pala.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Palatino Linotype Bold (TrueType)",
+    "file": "palab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Palatino Linotype Bold Italic (TrueType)",
+    "file": "palabi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Palatino Linotype Italic (TrueType)",
+    "file": "palai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Roman (All res)",
+    "file": "roman.fon"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Sans Serif Collection (TrueType)",
+    "file": "SansSerifCollection.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Script (All res)",
+    "file": "script.fon"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe Fluent Icons (TrueType)",
+    "file": "SegoeIcons.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe MDL2 Assets (TrueType)",
+    "file": "segmdl2.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe Print (TrueType)",
+    "file": "segoepr.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe Print Bold (TrueType)",
+    "file": "segoeprb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe Script (TrueType)",
+    "file": "segoesc.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe Script Bold (TrueType)",
+    "file": "segoescb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI (TrueType)",
+    "file": "segoeui.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Black (TrueType)",
+    "file": "seguibl.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Black Italic (TrueType)",
+    "file": "seguibli.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Bold (TrueType)",
+    "file": "segoeuib.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Bold Italic (TrueType)",
+    "file": "segoeuiz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Emoji (TrueType)",
+    "file": "seguiemj.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Historic (TrueType)",
+    "file": "seguihis.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Italic (TrueType)",
+    "file": "segoeuii.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Light (TrueType)",
+    "file": "segoeuil.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Light Italic (TrueType)",
+    "file": "seguili.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Semibold (TrueType)",
+    "file": "seguisb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Semibold Italic (TrueType)",
+    "file": "seguisbi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Semilight (TrueType)",
+    "file": "segoeuisl.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Semilight Italic (TrueType)",
+    "file": "seguisli.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Symbol (TrueType)",
+    "file": "seguisym.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Segoe UI Variable (TrueType)",
+    "file": "SegUIVar.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SimSun & NSimSun (TrueType)",
+    "file": "simsun.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SimSun-ExtB (TrueType)",
+    "file": "simsunb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Sitka Text (TrueType)",
+    "file": "SitkaVF.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Sitka Text Italic (TrueType)",
+    "file": "SitkaVF-Italic.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Sylfaen (TrueType)",
+    "file": "sylfaen.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Symbol (TrueType)",
+    "file": "symbol.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Tahoma (TrueType)",
+    "file": "tahoma.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Tahoma Bold (TrueType)",
+    "file": "tahomabd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Times New Roman (TrueType)",
+    "file": "times.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Times New Roman Bold (TrueType)",
+    "file": "timesbd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Times New Roman Bold Italic (TrueType)",
+    "file": "timesbi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Times New Roman Italic (TrueType)",
+    "file": "timesi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Trebuchet MS (TrueType)",
+    "file": "trebuc.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Trebuchet MS Bold (TrueType)",
+    "file": "trebucbd.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Trebuchet MS Bold Italic (TrueType)",
+    "file": "trebucbi.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Trebuchet MS Italic (TrueType)",
+    "file": "trebucit.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Verdana (TrueType)",
+    "file": "verdana.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Verdana Bold (TrueType)",
+    "file": "verdanab.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Verdana Bold Italic (TrueType)",
+    "file": "verdanaz.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Verdana Italic (TrueType)",
+    "file": "verdanai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Webdings (TrueType)",
+    "file": "webdings.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Wingdings (TrueType)",
+    "file": "wingding.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Gothic Bold & Yu Gothic UI Semibold & Yu Gothic UI Bold (TrueType)",
+    "file": "YuGothB.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Gothic Light & Yu Gothic UI Light (TrueType)",
+    "file": "YuGothL.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Gothic Medium & Yu Gothic UI Regular (TrueType)",
+    "file": "YuGothM.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Gothic Regular & Yu Gothic UI Semilight (TrueType)",
+    "file": "YuGothR.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Courier 10,12,15",
+    "file": "COURE.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Courier 10,12,15 (120)",
+    "file": "COURF.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Serif 8,10,12,14,18,24",
+    "file": "SERIFE.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Serif 8,10,12,14,18,24 (120)",
+    "file": "SERIFF.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Sans Serif 8,10,12,14,18,24",
+    "file": "SSERIFE.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Sans Serif 8,10,12,14,18,24 (120)",
+    "file": "SSERIFF.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Small Fonts",
+    "file": "SMALLE.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Small Fonts (120)",
+    "file": "SMALLF.FON"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DengXian (TrueType)",
+    "file": "Deng.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DengXian Bold (TrueType)",
+    "file": "Dengb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DengXian Light (TrueType)",
+    "file": "Dengl.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "FangSong (TrueType)",
+    "file": "simfang.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "KaiTi (TrueType)",
+    "file": "simkai.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SimHei (TrueType)",
+    "file": "simhei.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Book Antiqua Bold (TrueType)",
+    "file": "ANTQUAB.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Book Antiqua Bold Italic (TrueType)",
+    "file": "ANTQUABI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Book Antiqua Italic (TrueType)",
+    "file": "ANTQUAI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Narrow (TrueType)",
+    "file": "ARIALN.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Narrow Bold (TrueType)",
+    "file": "ARIALNB.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Narrow Bold Italic (TrueType)",
+    "file": "ARIALNBI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Arial Narrow Italic (TrueType)",
+    "file": "ARIALNI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Book Antiqua (TrueType)",
+    "file": "BKANT.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Bookman Old Style (TrueType)",
+    "file": "BOOKOS.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Bookman Old Style Bold (TrueType)",
+    "file": "BOOKOSB.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Bookman Old Style Bold Italic (TrueType)",
+    "file": "BOOKOSBI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Bookman Old Style Italic (TrueType)",
+    "file": "BOOKOSI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Bookshelf Symbol 7 (TrueType)",
+    "file": "BSSYM7.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Century (TrueType)",
+    "file": "CENTURY.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Dubai Bold (TrueType)",
+    "file": "DUBAI-BOLD.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Dubai Light (TrueType)",
+    "file": "DUBAI-LIGHT.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Dubai Medium (TrueType)",
+    "file": "DUBAI-MEDIUM.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Dubai Regular (TrueType)",
+    "file": "DUBAI-REGULAR.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正舒体 (TrueType)",
+    "file": "FZSTK.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正姚体 (TrueType)",
+    "file": "FZYTK.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Garamond (TrueType)",
+    "file": "GARA.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Garamond Bold (TrueType)",
+    "file": "GARABD.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Garamond Italic (TrueType)",
+    "file": "GARAIT.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Century Gothic (TrueType)",
+    "file": "GOTHIC.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Century Gothic Bold (TrueType)",
+    "file": "GOTHICB.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Century Gothic Bold Italic (TrueType)",
+    "file": "GOTHICBI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Century Gothic Italic (TrueType)",
+    "file": "GOTHICI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Leelawadee (TrueType)",
+    "file": "LEELAWAD.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Leelawadee Bold (TrueType)",
+    "file": "LEELAWDB.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Uighur Bold (TrueType)",
+    "file": "MSUIGHUB.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Microsoft Uighur (TrueType)",
+    "file": "MSUIGHUR.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Monotype Corsiva (TrueType)",
+    "file": "MTCORSVA.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MT Extra (TrueType)",
+    "file": "MTEXTRA.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Reference Sans Serif (TrueType)",
+    "file": "REFSAN.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Reference Specialty (TrueType)",
+    "file": "REFSPCL.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "隶书 (TrueType)",
+    "file": "SIMLI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "幼圆 (TrueType)",
+    "file": "SIMYOU.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文彩云 (TrueType)",
+    "file": "STCAIYUN.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文仿宋 (TrueType)",
+    "file": "STFANGSO.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文琥珀 (TrueType)",
+    "file": "STHUPO.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文楷体 (TrueType)",
+    "file": "STKAITI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文隶书 (TrueType)",
+    "file": "STLITI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文宋体 (TrueType)",
+    "file": "STSONG.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文细黑 (TrueType)",
+    "file": "STXIHEI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文行楷 (TrueType)",
+    "file": "STXINGKA.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文新魏 (TrueType)",
+    "file": "STXINWEI.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "华文中宋 (TrueType)",
+    "file": "STZHONGS.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Wingdings 2 (TrueType)",
+    "file": "WINGDNG2.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Wingdings 3 (TrueType)",
+    "file": "WINGDNG3.TTF"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Noto Sans SC (TrueType)",
+    "file": "NotoSansSC-VF.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Noto Serif SC (TrueType)",
+    "file": "NotoSerifSC-VF.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SimSun-ExtG (TrueType)",
+    "file": "SimsunExtG.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "BIZ UDGothic & BIZ UDPGothic (TrueType);",
+    "file": "BIZ-UDGothicR.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "BIZ UDGothic Bold & BIZ UDPGothic Bold (TrueType);",
+    "file": "BIZ-UDGothicB.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "BIZ UDMincho Medium & BIZ UDPMincho Medium (TrueType);",
+    "file": "BIZ-UDMinchoM.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Meiryo & Meiryo Italic & Meiryo UI & Meiryo UI Italic (TrueType)",
+    "file": "meiryo.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Meiryo Bold & Meiryo Bold Italic & Meiryo UI Bold & Meiryo UI Bold Italic (TrueType)",
+    "file": "meiryob.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MS Mincho & MS PMincho (TrueType)",
+    "file": "msmincho.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Noto Sans JP (TrueType)",
+    "file": "NotoSansJP-VF.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Noto Serif JP (TrueType)",
+    "file": "NotoSerifJP-VF.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "UD Digi Kyokasho N & UD Digi Kyokasho NP & UD Digi Kyokasho NK (TrueType)",
+    "file": "UDDigiKyokashoN-R.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "UD Digi Kyokasho N Bold & UD Digi Kyokasho NP Bold & UD Digi Kyokasho NK Bold (TrueType)",
+    "file": "UDDigiKyokashoN-B.ttc"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Mincho (TrueType)",
+    "file": "yumin.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Mincho Demibold (TrueType)",
+    "file": "yumindb.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Yu Mincho Light (TrueType)",
+    "file": "yuminl.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Cascadia Code Regular (TrueType)",
+    "file": "CascadiaCode.ttf"
+  },
+  {
+    "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Cascadia Mono Regular (TrueType)",
+    "file": "CascadiaMono.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Black (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-Black.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Black Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-BlackItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Black Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-BlackItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Black (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-Black.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Black (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-Black.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFP Black Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontPropo-BlackItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NFM SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFontMono-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "SauceCodePro NF Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SauceCodeProNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "霞鹜新晰黑＋ (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\LXGWNeoXiHeiPlus.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Source Han Sans ExtraLight & Source Han Sans K ExtraLight & 思源黑体 ExtraLight & 思源黑體 ExtraLight & 思源黑體 香港 ExtraLight & Source Han Sans Light & Source Han Sans K Light & 思源黑体 Light & 思源黑體 Light & 思源黑體 香港 Light & Source Han Sans Normal & Source Han Sans K Normal ",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\SourceHanSans.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "械黑 GB Medium Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FrexSansGB-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "械黑 GB Text Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FrexSansGB-Text.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "械黑 GB Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FrexSansGB-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "械黑 GB Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FrexSansGB-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "更紗黑體 CL XLight & 更纱黑体 SC XLight & 更紗黑體 TC XLight & 更紗黑體 HC XLight & Sarasa Gothic J XLight & Sarasa Gothic K XLight & 更紗黑體 UI CL XLight & 更纱黑体 UI SC XLight & 更紗黑體 UI TC XLight & 更紗黑體 UI HC XLight & Sarasa UI J XLight & Sarasa UI K XLight & 等距更紗黑體 CL XLight & ",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\Sarasa-SuperTTC-Unhinted.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源黑体 SC W20 & 夢源黑體 TC W20 & 夢源黑體 HC W20 & Dream Han Sans J W20 & Dream Han Sans K W20 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSans-W20.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源宋体 SC W25 & 夢源明體 TC W25 & 夢源明體 HC W25 & Dream Han Serif J W25 & Dream Han Serif K W25 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSerif-W25.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源宋体 SC W14 & 夢源明體 TC W14 & 夢源明體 HC W14 & Dream Han Serif J W14 & Dream Han Serif K W14 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSerif-W14.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源黑体 SC W14 & 夢源黑體 TC W14 & 夢源黑體 HC W14 & Dream Han Sans J W14 & Dream Han Sans K W14 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSans-W14.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源黑体 SC W16 & 夢源黑體 TC W16 & 夢源黑體 HC W16 & Dream Han Sans J W16 & Dream Han Sans K W16 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSans-W16.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源宋体 SC W24 & 夢源明體 TC W24 & 夢源明體 HC W24 & Dream Han Serif J W24 & Dream Han Serif K W24 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSerif-W24.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "Ubuntu Sans Mono (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\UbuntuSansMono[wght].ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源黑体 SC W26 & 夢源黑體 TC W26 & 夢源黑體 HC W26 & Dream Han Sans J W26 & Dream Han Sans K W26 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSans-W26.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源宋体 SC W22 & 夢源明體 TC W22 & 夢源明體 HC W22 & Dream Han Serif J W22 & Dream Han Serif K W22 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSerif-W22.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正兰亭圆_GBK_大 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FZLanTYK.TTF"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正兰亭圆_GBK_特 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FZLanTYK_Te.TTF"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正兰亭圆_GBK (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FZLanTYK_0.TTF"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正兰亭圆_GBK_中 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FZLanTYK_Zhong.TTF"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "方正兰亭圆_GBK_中粗 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FZLanTYK_ZhongCu.TTF"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "KeinannPOP (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\けいなんポップ体.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源宋体 SC W16 & 夢源明體 TC W16 & 夢源明體 HC W16 & Dream Han Serif J W16 & Dream Han Serif K W16 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSerif-W16.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DM Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DMMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DM Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DMMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DM Mono Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DMMono-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DM Mono Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DMMono-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DM Mono Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DMMono-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "DM Mono Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DMMono-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "IBM Plex Sans JP SmBld (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\IBMPlexSansJP-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "械黑 GB SemiBold Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\FrexSansGB-SemiBold.otf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "梦源宋体 SC W17 & 夢源明體 TC W17 & 夢源明體 HC W17 & Dream Han Serif J W17 & Dream Han Serif K W17 (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\DreamHanSerif-W17.ttc"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Mono Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Mono Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Propo Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Mono Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Mono Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Propo Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Mono Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Propo Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Propo Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Propo Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Propo Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Propo Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Propo Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Mono Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Propo Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Propo Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Propo Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Mono Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Propo Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Propo Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Propo Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Propo Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Propo Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Propo Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Propo Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Propo Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Mono Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Mono Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Propo Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGSDZ Nerd Font Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSDZNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Mono Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Mono Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Propo Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGLDZ Nerd Font Propo Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLDZNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGMDZ Nerd Font Mono Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMDZNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Propo Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGM Nerd Font Mono Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGMNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGL Nerd Font Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGLNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Propo Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "MesloLGS Nerd Font Mono Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\MesloLGSNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM ExtraBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-ExtraBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP ExtraBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-ExtraBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF ExtraBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-ExtraBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Thin Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-ThinItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP ExtraBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-ExtraBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Thin Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-ThinItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM ExtraBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-ExtraBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM ExtraBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-ExtraBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-ExtraLightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Thin (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-Thin.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF ExtraBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-ExtraBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Thin (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-Thin.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP ExtraBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-ExtraBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Thin Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-ThinItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Thin (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-Thin.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Medium Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-MediumItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM ExtraBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-ExtraBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Thin (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-Thin.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Regular (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-Regular.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Thin Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-ThinItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF Thin Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-ThinItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Thin (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-Thin.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP ExtraBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-ExtraBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF ExtraBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-ExtraBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM Light Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-LightItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Thin Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-ThinItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM SemiBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-SemiBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-Italic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Thin (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-Thin.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Light (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-Light.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF ExtraBold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-ExtraBold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFM Bold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontMono-BoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP ExtraLight (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-ExtraLight.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NF Bold (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFont-Bold.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFM SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontMono-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMonoNL NFP Medium (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNLNerdFontPropo-Medium.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NFP SemiBold Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFontPropo-SemiBoldItalic.ttf"
+  },
+  {
+    "key": "HKCU:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts",
+    "label": "JetBrainsMono NF ExtraLight Italic (TrueType)",
+    "file": "C:\\Users\\umi\\AppData\\Local\\Microsoft\\Windows\\Fonts\\JetBrainsMonoNerdFont-ExtraLightItalic.ttf"
+  }
+]

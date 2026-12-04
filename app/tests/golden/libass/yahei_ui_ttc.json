@@ -1,0 +1,21 @@
+{
+  "case": "yahei_ui_ttc",
+  "fixture": "tests/fixtures/oracle/yahei_ui_ttc.ass",
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "libass": "commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072",
+  "styles": [
+    {
+      "family": "Microsoft YaHei UI",
+      "bold": false,
+      "italic": false,
+      "encoding": 1,
+      "initial": {
+        "face": "MicrosoftYaHeiUI",
+        "index": 1,
+        "postscript": "MicrosoftYaHeiUI"
+      },
+      "fallbacks": [],
+      "unresolved": []
+    }
+  ]
+}

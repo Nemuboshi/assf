@@ -1,0 +1,10 @@
+{
+  "case": "missing_arial_cyrillic",
+  "requested": "ZZZ Definitely Not A Font 9000",
+  "bold": false,
+  "italic": false,
+  "encoding": 204,
+  "charset": 204,
+  "actual": "Arial",
+  "os": "Microsoft Windows NT 10.0.26100.0"
+}

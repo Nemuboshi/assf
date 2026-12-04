@@ -1,0 +1,41 @@
+# cargo-deny: strict supply-chain checks for the app.
+# Duplicate versions are reported as warnings because the NSH dependency graph is large;
+# every advisory, unknown source, wildcard and unapproved license is an error.
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek AVX-512 backend is nightly-only; this app builds on stable, and the crate is transitive through nsh-updater" },
+  { id = "RUSTSEC-2026-0192", reason = "ttf-parser is unmaintained; nsh 0.7.2 and fontdb expose no maintained alternative in the current API" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "CDLA-Permissive-2.0",
+  "Zlib",
+  "MPL-2.0",
+  "CC0-1.0",
+  "Unlicense",
+  "BSL-1.0",
+  "OFL-1.1",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

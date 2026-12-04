@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ASSF</title>
+<style>
+  /* ============ tokens ============ */
+  :root {
+    --bg: #e9ecf2;
+    --window: #ffffff;
+    --panel: #ffffff;
+    --sidebar: #f8f9fb;
+    --inset: #f3f4f7;
+    --border: #e5e7ec;
+    --border-strong: #d4d8e0;
+    --text: #17181d;
+    --text-2: #5a6170;
+    --text-3: #8a919f;
+    --accent: #4f5bd5;
+    --accent-strong: #4149be;
+    --accent-weak: #eef0ff;
+    --accent-text: #3a43b5;
+    --accent-ring: rgba(79, 91, 213, .16);
+    --green: #10795a;
+    --green-bg: #e6f6ef;
+    --blue: #2563c9;
+    --blue-bg: #eaf1ff;
+    --amber: #966400;
+    --amber-bg: #fff4d8;
+    --orange: #b54708;
+    --orange-bg: #fff0e4;
+    --red: #b42318;
+    --red-bg: #feeceb;
+    --purple: #6941c6;
+    --purple-bg: #f4f0ff;
+    --shadow: 0 24px 80px rgba(20, 24, 38, .20), 0 2px 10px rgba(20, 24, 38, .08);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+    --radius: 8px;
+    --row-h: 68px;
+  }
+  html[data-theme="dark"] {
+    --bg: #0a0b0e;
+    --window: #141519;
+    --panel: #17181d;
+    --sidebar: #121317;
+    --inset: #1e2027;
+    --border: #262830;
+    --border-strong: #363944;
+    --text: #eef0f5;
+    --text-2: #a9afbc;
+    --text-3: #737a89;
+    --accent: #8b93ff;
+    --accent-strong: #9ea5ff;
+    --accent-weak: #20233a;
+    --accent-text: #b9beff;
+    --accent-ring: rgba(139, 147, 255, .18);
+    --green: #5ad5a4;
+    --green-bg: #12271f;
+    --blue: #7fb0ff;
+    --blue-bg: #152237;
+    --amber: #f0c264;
+    --amber-bg: #2a2211;
+    --orange: #ffa06a;
+    --orange-bg: #2c1c12;
+    --red: #ff8a80;
+    --red-bg: #2c1717;
+    --purple: #c3a6ff;
+    --purple-bg: #221a33;
+    --shadow: 0 28px 90px rgba(0, 0, 0, .55), 0 2px 10px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 800px at 16% -10%, rgba(79, 91, 213, .12), transparent 60%),
+      radial-gradient(1000px 700px at 105% 105%, rgba(16, 185, 129, .08), transparent 55%),
+      var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { border: 0; background: none; cursor: pointer; }
+  button:focus-visible, [tabindex]:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  svg { display: block; }
+  ::selection { background: var(--accent-ring); }
+
+  /* ============ window chrome ============ */
+  .window {
+    width: min(1480px, 96vw);
+    height: min(920px, 94vh);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .titlebar {
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, var(--sidebar)), var(--panel));
+    user-select: none;
+  }
+  .traffic { display: none; gap: 8px; margin-right: 2px; }
+  .traffic span { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .traffic span:nth-child(1) { background: #ff5f57; }
+  .traffic span:nth-child(2) { background: #febc2e; }
+  .traffic span:nth-child(3) { background: #28c840; }
+  .mac .traffic { display: flex; }
+  .mac .win-controls { display: none; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: .01em; }
+  .brand-mark {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: linear-gradient(145deg, #5a66e8, #7e86ff);
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 1px 2px rgba(60,70,180,.25);
+  }
+  .brand-mark svg { width: 14px; height: 14px; }
+  .title-sep { width: 1px; height: 16px; background: var(--border); }
+  .doc-title { font-size: 14px; color: var(--text-2); max-width: 460px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .titlebar .spacer { flex: 1; }
+  .titlebar-actions { display: flex; align-items: center; gap: 2px; }
+  .icon-btn {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: grid; place-items: center; color: var(--text-2);
+    transition: background .12s ease, color .12s ease;
+  }
+  .icon-btn:hover { background: var(--inset); color: var(--text); }
+  .icon-btn svg { width: 15px; height: 15px; }
+  .win-controls { display: flex; gap: 1px; margin-left: 6px; }
+  .win-controls button { width: 30px; height: 26px; border-radius: 4px; color: var(--text-3); display: grid; place-items: center; }
+  .win-controls button:hover { background: var(--inset); }
+  .win-controls .close:hover { background: #e81123; color: #fff; }
+  .win-controls svg { width: 10px; height: 10px; }
+
+  /* ============ toolbar ============ */
+  .toolbar {
+    height: 60px; flex: 0 0 60px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .toolbar .spacer { flex: 1; }
+  .btn {
+    height: 36px; padding: 0 12px; border-radius: 7px;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 560; color: var(--text-2);
+    border: 1px solid transparent;
+    transition: background .12s ease, color .12s ease, border-color .12s ease;
+    white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn:hover { background: var(--inset); color: var(--text); }
+  .btn.outline { border-color: var(--border-strong); background: var(--panel); color: var(--text); }
+  .btn.outline:hover { background: var(--inset); }
+  .btn.primary {
+    background: var(--accent); color: #fff; border-color: transparent;
+    box-shadow: 0 1px 2px rgba(20,24,40,.12), inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .btn.primary:hover { background: var(--accent-strong); }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+  .search {
+    width: 250px; height: 36px; display: flex; align-items: center; gap: 7px;
+    padding: 0 10px; border: 1px solid var(--border); border-radius: 7px;
+    background: var(--inset); color: var(--text-3);
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .search:focus-within { background: var(--panel); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+  .search svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 14px; color: var(--text); }
+  .search input::placeholder { color: var(--text-3); }
+  .backend-btn {
+    height: 36px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 7px;
+    display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); background: var(--panel);
+    white-space: nowrap;
+  }
+  .backend-btn:hover { background: var(--inset); }
+  .backend-btn .chev { color: var(--text-3); display: grid; place-items: center; }
+  .backend-btn .chev svg { width: 12px; height: 12px; }
+
+  /* ============ workspace ============ */
+  .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 248px minmax(0, 1fr) 400px; }
+  .workspace.no-doc { grid-template-columns: 248px minmax(0, 1fr); }
+  .workspace.no-doc .inspector { display: none; }
+  .sidebar {
+    min-width: 0; border-right: 1px solid var(--border); background: var(--sidebar);
+    display: flex; flex-direction: column; padding: 14px 12px 12px; gap: 16px; overflow: auto;
+  }
+  .side-section { display: flex; flex-direction: column; gap: 4px; }
+  .side-head { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 6px; }
+  .side-title { font-size: 14px; font-weight: 620; letter-spacing: .04em; color: var(--text-2); }
+  .side-count { font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .doc-item {
+    border-radius: 8px; padding: 10px; border: 1px solid transparent; cursor: pointer;
+    position: relative; transition: background .12s ease, border-color .12s ease;
+  }
+  .doc-item:hover { background: var(--inset); }
+  .doc-item.active { background: var(--panel); border-color: var(--border-strong); box-shadow: 0 1px 2px rgba(20,24,40,.05); }
+  .doc-row { display: flex; align-items: center; gap: 8px; }
+  .doc-icon { color: var(--text-3); flex: 0 0 auto; }
+  .doc-icon svg { width: 16px; height: 16px; }
+  .doc-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc-close { opacity: 0; width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; color: var(--text-3); }
+  .doc-item:hover .doc-close { opacity: 1; }
+  .doc-close:hover { background: var(--inset); color: var(--text); }
+  .doc-close svg { width: 12px; height: 12px; }
+  .doc-meta { margin-top: 4px; font-size: 14px; color: var(--text-3); line-height: 1.4; white-space: normal; }
+  .doc-meta .warn { color: var(--red); }
+  .filters { display: flex; flex-direction: column; gap: 2px; }
+  .filter {
+    height: 32px; border-radius: 6px; display: flex; align-items: center; gap: 10px;
+    padding: 0 10px; font-size: 14px; color: var(--text-2); cursor: pointer;
+  }
+  .filter:hover { background: var(--inset); }
+  .filter.active { background: var(--accent-weak); color: var(--accent-text); font-weight: 620; }
+  .filter .dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
+  .filter .count { margin-left: auto; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .filter.active .count { color: var(--accent-text); }
+  .index-card {
+    margin-top: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .index-title { font-size: 14px; font-weight: 620; color: var(--text-2); }
+  .index-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text-3); line-height: 1.4; }
+  .index-row b { color: var(--text-2); font-weight: 560; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .index-rebuild { margin-top: 2px; font-size: 14px; color: var(--accent-text); text-align: left; padding: 0; }
+
+  /* ============ main ============ */
+  .main { min-width: 0; display: flex; flex-direction: column; background: var(--panel); position: relative; }
+  .summary {
+    height: 44px; flex: 0 0 44px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; padding: 0 16px; min-width: 0;
+  }
+  .summary h2 { font-size: 14px; font-weight: 620; margin: 0; white-space: nowrap; }
+  .count-plain { font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .progress-line {
+    position: absolute; left: 0; right: 0; top: 104px; height: 2px; overflow: hidden; z-index: 3;
+    opacity: 0; pointer-events: none;
+  }
+  .progress-line.on { opacity: 1; }
+  .progress-line::after {
+    content: ''; position: absolute; inset: 0; width: 40%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: slide 1.1s ease-in-out infinite;
+  }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+
+  .table-wrap { flex: 1; min-height: 0; overflow: auto; position: relative; }
+  .thead, .row {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(220px, 1.15fr) minmax(280px, 1.35fr);
+    align-items: center;
+    padding: 0 16px;
+  }
+  .thead {
+    position: sticky; top: 0; z-index: 2; height: 40px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--panel) 92%, var(--sidebar));
+    backdrop-filter: blur(6px);
+  }
+  .th {
+    font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--text-3);
+    display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; min-width: 0;
+  }
+  .th:hover { color: var(--text-2); }
+  .th .arrow { opacity: .65; display: grid; place-items: center; }
+  .th .arrow svg { width: 12px; height: 12px; }
+  .th:not(.sortable) { cursor: default; }
+  .row {
+    min-height: var(--row-h); padding-top: 10px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border); cursor: default; position: relative;
+    transition: background .1s ease;
+  }
+  .row:hover { background: var(--inset); }
+  .row.selected { background: var(--accent-weak); }
+  .row.selected::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+  .row:focus-visible { outline-offset: -2px; }
+  .cell { min-width: 0; padding-right: 12px; }
+  .req-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .req-meta { margin-top: 4px; font-size: 14px; color: var(--text-3); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status-text {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--text-2);
+  }
+  .status-text i { width: 6px; height: 6px; border-radius: 50%; }
+  .st-installed { color: var(--green); }
+  .st-installed i { background: var(--green); }
+  .st-alias { color: var(--blue); }
+  .st-alias i { background: var(--blue); }
+  .st-fallback { color: var(--amber); }
+  .st-fallback i { background: var(--amber); }
+  .st-missing { color: var(--red); }
+  .st-missing i { background: var(--red); }
+  .st-glyph { color: var(--orange); }
+  .st-glyph i { background: var(--orange); }
+  .st-embedded { color: var(--purple); }
+  .st-embedded i { background: var(--purple); }
+  .result-note { margin-top: 4px; font-size: 14px; color: var(--text-3); line-height: 1.4; }
+  .result-note.warn { color: var(--orange); }
+  .file-cell { position: relative; display: flex; align-items: center; gap: 6px; }
+  .file-main { min-width: 0; flex: 1; }
+  .file-name { font-size: 14px; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-dir { margin-top: 4px; font-family: var(--mono); font-size: 14px; color: var(--text-3); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .copy-mini {
+    opacity: 0; width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center;
+    color: var(--text-3); flex: 0 0 auto; transition: opacity .1s ease, background .1s ease;
+  }
+  .row:hover .copy-mini, .copy-mini:focus-visible { opacity: 1; }
+  .copy-mini:hover { background: var(--panel); color: var(--text); }
+  .copy-mini svg { width: 14px; height: 14px; }
+  .coverage { display: flex; align-items: center; gap: 7px; }
+  .cov-bar { width: 46px; height: 4px; border-radius: 2px; background: var(--inset); overflow: hidden; flex: 0 0 auto; }
+  .cov-bar i { display: block; height: 100%; background: var(--green); border-radius: 2px; }
+  .cov-bar i.warn { background: var(--orange); }
+  .cov-text { font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cov-text.warn { color: var(--orange); font-weight: 600; }
+  .scanning .table-wrap { pointer-events: none; }
+  .scanning .row { opacity: .55; }
+  .row-skeleton { height: var(--row-h); border-bottom: 1px solid var(--border); padding: 0 14px; display: flex; align-items: center; gap: 18px; }
+  .sk { height: 9px; border-radius: 3px; background: linear-gradient(90deg, var(--inset) 25%, var(--border) 37%, var(--inset) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+  .table-empty { display: grid; place-items: center; padding: 48px 24px; text-align: center; color: var(--text-3); }
+  .table-empty h3 { margin: 12px 0 4px; font-size: 16px; color: var(--text-2); }
+  .table-empty p { margin: 0; font-size: 14px; }
+
+  /* ============ empty state ============ */
+  .empty { flex: 1; display: grid; place-items: center; padding: 28px; overflow: auto; }
+  .empty-inner { width: min(680px, 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .dropzone {
+    width: 100%; border: 1.5px dashed var(--border-strong); border-radius: 13px;
+    padding: 34px 24px 30px; display: flex; flex-direction: column; align-items: center; gap: 9px;
+    background: linear-gradient(180deg, var(--panel), var(--inset));
+    cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .dropzone:hover, .dropzone.over { border-color: var(--accent); background: var(--accent-weak); }
+  .dropzone:active { transform: scale(.995); }
+  .drop-icon {
+    width: 58px; height: 58px; border-radius: 15px; background: var(--panel);
+    border: 1px solid var(--border); display: grid; place-items: center; color: var(--accent);
+    box-shadow: 0 4px 14px rgba(30, 35, 60, .08);
+    margin-bottom: 2px;
+  }
+  .drop-icon svg { width: 27px; height: 27px; }
+  .empty h2 { margin: 0; font-size: 24px; letter-spacing: -.015em; font-weight: 620; }
+  .empty p { margin: 0; font-size: 14px; color: var(--text-3); line-height: 1.55; text-align: center; }
+  .empty-actions { display: flex; gap: 7px; margin-top: 4px; }
+  .privacy { display: flex; align-items: center; gap: 5px; font-size: 14px; color: var(--text-3); }
+  .privacy svg { width: 12px; height: 12px; }
+  .link-btn { font-size: 14px; color: var(--accent-text); padding: 2px 4px; border-radius: 4px; }
+  .link-btn:hover { text-decoration: underline; }
+
+  /* ============ inspector ============ */
+  .inspector { min-width: 0; border-left: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; }
+  .insp-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); }
+  .insp-title { margin-top: 4px; font-size: 20px; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .insp-sub { margin-top: 4px; font-size: 14px; color: var(--text-3); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; line-height: 1.5; }
+  .insp-sub .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
+  .preview-card { margin: 12px 18px 0; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--inset); }
+  .preview-surface {
+    height: 170px; display: flex; align-items: center; justify-content: center; padding: 16px;
+    text-align: center; overflow: hidden; position: relative;
+  }
+  .preview-surface.light { background: #ffffff; color: #111217; }
+  .preview-surface.dark { background: #0e0f13; color: #f4f5f8; }
+  .preview-surface.grid {
+    background-color: #fff; color: #111217;
+    background-image:
+      linear-gradient(45deg, #eceef2 25%, transparent 25%),
+      linear-gradient(-45deg, #eceef2 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #eceef2 75%),
+      linear-gradient(-45deg, transparent 75%, #eceef2 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .preview-text {
+    font-size: var(--preview-size, 34px); line-height: 1.3; white-space: pre-wrap;
+    word-break: break-word; max-height: 100%; overflow: hidden; width: 100%;
+  }
+  .preview-controls { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--panel); }
+  .preview-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 14px; color: var(--text-2); }
+  .preview-input::placeholder { color: var(--text-3); }
+  .range { width: 80px; accent-color: var(--accent); height: 16px; }
+  .preview-size { font-size: 14px; color: var(--text-3); width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+  .bg-btn { width: 28px; height: 28px; border-radius: 4px; display: grid; place-items: center; color: var(--text-3); }
+  .bg-btn:hover { background: var(--inset); color: var(--text); }
+  .bg-btn svg { width: 15px; height: 15px; }
+  .tabs { display: flex; gap: 2px; padding: 10px 18px 0; border-bottom: 1px solid var(--border); }
+  .tab { height: 36px; padding: 0 10px; font-size: 14px; color: var(--text-3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .tab:hover { color: var(--text-2); }
+  .tab.active { color: var(--text); border-color: var(--accent); font-weight: 620; }
+  .insp-body { flex: 1; overflow: auto; padding: 14px 18px 22px; }
+
+  .section { margin-bottom: 18px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 620; color: var(--text-2); }
+  .match-card { border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; background: var(--inset); display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); gap: 4px; align-items: start; }
+  .match-col { min-width: 0; }
+  .match-label { display: block; font-size: 14px; color: var(--text-3); margin-bottom: 2px; }
+  .match-value { font-size: 14px; font-weight: 570; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+  .match-note { margin-top: 2px; font-size: 14px; color: var(--text-3); line-height: 1.4; overflow-wrap: anywhere; font-weight: 400; }
+  .match-arrow { color: var(--text-3); display: grid; place-items: center; padding-top: 15px; }
+  .match-arrow svg { width: 12px; height: 12px; }
+  .path-box { display: flex; gap: 6px; align-items: flex-start; border: 1px solid var(--border); border-radius: 7px; padding: 7px 8px; background: var(--panel); }
+  .path-text { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--text-2); word-break: break-all; }
+  .kv { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 5px 8px; font-size: 14px; }
+  .kv dt { color: var(--text-3); }
+  .kv dd { margin: 0; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .meta-grid { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .meta-item { display: grid; grid-template-columns: 124px minmax(0, 1fr); font-size: 14px; border-bottom: 1px solid var(--border); line-height: 1.45; }
+  .meta-item:last-child { border-bottom: 0; }
+  .meta-item .k { padding: 7px 10px; color: var(--text-3); background: var(--inset); }
+  .meta-item .v { padding: 7px 10px; color: var(--text-2); word-break: break-word; }
+  .meta-item .v.mono { font-family: var(--mono); font-size: 14px; }
+  .meta-group { margin-bottom: 12px; }
+  .meta-group:last-child { margin-bottom: 0; }
+  .meta-group-title { font-size: 14px; font-weight: 560; color: var(--text-2); margin: 0 0 6px 2px; }
+
+  .cov-summary { margin-bottom: 16px; }
+  .cov-line { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--text-3); line-height: 1.5; }
+  .cov-line b { font-size: 16px; font-weight: 600; color: var(--text); }
+  .cov-line .warn { color: var(--orange); }
+  .cov-track { height: 6px; border-radius: 3px; background: var(--inset); overflow: hidden; margin-top: 10px; }
+  .cov-track i { display: block; height: 100%; border-radius: 3px; background: var(--green); }
+  .cov-track i.warn { background: var(--orange); }
+  .char-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .char-chip { min-width: 26px; height: 26px; padding: 0 6px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--panel); color: var(--red); border-radius: 4px; font-family: var(--mono); font-size: 14px; }
+  .plain-line { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+  .note { font-size: 14px; color: var(--text-3); line-height: 1.55; margin-top: 8px; }
+
+  .engine-list { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .engine-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 40px; gap: 10px; padding: 10px; border-bottom: 1px solid var(--border); font-size: 14px; align-items: start; }
+  .engine-row:last-child { border-bottom: 0; }
+  .engine-row.active { background: var(--accent-weak); }
+  .engine-row.disabled { opacity: .42; }
+  .engine-name { font-weight: 600; color: var(--text-2); line-height: 1.4; }
+  .engine-result { min-width: 0; color: var(--text-2); }
+  .engine-result b { font-weight: 560; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+  .engine-result span { display: block; color: var(--text-3); font-size: 14px; margin-top: 2px; line-height: 1.4; }
+  .engine-badge { justify-self: end; font-size: 14px; color: var(--text-3); }
+  .engine-row.active .engine-badge { color: var(--accent-text); font-weight: 620; }
+
+  .insp-empty { flex: 1; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--text-3); }
+  .insp-empty svg { width: 28px; height: 28px; margin: 0 auto 8px; opacity: .7; }
+  .insp-empty p { margin: 0; font-size: 14px; line-height: 1.5; }
+
+  /* ============ status bar ============ */
+  .statusbar {
+    height: 34px; flex: 0 0 34px; display: flex; align-items: center; gap: 12px;
+    padding: 0 14px; border-top: 1px solid var(--border); background: var(--sidebar);
+    font-size: 14px; color: var(--text-3);
+  }
+  .statusbar b { font-weight: 560; color: var(--text-2); }
+  .statusbar .spacer { flex: 1; }
+  .statusbar span { white-space: nowrap; }
+  .statusbar .sep { width: 1px; height: 14px; background: var(--border); }
+
+  /* ============ overlay / dialog ============ */
+  .overlay {
+    position: fixed; inset: 0; z-index: 50; background: rgba(11, 13, 18, .44);
+    backdrop-filter: blur(3px); display: grid; place-items: center; padding: 24px;
+    animation: fade .14s ease;
+  }
+  @keyframes fade { from { opacity: 0; } }
+  .dialog {
+    width: min(720px, 100%); max-height: min(800px, 90vh); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 28px 90px rgba(10,12,20,.38);
+    display: flex; flex-direction: column; overflow: hidden;
+    animation: pop .16s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.99); } }
+  .dialog-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; }
+  .dialog-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--accent-weak); color: var(--accent-text); display: grid; place-items: center; flex: 0 0 auto; }
+  .dialog-icon svg { width: 19px; height: 19px; }
+  .dialog-title { font-size: 18px; font-weight: 620; letter-spacing: -.01em; }
+  .dialog-sub { margin-top: 3px; font-size: 14px; color: var(--text-3); line-height: 1.5; }
+  .dialog-close { margin-left: auto; width: 32px; height: 32px; border-radius: 5px; display: grid; place-items: center; color: var(--text-3); }
+  .dialog-close:hover { background: var(--inset); color: var(--text); }
+  .dialog-close svg { width: 16px; height: 16px; }
+  .dialog-body { padding: 14px 20px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+  .dialog-foot { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: var(--sidebar); }
+  .dialog-foot .total { font-size: 14px; color: var(--text-3); margin-right: auto; font-variant-numeric: tabular-nums; }
+  .pack-list { border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 340px; }
+  .pack-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .pack-item:last-child { border-bottom: 0; }
+  .pack-item:hover { background: var(--inset); }
+  .check { width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 4px; display: grid; place-items: center; color: #fff; background: var(--panel); flex: 0 0 auto; }
+  .check.on { background: var(--accent); border-color: var(--accent); }
+  .check svg { width: 12px; height: 12px; }
+  .pack-main { flex: 1; min-width: 0; }
+  .pack-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pack-sub { margin-left: 8px; font-weight: 400; color: var(--text-3); }
+  .pack-sub .warn { color: var(--amber); }
+  .pack-size { font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .badge { font-size: 14px; padding: 1px 4px; border-radius: 3px; background: var(--inset); color: var(--text-3); white-space: nowrap; }
+  .badge.warn { background: var(--amber-bg); color: var(--amber); }
+  .badge.danger { background: var(--red-bg); color: var(--red); }
+  .path-line { display: flex; align-items: flex-start; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); margin-top: 12px; }
+  .path-line .path-label { flex: 0 0 auto; font-size: 14px; color: var(--text-3); padding-top: 1px; }
+  .path-line .path-text { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--text-2); word-break: break-all; }
+  .field-row { display: flex; gap: 10px; align-items: center; }
+  .field-label { width: 84px; flex: 0 0 auto; font-size: 14px; color: var(--text-3); }
+  .input {
+    flex: 1; height: 36px; border: 1px solid var(--border-strong); border-radius: 6px;
+    background: var(--panel); padding: 0 10px; font-size: 14px; color: var(--text-2); font-family: var(--mono);
+    min-width: 0;
+  }
+  .input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+  .seg-wide { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg-wide button { flex: 1; height: 34px; font-size: 14px; color: var(--text-3); background: var(--panel); }
+  .seg-wide button:hover { background: var(--inset); }
+  .seg-wide button.active { background: var(--accent-weak); color: var(--accent-text); font-weight: 620; }
+  .opts { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px 18px; }
+  .opt { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); }
+  .opt input { accent-color: var(--accent); }
+  .progress { height: 6px; background: var(--inset); border-radius: 3px; overflow: hidden; }
+  .progress i { display: block; width: 0; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s ease; }
+  .success { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 28px 12px 22px; }
+  .success-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--green-bg); color: var(--green); display: grid; place-items: center; }
+  .success-icon svg { width: 24px; height: 24px; }
+  .success h3 { margin: 0; font-size: 18px; }
+  .success p { margin: 0; font-size: 14px; color: var(--text-3); font-family: var(--mono); word-break: break-all; }
+
+  /* ============ menu ============ */
+  .menu {
+    position: fixed; z-index: 70; width: 440px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 18px 60px rgba(15,18,28,.24);
+    padding: 6px; animation: pop .13s cubic-bezier(.2,.8,.2,1);
+  }
+  .menu-label { font-size: 14px; font-weight: 620; color: var(--text-3); padding: 8px 10px 4px; }
+  .menu-item { display: flex; gap: 10px; padding: 10px 12px; border-radius: 7px; cursor: pointer; align-items: flex-start; }
+  .menu-item:hover { background: var(--inset); }
+  .menu-item.active { background: var(--accent-weak); }
+  .menu-item.disabled { opacity: .42; cursor: not-allowed; }
+  .menu-radio { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--border-strong); margin-top: 2px; flex: 0 0 auto; display: grid; place-items: center; }
+  .menu-item.active .menu-radio { border-color: var(--accent); background: var(--accent); }
+  .menu-item.active .menu-radio::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+  .menu-main { flex: 1; min-width: 0; }
+  .menu-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; line-height: 1.4; }
+  .menu-desc { font-size: 14px; color: var(--text-3); margin-top: 3px; line-height: 1.5; }
+  .menu-hint { font-size: 14px; color: var(--text-3); font-weight: 500; }
+  .menu-foot { border-top: 1px solid var(--border); margin-top: 6px; padding: 8px 10px 4px; font-size: 14px; color: var(--text-3); line-height: 1.5; }
+
+  /* ============ drop overlay ============ */
+  .drop-overlay {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    background: rgba(79, 91, 213, .08); backdrop-filter: blur(2px);
+    padding: 16px;
+  }
+  .drop-overlay.on { display: block; }
+  .drop-frame {
+    width: 100%; height: 100%; border: 2px dashed var(--accent); border-radius: 14px;
+    display: grid; place-items: center; background: color-mix(in srgb, var(--panel) 76%, transparent);
+  }
+  .drop-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px 32px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .drop-card .drop-icon { margin-bottom: 0; }
+  .drop-card h2 { margin: 0; font-size: 20px; }
+  .drop-card p { margin: 0; font-size: 14px; color: var(--text-3); max-width: 360px; line-height: 1.5; }
+
+  /* ============ toasts ============ */
+  body.nomotion *, body.nomotion *::before, body.nomotion *::after { animation: none !important; transition: none !important; }
+  .toasts { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 7px; z-index: 80; }
+  .toast {
+    min-width: 240px; max-width: 400px; background: #1d1f26; color: #f1f2f6;
+    border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; gap: 8px; align-items: flex-start;
+    box-shadow: 0 10px 34px rgba(0,0,0,.28); animation: toastIn .18s cubic-bezier(.2,.8,.2,1);
+    line-height: 1.5;
+  }
+  html[data-theme="dark"] .toast { background: #2b2d37; }
+  .toast svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
+  .toast.success svg { color: #63e2ab; }
+  .toast.warn svg { color: #ffc56b; }
+  .toast.info svg { color: #9fb1ff; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(6px); } }
+
+  /* ============ responsive ============ */
+  @media (max-width: 1360px) {
+    .workspace { grid-template-columns: 220px minmax(0, 1fr) 340px; }
+    .thead, .row { grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.1fr) minmax(250px, 1.35fr); }
+    .search { width: 210px; }
+  }
+  @media (max-width: 1100px) {
+    .workspace { grid-template-columns: 220px minmax(0, 1fr); }
+    .inspector { display: none; }
+    .thead, .row { grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.2fr) minmax(280px, 1.5fr); }
+  }
+  @media (max-height: 840px) {
+    .row { min-height: 64px; }
+    .index-card { display: none; }
+  }
+  @media (max-width: 820px) {
+    body { background: var(--panel); }
+    .window { width: 100vw; height: 100vh; border-radius: 0; border: 0; }
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+    .toolbar .search { display: none; }
+    .thead, .row { grid-template-columns: minmax(140px, 1fr) minmax(180px, 1.1fr) minmax(200px, 1.3fr); }
+  }
+</style>
+<style id="ricoui-tokens">
+  /* RicoUI-inspired tactile skin. Mirrors src/ui/theme.ts. */
+  :root {
+    --ink: #101940; --bg: #eef2f9; --window: #f7f9fd; --panel: #ffffff;
+    --sidebar: #eef2f9; --inset: #e8ecf7;
+    --border: #dbe0ed; --border-strong: #bec5d5;
+    --text: #101940; --text-2: #38445c; --text-3: #8791a8;
+    --accent: #1957b7; --accent-strong: #12458e; --accent-weak: #dbe7fb; --accent-text: #194c9d;
+    --accent-ring: rgba(45, 109, 195, .24);
+    --green: #115739; --green-bg: #dff3e8;
+    --blue: #194c9d; --blue-bg: #dbe7fb;
+    --amber: #966400; --amber-bg: #fff3d6;
+    --orange: #b54708; --orange-bg: #fff0e4;
+    --red: #96272f; --red-bg: #fbe4e6;
+    --purple: #5b3f9e; --purple-bg: #eee8ff;
+    --shadow: 0 10px 0 rgba(16,25,64,.10), 0 26px 70px rgba(16,25,64,.22);
+    --hard-shadow: 0 4px 0 rgba(16,25,64,.14);
+    --key-shadow: 0 3px 0 #12458e;
+  }
+  html[data-theme="dark"] {
+    --ink: #465269; --bg: #10141d; --window: #171d2a; --panel: #1d2433;
+    --sidebar: #171d2a; --inset: #252f3a;
+    --border: #343f55; --border-strong: #465269;
+    --text: #eef3fc; --text-2: #a0aec7; --text-3: #64738d;
+    --accent: #8baed3; --accent-strong: #c0d7f1; --accent-weak: #293e56; --accent-text: #e3efff;
+    --accent-ring: rgba(164, 190, 217, .22);
+    --green: #71c19a; --green-bg: #173428;
+    --blue: #9bb9dd; --blue-bg: #1b2b3e;
+    --amber: #f0c264; --amber-bg: #2a2211;
+    --orange: #ffa06a; --orange-bg: #2c1c12;
+    --red: #f8b7ba; --red-bg: #2c1717;
+    --purple: #c3a6ff; --purple-bg: #221a33;
+    --shadow: 0 10px 0 rgba(0,0,0,.32), 0 28px 80px rgba(0,0,0,.55);
+    --hard-shadow: 0 4px 0 rgba(0,0,0,.28);
+  }
+  body {
+    background:
+      radial-gradient(900px 620px at 8% -10%, rgba(9,85,255,.16), transparent 62%),
+      radial-gradient(760px 520px at 104% 108%, rgba(255,134,25,.13), transparent 58%),
+      var(--bg);
+  }
+  .window {
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    background: var(--window);
+  }
+  .titlebar {
+    height: 50px; flex: 0 0 50px; padding: 0 14px;
+    background: var(--window);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(150deg, #3474c8, #1957b7 62%, #12458e);
+    border: 2px solid var(--ink);
+    box-shadow: 0 2px 0 #0b3370;
+    color: #fff;
+  }
+  .brand-mark svg { width: 14px; height: 14px; }
+  .brand { color: var(--text); font-weight: 700; }
+  .doc-title { color: var(--text-2); font-weight: 500; }
+  .title-sep { background: var(--border-strong); }
+  .icon-btn { width: 32px; height: 32px; border-radius: 8px; color: var(--text-2); }
+  .icon-btn:hover { background: var(--accent-weak); color: var(--accent-text); }
+  .win-controls button { width: 32px; height: 28px; border-radius: 5px; color: var(--text-2); }
+
+  .toolbar {
+    height: 64px; flex: 0 0 64px; padding: 0 16px;
+    background: var(--window);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .btn {
+    --face-top: #f0f5ff; --face: #dbe7fb; --edge: #9bb6e0; --base: #a7c0e3; --fg: #194c9d;
+    height: 36px; padding: 0 14px; border-radius: 10px;
+    border: 1px solid transparent;
+    background: linear-gradient(150deg, var(--face-top), var(--face)) padding-box,
+                linear-gradient(145deg, var(--edge), var(--base)) border-box;
+    color: var(--fg); font-size: 14px; font-weight: 600;
+    box-shadow: inset 0 1px 0 #ffffff80, 0 3px 0 var(--base);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn.btn, .btn.btn:hover, .btn.secondary, .btn.outline, .btn.success, .btn.danger {
+    background: linear-gradient(150deg, var(--face-top), var(--face)) padding-box,
+                linear-gradient(145deg, var(--edge), var(--base)) border-box;
+  }
+  .btn.btn { color: var(--fg); box-shadow: inset 0 1px 0 #ffffff80, 0 3px 0 var(--base); }
+  .btn:hover { filter: brightness(1.035); }
+  .btn.btn:hover { box-shadow: inset 0 1px 0 #ffffff80, 0 3px 0 var(--base); }
+  .btn:active, .btn.is-pressed {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 2px var(--base);
+  }
+  .btn.btn:active { box-shadow: inset 0 1px 2px var(--base); }
+  .btn:focus-visible, .backend-btn:focus-visible {
+    outline: 3px solid #2d6dc3; outline-offset: 3px;
+  }
+  .btn[disabled] { opacity: .5; pointer-events: none; }
+  .btn.primary { --face-top: #3474c8; --face: #1957b7; --edge: #174da3; --base: #12458e; --fg: #fff; }
+  .btn.secondary { --face-top: #f0f5ff; --face: #dbe7fb; --edge: #9bb6e0; --base: #a7c0e3; --fg: #194c9d; }
+  .btn.outline { --face-top: #fdfdff; --face: #eef2f9; --edge: #9baecb; --base: #b5c3d8; --fg: #1c263b; }
+  .btn.success { --face-top: #26815a; --face: #115739; --edge: #0c5637; --base: #0b432d; --fg: #fff; }
+  .btn.danger { --face-top: #b83d45; --face: #96272f; --edge: #8b222b; --base: #771d25; --fg: #fff; }
+  .btn.ghost { background: transparent; color: #25549c; border-color: transparent; box-shadow: none; }
+  .btn.ghost:hover { background: #eaf1fc; filter: none; }
+  .btn.ghost:active { background: #dbe7fb; transform: translateY(1px); box-shadow: none; }
+  html[data-theme="dark"] .btn.primary { --face-top: #c0d7f1; --face: #8baed3; --edge: #7b9dc2; --base: #496888; --fg: #13263c; }
+  html[data-theme="dark"] .btn.secondary { --face-top: #3b5470; --face: #293e56; --edge: #607e9e; --base: #1b2b3e; --fg: #e3efff; }
+  html[data-theme="dark"] .btn.outline { --face-top: #344351; --face: #252f3a; --edge: #687c91; --base: #17212b; --fg: #eef3fc; }
+  html[data-theme="dark"] .btn.success { --face-top: #a3e4c2; --face: #71c19a; --edge: #60a481; --base: #32644e; --fg: #123523; }
+  html[data-theme="dark"] .btn.danger { --face-top: #f8b7ba; --face: #df8d95; --edge: #bd777f; --base: #81434b; --fg: #421919; }
+  html[data-theme="dark"] .btn.ghost { color: #adc8ec; }
+  html[data-theme="dark"] .btn.ghost:hover { background: #253747; }
+  html[data-theme="dark"] .btn.ghost:active { background: #1e2e3e; }
+  .btn svg { width: 16px; height: 16px; }
+
+  .search {
+    width: 250px; height: 36px; border: 1px solid var(--border-strong);
+    border-radius: 10px; background: var(--panel);
+    box-shadow: inset 0 1px 2px rgba(16,25,64,.07);
+  }
+  .search:focus-within {
+    border-color: #2d6dc3;
+    box-shadow: inset 0 1px 2px rgba(16,25,64,.07), 0 0 0 3px var(--accent-ring);
+  }
+  .backend-btn {
+    --face-top: #fdfdff; --face: #eef2f9; --edge: #9baecb; --base: #b5c3d8; --fg: #1c263b;
+    height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px;
+    background: linear-gradient(150deg, var(--face-top), var(--face)) padding-box,
+                linear-gradient(145deg, var(--edge), var(--base)) border-box;
+    color: var(--fg); font-size: 14px; font-weight: 600;
+    box-shadow: inset 0 1px 0 #ffffff80, 0 3px 0 var(--base);
+  }
+  .backend-btn:hover { filter: brightness(1.035); }
+  .backend-btn:active { transform: translateY(3px); box-shadow: inset 0 1px 2px var(--base); }
+  html[data-theme="dark"] .backend-btn { --face-top: #344351; --face: #252f3a; --edge: #687c91; --base: #17212b; --fg: #eef3fc; }
+</style>
+<style id="ricoui-layout">
+  .workspace {
+    padding: 12px 14px; gap: 12px;
+    grid-template-columns: 236px minmax(0, 1fr) 372px;
+    background: var(--bg);
+  }
+  .workspace.no-doc { grid-template-columns: 236px minmax(0, 1fr); }
+  .sidebar, .main, .inspector {
+    min-height: 0;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: var(--hard-shadow), 0 12px 30px rgba(16,25,64,.10);
+    overflow: hidden;
+  }
+  .sidebar { padding: 12px 12px 10px; background: var(--sidebar); gap: 10px; overflow: auto; }
+  .sidebar .side-head { padding: 0 8px 6px; }
+  .side-head-left { display: flex; align-items: center; gap: 8px; }
+  #docList { display: flex; flex-direction: column; gap: 4px; }
+  .doc-modes {
+    display: flex; align-items: center; gap: 2px; padding: 2px;
+    border: 1px solid var(--border-strong); border-radius: 8px; background: var(--inset);
+  }
+  .doc-modes button {
+    height: 24px; padding: 0 8px; border-radius: 6px;
+    font-size: 14px; font-weight: 600; color: var(--text-3);
+  }
+  .doc-modes button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 0 rgba(16,25,64,.10); }
+  html[data-theme="dark"] .doc-modes button.active { box-shadow: 0 1px 0 rgba(0,0,0,.28); }
+  .doc-item.aggregate { border: 1px dashed var(--border-strong); background: var(--panel); }
+  .doc-item.aggregate:hover { background: #f7faff; }
+  html[data-theme="dark"] .doc-item.aggregate:hover { background: var(--inset); }
+  .doc-item.aggregate.active { border: 2px solid var(--accent); box-shadow: 0 2px 0 var(--accent-weak); }
+  .doc-item.aggregate .aggregate-icon { color: var(--accent-text); }
+  .doc-count { margin-left: auto; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .side-title { color: var(--text); font-weight: 650; letter-spacing: 0; }
+  .side-count { color: var(--text-3); }
+  .doc-item { border-radius: 12px; padding: 10px; border: 1px solid transparent; }
+  .doc-item:hover { background: #f7faff; }
+  html[data-theme="dark"] .doc-item:hover { background: var(--inset); }
+  .doc-item.active {
+    background: var(--panel);
+    border: 2px solid var(--accent);
+    box-shadow: 0 2px 0 var(--accent-weak);
+  }
+  .doc-name { color: var(--text); font-weight: 600; }
+  .doc-meta { color: var(--text-3); }
+  .filter { height: 29px; border-radius: 8px; color: var(--text-2); }
+  .filter:hover { background: var(--inset); }
+  .filter.active { background: var(--accent-weak); color: var(--accent-text); }
+  .filter .count { color: var(--text-3); }
+  .index-card {
+    background: var(--panel); border: 1px solid var(--border-strong); border-radius: 12px;
+    box-shadow: 0 2px 0 rgba(16,25,64,.08); padding: 12px;
+  }
+  .index-title { color: var(--text); font-weight: 650; }
+  .index-row { color: var(--text-3); }
+  .index-row b { color: var(--text-2); }
+  .index-rebuild { color: var(--accent-text); font-weight: 600; margin-top: 0; }
+
+  .main { position: relative; display: flex; flex-direction: column; }
+  .summary {
+    height: 44px; flex: 0 0 44px; padding: 0 16px;
+    background: var(--sidebar); border-bottom: 1px solid var(--border-strong);
+  }
+  .summary h2 { color: var(--text); font-weight: 650; }
+  .progress-line { top: 44px; }
+  .thead {
+    height: 40px; padding: 0 16px; background: var(--sidebar);
+    border-bottom: 2px solid var(--ink);
+  }
+  .thead, .row { grid-template-columns: 190px 210px minmax(0, 1fr); padding: 0 16px; }
+  .table-wrap.aggregate .thead, .table-wrap.aggregate .row { grid-template-columns: 180px 200px minmax(0, 1fr) 84px; }
+  .cell-used { display: flex; align-items: flex-start; padding-top: 2px; }
+  .used-in {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 14px; color: var(--text-3); white-space: nowrap; cursor: help;
+    border-bottom: 1px dotted var(--border-strong);
+  }
+  .used-in svg { width: 14px; height: 14px; }
+  .used-in:hover { color: var(--accent-text); border-color: var(--accent); }
+  .used-in:focus-visible { outline: 2px solid #2d6dc3; outline-offset: 2px; }
+  .th { color: var(--text-2); }
+  .row { min-height: 68px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .row:hover { background: #f7faff; }
+  html[data-theme="dark"] .row:hover { background: var(--inset); }
+  .row.selected { background: var(--accent-weak); }
+  .row.selected::before { width: 3px; background: var(--accent); }
+  .req-name { color: var(--text); font-weight: 600; }
+  .req-meta { color: var(--text-3); }
+  .result-note { color: var(--text-3); }
+  .file-name { color: var(--text); }
+  .file-dir { color: var(--text-3); }
+  .copy-mini { width: 26px; height: 26px; border: 1px solid var(--border); background: var(--panel); }
+  .table-empty { color: var(--text-3); }
+  .table-empty h3 { color: var(--text-2); }
+  .table-wrap.is-empty { overflow: hidden; }
+  .table-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; max-width: 380px; margin: 32px auto; padding: 24px;
+    border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--sidebar);
+  }
+  .table-empty svg { width: 28px; height: 28px; color: var(--text-3); }
+
+  .inspector { display: flex; flex-direction: column; }
+  .insp-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--border-strong); }
+  .insp-title { color: var(--text); font-size: 20px; font-weight: 650; }
+  .insp-sub { color: var(--text-3); }
+  .preview-card { margin: 12px 18px 0; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--inset); }
+  .preview-surface { height: 170px; }
+  .preview-controls { border-top: 1px solid var(--border); background: var(--panel); }
+  .tabs { border-bottom: 1px solid var(--border-strong); }
+  .tab.active { border-color: var(--accent); color: var(--text); }
+  .path-line { border-top: 1px solid var(--border-strong); padding: 10px 18px 0; }
+  .path-line .path-label { color: var(--text-3); }
+  .path-line .path-text { color: var(--text-2); }
+  .meta-grid { border: 1px solid var(--border-strong); }
+  .meta-item .k { background: var(--inset); color: var(--text-3); }
+  .meta-item .v { color: var(--text-2); }
+  .section-title { color: var(--text-2); }
+  .note { color: var(--text-3); }
+  .engine-list { border: 1px solid var(--border-strong); }
+  .engine-row { border-bottom: 1px solid var(--border); }
+  .engine-row.active { background: var(--accent-weak); }
+  .insp-empty { color: var(--text-3); }
+
+  .dropzone {
+    border: 2px dashed var(--border-strong);
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(16,25,64,.08) 1px, transparent 1.2px) 0 0 / 12px 12px,
+      var(--panel);
+    box-shadow: var(--hard-shadow);
+    padding: 38px 24px;
+  }
+  .dropzone:hover { border-color: var(--accent); background-color: var(--accent-weak); }
+  .empty h2 { color: var(--text); }
+  .empty p { color: var(--text-3); }
+  .drop-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: linear-gradient(150deg, #f0f5ff, #dbe7fb);
+    border: 2px solid var(--ink); box-shadow: 0 3px 0 #a7c0e3;
+    color: var(--accent-text);
+  }
+  html[data-theme="dark"] .dropzone {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(238,243,252,.08) 1px, transparent 1.2px) 0 0 / 12px 12px,
+      var(--panel);
+  }
+  html[data-theme="dark"] .drop-icon { background: linear-gradient(150deg,#3b5470,#293e56); box-shadow: 0 3px 0 #1b2b3e; }
+  .link-btn { color: var(--accent-text); }
+</style>
+<style id="ricoui-overlays">
+  .statusbar {
+    height: 36px; flex: 0 0 36px; padding: 0 16px;
+    background: #101940; color: #a8b3cf; border-top: 2px solid #101940;
+  }
+  .statusbar b { color: #eef3fc; }
+  .statusbar .sep { background: #465780; height: 14px; }
+  html[data-theme="dark"] .statusbar { background: #0b1230; border-top-color: #0b1230; color: #8791a8; }
+
+  .dialog {
+    width: min(720px, 100%); max-height: min(800px, 90vh);
+    border: 2px solid var(--ink); border-radius: 18px; background: var(--panel);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .dialog-head { padding: 18px 20px 14px; border-bottom: 2px solid var(--ink); background: var(--sidebar); }
+  .dialog-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(150deg, #3474c8, #1957b7);
+    border: 2px solid var(--ink); box-shadow: 0 2px 0 #0b3370; color: #fff;
+  }
+  .dialog-title { color: var(--text); font-size: 18px; font-weight: 650; }
+  .dialog-sub { color: var(--text-3); }
+  .dialog-close { width: 32px; height: 32px; border-radius: 8px; color: var(--text-2); }
+  .dialog-close:hover { background: var(--accent-weak); color: var(--accent-text); }
+  .dialog-body { padding: 14px 20px; gap: 12px; }
+  .dialog-foot { padding: 12px 20px; background: var(--sidebar); border-top: 1px solid var(--border-strong); }
+  .dialog-foot .total { color: var(--text-3); }
+  .pack-list { border: 1px solid var(--border-strong); border-radius: 10px; background: var(--panel); }
+  .pack-item { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  .pack-name { color: var(--text); font-weight: 600; }
+  .pack-sub { color: var(--text-3); }
+  .pack-size { color: var(--text-3); }
+  .check { border: 2px solid var(--border-strong); background: var(--panel); }
+  .check.on { background: var(--accent); border-color: var(--accent); }
+  .field-label { color: var(--text-3); }
+  .input {
+    height: 36px; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--panel); color: var(--text-2);
+    box-shadow: inset 0 1px 2px rgba(16,25,64,.06);
+  }
+  .input:focus { border-color: #2d6dc3; box-shadow: inset 0 1px 2px rgba(16,25,64,.06), 0 0 0 3px var(--accent-ring); }
+  .seg-wide { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--panel); }
+  .seg-wide button.active { background: var(--accent-weak); color: var(--accent-text); }
+  .opt { color: var(--text-2); }
+  .progress { background: var(--inset); }
+  .progress i { background: var(--accent); }
+  .success-icon { background: var(--green-bg); color: var(--green); }
+  .success h3 { color: var(--text); }
+  .success p { color: var(--text-3); }
+
+  .menu {
+    width: 440px; border: 2px solid var(--ink); border-radius: 14px;
+    background: var(--panel); box-shadow: 0 6px 0 rgba(16,25,64,.12), 0 20px 50px rgba(16,25,64,.22);
+    padding: 6px;
+  }
+  .menu-label { color: var(--text-2); font-weight: 650; padding: 8px 10px 4px; }
+  .menu-item { padding: 10px 12px; border-radius: 8px; }
+  .menu-item:hover { background: #f7faff; }
+  html[data-theme="dark"] .menu-item:hover { background: var(--inset); }
+  .menu-item.active { background: var(--accent-weak); }
+  .menu-radio { width: 16px; height: 16px; margin-top: 2px; border: 1px solid var(--border-strong); }
+  .menu-item.active .menu-radio { background: var(--accent); border-color: var(--accent); }
+  .menu-title { color: var(--text); font-weight: 600; }
+  .menu-desc { color: var(--text-3); }
+  .menu-hint { color: var(--text-3); }
+  .menu-foot { border-top: 1px solid var(--border); color: var(--text-3); }
+
+  .toast {
+    background: #101940; color: #eef3fc; border: 1px solid #465780;
+    border-radius: 10px; box-shadow: 0 5px 0 rgba(16,25,64,.18), 0 18px 44px rgba(16,25,64,.32);
+  }
+  .tooltip {
+    position: fixed; z-index: 300; max-width: 340px; padding: 10px 12px;
+    border: 2px solid var(--ink); border-radius: 10px; background: var(--panel);
+    color: var(--text-2); font-size: 14px; line-height: 1.5;
+    box-shadow: 0 4px 0 rgba(16,25,64,.14), 0 18px 36px rgba(16,25,64,.20);
+    pointer-events: none; opacity: 0; transform: translateY(4px);
+    transition: opacity .12s ease, transform .12s ease;
+  }
+  .tooltip.on { opacity: 1; transform: translateY(0); }
+  .tooltip b { display: block; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+  .tooltip .tip-file { white-space: nowrap; }
+  html[data-theme="dark"] .tooltip { box-shadow: 0 4px 0 rgba(0,0,0,.28), 0 18px 36px rgba(0,0,0,.42); }
+  html[data-theme="dark"] .toast { background: #0b1230; border-color: #465269; }
+  .drop-frame { border: 3px dashed var(--accent); border-radius: 18px; background: color-mix(in srgb, var(--panel) 82%, transparent); }
+  .drop-card { border: 2px solid var(--ink); border-radius: 18px; box-shadow: var(--hard-shadow); }
+  .drop-card h2 { color: var(--text); font-size: 20px; }
+
+  @media (max-width: 1360px) {
+    .workspace { padding: 10px; gap: 10px; grid-template-columns: 214px minmax(0, 1fr) 330px; }
+    .workspace.no-doc { grid-template-columns: 214px minmax(0, 1fr); }
+    .thead, .row { grid-template-columns: 175px 195px minmax(0, 1fr); }
+    .table-wrap.aggregate .thead, .table-wrap.aggregate .row { grid-template-columns: 160px 185px minmax(0, 1fr) 76px; }
+    .search { width: 210px; }
+  }
+  @media (max-width: 1100px) {
+    .workspace { grid-template-columns: 214px minmax(0, 1fr); }
+    .inspector { display: none; }
+    .thead, .row { grid-template-columns: 190px 220px minmax(0, 1fr); }
+    .table-wrap.aggregate .thead, .table-wrap.aggregate .row { grid-template-columns: 180px 200px minmax(0, 1fr) 76px; }
+  }
+  @media (max-height: 840px) {
+    .row { min-height: 64px; }
+    .index-card { display: none; }
+  }
+  @media (max-width: 820px) {
+    body { background: var(--bg); }
+    .window { width: 100vw; height: 100vh; border-radius: 0; border: 0; }
+    .workspace { padding: 10px; grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+    .toolbar .search { display: none; }
+    .thead, .row { grid-template-columns: 150px 180px minmax(200px, 1fr); }
+    .table-wrap.aggregate .thead, .table-wrap.aggregate .row { grid-template-columns: 145px 170px minmax(170px, 1fr) 68px; }
+  }
+</style>
+</head>
+<body>
+<div class="window" id="window">
+  <header class="titlebar" id="titlebar">
+    <div class="traffic"><span></span><span></span><span></span></div>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h9a3 3 0 0 1 3 3v11"/><path d="M5 5v14h7"/><path d="M8 14l2.5-6 2.5 6"/><path d="M8.9 12h3.2"/></svg>
+      </span>
+      <span>ASSF</span>
+    </div>
+    <span class="title-sep"></span>
+    <span class="doc-title" id="docTitle">未打开文件</span>
+    <span class="spacer"></span>
+    <div class="titlebar-actions">
+      <button class="icon-btn" id="themeBtn" title="切换浅色/深色（⌘/Ctrl+Shift+L）" aria-label="切换主题"></button>
+    </div>
+    <div class="win-controls" aria-hidden="true">
+      <button tabindex="-1"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8"/></svg></button>
+      <button tabindex="-1"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="2.2" y="2.2" width="7.6" height="7.6"/></svg></button>
+      <button class="close" tabindex="-1"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.2"><path d="M2.3 2.3l7.4 7.4M9.7 2.3L2.3 9.7"/></svg></button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn secondary" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>添加字幕</button>
+      <button class="btn secondary" id="rescanBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>重新扫描</button>
+    </div>
+    <span class="spacer"></span>
+    <div class="toolbar-right">
+      <label class="search" for="searchInput">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索字体或文件" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="backend-btn" id="backendBtn" aria-haspopup="menu" aria-expanded="false">
+        <span id="backendLabel">libass（DirectWrite）</span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <button class="btn primary" id="packBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>打包字体</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="side-section">
+        <div class="side-head">
+          <div class="side-head-left"><span class="side-title">文件</span><span class="side-count" id="docCount">0</span></div>
+          <div class="doc-modes" id="docModes" role="group" aria-label="文件查看模式"></div>
+        </div>
+        <div id="docList"></div>
+      </section>
+      <section class="side-section" id="filterSection">
+        <div class="side-head"><span class="side-title">筛选</span><span class="side-count" id="filterCount">0</span></div>
+        <div class="filters" id="filterList"></div>
+      </section>
+      <div class="index-card">
+        <div class="index-title">查找设置</div>
+        <div class="index-row"><span>系统字体</span><b id="indexFonts">—</b></div>
+        <button class="index-rebuild" id="rebuildBtn">重新建立字体索引</button>
+      </div>
+    </aside>
+
+    <section class="main" id="mainPane">
+      <div class="summary" id="summaryBar"></div>
+      <div class="progress-line" id="progressLine"></div>
+      <div class="table-wrap" id="tableWrap"></div>
+    </section>
+
+    <aside class="inspector" id="inspector"></aside>
+  </main>
+
+  <footer class="statusbar" id="statusbar"></footer>
+</div>
+
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-frame">
+    <div class="drop-card">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      </div>
+      <h2>松开以检查字体</h2>
+      <p id="dropNames">.ass / .ssa 字幕会被解析，字体在本机查找，不会上传。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+<div id="menuRoot"></div>
+<div id="modalRoot"></div>
+<input type="file" id="fileInput" accept=".ass,.ssa,text/plain" multiple hidden>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     utilities
+     ====================================================================== */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtSize = (n) => {
+    if (!n) return '—';
+    if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+    if (n >= 1024) return Math.round(n / 1024) + ' KB';
+    return n + ' B';
+  };
+  const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+  const uid = (() => { let n = 0; return (p) => `${p}-${++n}`; })();
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  const params = new URLSearchParams(location.search);
+  const ua = navigator.userAgent;
+  const detectedPlatform = /Mac/i.test(ua) ? 'mac' : /Win/i.test(ua) ? 'win' : 'linux';
+  const platformKey = ['win', 'mac', 'linux'].includes(params.get('platform')) ? params.get('platform') : detectedPlatform;
+
+  /* ======================================================================
+     platform font data
+     ====================================================================== */
+  function F(o) {
+    return Object.assign({
+      family: '', subfamily: 'Regular', full: o.family, ps: '',
+      file: '', dir: '', index: 0, faces: 1, format: 'TrueType',
+      weight: 400, italic: false, size: 600000,
+      version: 'Version 1.000', designer: '—', manufacturer: '—',
+      copyright: '—', license: '—', fsType: 0,
+      glyphs: 1200, unitsPerEm: 1000, ascender: 880, descender: -220,
+      coverage: 'latin', scripts: ['Latin'], aliases: [], localized: [],
+      color: false, embedded: false,
+    }, o);
+  }
+
+  const WIN_FONTS = [
+    F({ family: 'Arial', full: 'Arial', ps: 'ArialMT', file: 'arial.ttf', dir: 'C:\\Windows\\Fonts',
+      size: 1_140_000, version: 'Version 7.00', designer: 'Monotype Imaging', manufacturer: 'Microsoft Corporation',
+      copyright: '© 2019 The Monotype Corporation. All rights reserved.', license: 'Microsoft supplied font',
+      fsType: 8, glyphs: 4014, unitsPerEm: 2048, ascender: 1854, descender: -434,
+      coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+    F({ family: 'Arial', subfamily: 'Bold Italic', full: 'Arial Bold Italic', ps: 'Arial-BoldItalicMT',
+      file: 'arialbi.ttf', dir: 'C:\\Windows\\Fonts', weight: 700, italic: true, size: 1_120_000,
+      version: 'Version 7.00', designer: 'Monotype Imaging', manufacturer: 'Microsoft Corporation',
+      copyright: '© 2019 The Monotype Corporation. All rights reserved.', license: 'Microsoft supplied font',
+      fsType: 8, glyphs: 4014, unitsPerEm: 2048, ascender: 1854, descender: -434,
+      coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+    F({ family: 'Microsoft YaHei UI', full: 'Microsoft YaHei UI', ps: 'MicrosoftYaHeiUI', file: 'msyh.ttc',
+      dir: 'C:\\Windows\\Fonts', index: 0, faces: 2, format: 'TrueType Collection', size: 19_600_000,
+      version: 'Version 6.25', designer: 'Microsoft Typography', manufacturer: 'Microsoft Corporation',
+      copyright: '© 2017 Microsoft Corporation. All rights reserved.', license: 'Microsoft supplied font',
+      fsType: 8, glyphs: 28694, unitsPerEm: 2048, ascender: 2167, descender: -536,
+      coverage: 'cjk', scripts: ['Latin', 'Han', 'Kana', 'Hangul'], localized: ['Microsoft YaHei', '微软雅黑'] }),
+    F({ family: 'SimHei', full: 'SimHei', ps: 'SimHei', file: 'simhei.ttf', dir: 'C:\\Windows\\Fonts',
+      size: 9_700_000, version: 'Version 5.03', designer: '中易中标', manufacturer: '北京中易中标电子信息技术有限公司',
+      copyright: '© 2002 北京中易中标电子信息技术有限公司', license: '中易字体授权',
+      fsType: 8, glyphs: 22000, unitsPerEm: 2048, ascender: 2167, descender: -536,
+      coverage: 'cjk', scripts: ['Latin', 'Han'], localized: ['中易黑体'] }),
+    F({ family: 'FZLanTingHeiS-DB-GB', full: 'FZLanTingHeiS-DB-GB', ps: 'FZLanTingHeiS-DB-GB',
+      file: 'FZLanTingHeiS-DB-GB.ttf', dir: 'C:\\Windows\\Fonts', weight: 600, size: 8_900_000,
+      version: 'Version 1.00', designer: '方正字库', manufacturer: '北京北大方正电子有限公司',
+      copyright: '© 方正字库', license: '方正字库商业授权',
+      fsType: 8, glyphs: 28000, unitsPerEm: 1000, ascender: 880, descender: -220,
+      coverage: 'cjk', scripts: ['Latin', 'Han'], localized: ['方正兰亭准黑_GBK', '方正兰亭黑_GBK'] }),
+    F({ family: 'Comic Sans MS', full: 'Comic Sans MS', ps: 'ComicSansMS', file: 'comic.ttf',
+      dir: 'C:\\Windows\\Fonts', size: 530_000, version: 'Version 5.14', designer: 'Vincent Connare',
+      manufacturer: 'Microsoft Corporation', copyright: '© 2019 Microsoft Corporation. All rights reserved.',
+      license: 'Microsoft supplied font', fsType: 8,
+      glyphs: 1800, unitsPerEm: 2048, ascender: 1854, descender: -434, coverage: 'latin', scripts: ['Latin'] }),
+    F({ family: 'Segoe UI', full: 'Segoe UI', ps: 'SegoeUI', file: 'segoeui.ttf', dir: 'C:\\Windows\\Fonts',
+      size: 1_700_000, version: 'Version 5.62', designer: 'Microsoft Typography', manufacturer: 'Microsoft Corporation',
+      copyright: '© 2019 Microsoft Corporation.', license: 'Microsoft supplied font', fsType: 8, glyphs: 3200, unitsPerEm: 2048, coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+    F({ family: 'Times New Roman', full: 'Times New Roman', ps: 'TimesNewRomanPSMT', file: 'times.ttf',
+      dir: 'C:\\Windows\\Fonts', size: 1_600_000, version: 'Version 7.00', designer: 'Monotype Imaging',
+      manufacturer: 'Microsoft Corporation', copyright: '© 2019 The Monotype Corporation.', license: 'Microsoft supplied font',
+      fsType: 8, glyphs: 4200, unitsPerEm: 2048, coverage: 'latin',
+      scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+  ];
+
+  const MAC_FONTS = [
+    F({ family: 'Arial', full: 'Arial', ps: 'ArialMT', file: 'Arial.ttf', dir: '/System/Library/Fonts/Supplemental',
+      size: 1_090_000, version: 'Version 5.21', designer: 'Monotype Imaging', manufacturer: 'Apple Inc.',
+      copyright: '© 2017 The Monotype Corporation. All rights reserved.', license: 'Apple system font',
+      fsType: 8, glyphs: 4014, unitsPerEm: 2048, ascender: 1854, descender: -434,
+      coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+    F({ family: 'Arial', subfamily: 'Bold Italic', full: 'Arial Bold Italic', ps: 'Arial-BoldItalicMT',
+      file: 'Arial Bold Italic.ttf', dir: '/System/Library/Fonts/Supplemental', weight: 700, italic: true,
+      size: 1_070_000, version: 'Version 5.21', designer: 'Monotype Imaging', manufacturer: 'Apple Inc.',
+      copyright: '© 2017 The Monotype Corporation. All rights reserved.', license: 'Apple system font',
+      fsType: 8, glyphs: 4014, unitsPerEm: 2048, ascender: 1854, descender: -434,
+      coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+    F({ family: 'PingFang SC', full: 'PingFang SC', ps: 'PingFangSC-Regular', file: 'PingFang.ttc',
+      dir: '/System/Library/Fonts', index: 0, faces: 6, format: 'TrueType Collection', size: 29_000_000,
+      version: 'Version 18.0d1e', designer: 'Apple Inc.', manufacturer: 'Apple Inc.',
+      copyright: '© 2015-2024 Apple Inc. All rights reserved.', license: 'Apple system font',
+      fsType: 8, glyphs: 68000, unitsPerEm: 1000, ascender: 1060, descender: -340,
+      coverage: 'cjk', scripts: ['Latin', 'Han', 'Kana'], localized: ['苹方-简'] }),
+    F({ family: 'Hiragino Sans GB', full: 'Hiragino Sans GB', ps: 'HiraginoSansGB-W3', file: 'Hiragino Sans GB.ttc',
+      dir: '/System/Library/Fonts', index: 0, faces: 2, format: 'TrueType Collection', size: 17_000_000,
+      version: 'Version 9.00', designer: '字游工房', manufacturer: 'Apple Inc.', copyright: '© 2000-2024 字游工房',
+      license: 'Apple system font', fsType: 8, glyphs: 30000, unitsPerEm: 1000,
+      coverage: 'cjk', scripts: ['Latin', 'Han', 'Kana'], localized: ['冬青黑体简体中文'] }),
+    F({ family: 'Songti SC', full: 'Songti SC', ps: 'STSongti-SC-Regular', file: 'Songti.ttc',
+      dir: '/System/Library/Fonts/Supplemental', index: 0, faces: 4, format: 'TrueType Collection',
+      size: 24_000_000, version: 'Version 14.0d1e', designer: '华文', manufacturer: 'Apple Inc.',
+      copyright: '© 2015-2024 Apple Inc.', license: 'Apple system font', fsType: 8, glyphs: 30000, unitsPerEm: 1000, coverage: 'cjk', scripts: ['Latin', 'Han'] }),
+    F({ family: 'Comic Sans MS', full: 'Comic Sans MS', ps: 'ComicSansMS', file: 'Comic Sans MS.ttf',
+      dir: '/System/Library/Fonts/Supplemental', size: 520_000, version: 'Version 5.14', designer: 'Vincent Connare',
+      manufacturer: 'Microsoft Corporation', copyright: '© 2019 Microsoft Corporation.', license: 'Microsoft supplied font',
+      fsType: 8, glyphs: 1800, unitsPerEm: 2048, ascender: 1854, descender: -434,
+      coverage: 'latin', scripts: ['Latin'] }),
+    F({ family: 'Helvetica', full: 'Helvetica', ps: 'Helvetica', file: 'Helvetica.ttc', dir: '/System/Library/Fonts',
+      index: 0, faces: 2, format: 'TrueType Collection', size: 1_600_000, version: 'Version 17.0d1e',
+      designer: 'Max Miedinger', manufacturer: 'Apple Inc.', copyright: '© 2015-2024 Apple Inc.',
+      license: 'Apple system font', fsType: 8, glyphs: 3000, unitsPerEm: 2048,
+      coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+    F({ family: 'Times New Roman', full: 'Times New Roman', ps: 'TimesNewRomanPSMT', file: 'Times New Roman.ttf',
+      dir: '/System/Library/Fonts/Supplemental', size: 1_500_000, version: 'Version 5.01', designer: 'Monotype Imaging',
+      manufacturer: 'Apple Inc.', copyright: '© 2017 The Monotype Corporation.', license: 'Apple system font',
+      fsType: 8, glyphs: 4200, unitsPerEm: 2048, coverage: 'latin',
+      scripts: ['Latin', 'Greek', 'Cyrillic'] }),
+  ];
+
+  const LINUX_FONTS = [
+    F({ family: 'Liberation Sans', full: 'Liberation Sans', ps: 'LiberationSans', file: 'LiberationSans-Regular.ttf',
+      dir: '/usr/share/fonts/truetype/liberation', size: 1_120_000, version: 'Version 2.1.5', designer: 'Red Hat',
+      manufacturer: 'Red Hat', copyright: '© 2012 Red Hat, Inc.', license: 'SIL Open Font License 1.1',
+      fsType: 0, glyphs: 3200, unitsPerEm: 2048, ascender: 1854, descender: -434,
+      coverage: 'latin', scripts: ['Latin', 'Greek', 'Cyrillic'], aliases: ['Arial', 'Helvetica'] }),
+    F({ family: 'Liberation Serif', full: 'Liberation Serif', ps: 'LiberationSerif', file: 'LiberationSerif-Regular.ttf',
+      dir: '/usr/share/fonts/truetype/liberation', size: 1_130_000, version: 'Version 2.1.5', designer: 'Red Hat',
+      manufacturer: 'Red Hat', copyright: '© 2012 Red Hat, Inc.', license: 'SIL Open Font License 1.1',
+      fsType: 0, glyphs: 3200, unitsPerEm: 2048, coverage: 'latin',
+      scripts: ['Latin', 'Greek', 'Cyrillic'], aliases: ['Times New Roman'] }),
+    F({ family: 'Noto Sans CJK SC', full: 'Noto Sans CJK SC', ps: 'NotoSansCJKsc-Regular',
+      file: 'NotoSansCJK-Regular.ttc', dir: '/usr/share/fonts/opentype/noto', index: 0, faces: 10,
+      format: 'OpenType Collection', size: 19_000_000, version: 'Version 2.004', designer: 'Google / Adobe',
+      manufacturer: 'Google', copyright: '© 2014-2024 Adobe and Google.', license: 'SIL Open Font License 1.1',
+      fsType: 0, glyphs: 65535, unitsPerEm: 1000, ascender: 880, descender: -120,
+      coverage: 'cjk', scripts: ['Latin', 'Han', 'Kana', 'Hangul'], localized: ['Noto Sans SC'] }),
+    F({ family: 'DejaVu Sans', full: 'DejaVu Sans', ps: 'DejaVuSans', file: 'DejaVuSans.ttf',
+      dir: '/usr/share/fonts/truetype/dejavu', size: 760_000, version: 'Version 2.37', designer: 'DejaVu Project',
+      manufacturer: 'DejaVu Project', copyright: '© 2003-2024 DejaVu Project.', license: 'Bitstream Vera / Public domain',
+      fsType: 0, glyphs: 5900, unitsPerEm: 2048, coverage: 'latin',
+      scripts: ['Latin', 'Greek', 'Cyrillic', 'Symbols'] }),
+  ];
+
+  const PLATFORMS = {
+    win: {
+      key: 'win', label: 'Windows 11', provider: 'DirectWrite', sep: '\\',
+      demoDir: 'C:\\Media\\Anime\\Frieren', defaultFont: 'Arial', cjkFont: 'Microsoft YaHei UI',
+      fonts: WIN_FONTS, fontCount: 1284,
+      previewFallback: '"Segoe UI", "Microsoft YaHei", sans-serif',
+      backends: ['libass', 'gdi', 'dwrite'],
+      chrome: 'win',
+    },
+    mac: {
+      key: 'mac', label: 'macOS 15', provider: 'CoreText', sep: '/',
+      demoDir: '/Users/you/Movies/Frieren', defaultFont: 'Helvetica', cjkFont: 'PingFang SC',
+      fonts: MAC_FONTS, fontCount: 2031,
+      previewFallback: '-apple-system, "PingFang SC", "Hiragino Sans", sans-serif',
+      backends: ['libass', 'coretext'],
+      chrome: 'mac',
+    },
+    linux: {
+      key: 'linux', label: 'Ubuntu 24.04', provider: 'fontconfig', sep: '/',
+      demoDir: '/home/you/Videos/Frieren', defaultFont: 'Liberation Sans', cjkFont: 'Noto Sans CJK SC',
+      fonts: LINUX_FONTS, fontCount: 987,
+      previewFallback: '"Noto Sans CJK SC", "Noto Sans", "DejaVu Sans", sans-serif',
+      backends: ['libass', 'fontconfig'],
+      chrome: 'win',
+    },
+  };
+
+  const P = PLATFORMS[platformKey];
+  const fontByFamily = (name) => P.fonts.find((f) => f.family === name) || P.fonts[0];
+
+  /* ======================================================================
+     backends
+     ====================================================================== */
+  // 查找方式的显示文案与说明；不直接暴露后端术语。
+  const BACKEND_TEXT = {
+    libass: { title: '按 libass 查找', desc: '与 mpv、PotPlayer 等播放器一致，按字幕实际用字逐字回退', hint: '推荐' },
+    gdi: { title: '按 VSFilter（GDI）查找', desc: '模拟 DirectVobSub / xy-VSFilter：按编码选字，缺字体时静默替换', hint: '仅 Windows' },
+    dwrite: { title: '只使用 DirectWrite', desc: '只查 Windows 系统字体集合，找不到时不回退', hint: '仅 Windows' },
+    coretext: { title: '只使用 CoreText', desc: '只查 macOS 系统字体与系统级联列表', hint: '仅 macOS' },
+    fontconfig: { title: '只使用 fontconfig', desc: '使用 fontconfig 的别名与替换规则', hint: '仅 Linux' },
+  };
+  const BACKENDS = [
+    { id: 'libass', label: 'libass', provider: P.provider, platforms: ['win', 'mac', 'linux'] },
+    { id: 'gdi', label: 'VSFilter（GDI）', provider: 'GDI', platforms: ['win'] },
+    { id: 'dwrite', label: 'DirectWrite', provider: 'DWrite', platforms: ['win'] },
+    { id: 'coretext', label: 'CoreText', provider: 'CoreText', platforms: ['mac'] },
+    { id: 'fontconfig', label: 'fontconfig', provider: 'fontconfig', platforms: ['linux'] },
+  ];
+
+  function backendLabel(id) {
+    if (id === 'libass') return `libass（${P.provider}）`;
+    const b = BACKENDS.find((x) => x.id === id);
+    return b ? b.label : id;
+  }
+  function backendAvailable(id) {
+    const b = BACKENDS.find((x) => x.id === id);
+    return !!b && b.platforms.includes(P.key);
+  }
+
+  /* ======================================================================
+     demo documents
+     ====================================================================== */
+  function style(o) {
+    return Object.assign({
+      bold: false, italic: false, encoding: 1, usage: 0,
+      sample: '', coverageText: '', uniqueCount: 0, embedded: false,
+    }, o);
+  }
+
+  function demoDoc(id, name, fileName, meta, styles) {
+    const path = P.demoDir + P.sep + fileName;
+    return {
+      id, name, path, dir: P.demoDir, size: meta.size, modified: meta.modified,
+      resolution: meta.resolution, events: meta.events, dropped: false,
+      styles: styles.map((s, i) => Object.assign({ id: `${id}-s${i + 1}` }, s)),
+    };
+  }
+
+  const FRIEREN = demoDoc('demo-frieren', '[Subs] Frieren - 01.ass', '[Subs] Frieren - 01.ass',
+    { size: '2.4 MB', modified: '今天 14:02', resolution: '1920 × 1080', events: 412 },
+    [
+      style({ name: 'Default', family: 'Arial', encoding: 1, usage: 412,
+        sample: 'The quick brown fox jumps over the lazy dog.',
+        coverageText: 'The quick brown fox jumps over the lazy dog. 0123456789', uniqueCount: 96 }),
+      style({ name: 'Chinese', family: 'Microsoft YaHei UI', encoding: 134, usage: 286,
+        sample: '愿你走过漫长的夜，仍能看见星光。',
+        coverageText: '愿你走过漫长的夜，仍能看见星光。葬送的芙莉莲', uniqueCount: 312 }),
+      style({ name: 'Typeset', family: '方正兰亭准黑_GBK', bold: true, encoding: 134, usage: 92,
+        sample: '葬送のフリーレン', coverageText: '葬送のフリーレン 第二話 瓦礫の街', uniqueCount: 240 }),
+      style({ name: 'JP Sign', family: 'Source Han Sans HW', encoding: 128, usage: 64,
+        sample: '永遠の夜を越えて、君に会いに行く。',
+        coverageText: '永遠の夜を越えて、君に会いに行く。旅立ちの朝', uniqueCount: 180 }),
+      style({ name: 'Karaoke', family: 'Comic Sans MS', bold: true, italic: true, encoding: 0, usage: 48,
+        sample: 'Karaoke 君の声', coverageText: 'Karaoke 君の声 0123456789', uniqueCount: 42 }),
+      style({ name: 'EN Title', family: 'Neue Haas Grotesk Display Pro 65 Medium', encoding: 0, usage: 18,
+        sample: 'FRIEREN — BEYOND JOURNEY’S END',
+        coverageText: 'FRIEREN — BEYOND JOURNEY’S END 0123456789', uniqueCount: 42 }),
+      style({ name: 'Note', family: '@SimHei', encoding: 134, usage: 6,
+        sample: '第二話 ／ 瓦礫の街', coverageText: '第二話 ／ 瓦礫の街 葬送', uniqueCount: 18 }),
+      style({ name: 'Insert Song', family: 'Iwata Mincho Pro', encoding: 128, usage: 4,
+        sample: '旅立ちの朝', coverageText: '旅立ちの朝 君の声', uniqueCount: 28,
+        embedded: true, embeddedFile: 'IwataMinchoPro.otf' }),
+    ]);
+
+  const MV = demoDoc('demo-mv', 'MV - 03.ass', 'MV - 03.ass',
+    { size: '860 KB', modified: '昨天 21:40', resolution: '1280 × 720', events: 132 },
+    [
+      style({ name: 'Default', family: 'Arial', encoding: 1, usage: 96,
+        sample: 'Stay with me, through the night.', coverageText: 'Stay with me, through the night. 0123', uniqueCount: 48 }),
+      style({ name: 'Title', family: 'Times New Roman', encoding: 1, usage: 24,
+        sample: 'MUSIC VIDEO', coverageText: 'MUSIC VIDEO 2024', uniqueCount: 18 }),
+      style({ name: 'Sign', family: 'Arial', encoding: 1, usage: 12,
+        sample: '2024.10 — TOKYO', coverageText: '2024.10 — TOKYO', uniqueCount: 16 }),
+    ]);
+
+  /* ======================================================================
+     lookup engine (simulation)
+     ====================================================================== */
+  function norm(s) { return String(s || '').trim().replace(/^@/, '').toLowerCase(); }
+  function stripAt(s) { return String(s || '').replace(/^@/, ''); }
+
+  function isCJK(cp) {
+    return (cp >= 0x2e80 && cp <= 0x9fff) || (cp >= 0xf900 && cp <= 0xfaff) ||
+      (cp >= 0xff00 && cp <= 0xffef) || (cp >= 0x3040 && cp <= 0x30ff) ||
+      (cp >= 0xac00 && cp <= 0xd7af) || (cp >= 0x20000 && cp <= 0x3ffff);
+  }
+  function isLatinExt(cp) {
+    return (cp >= 0x20 && cp <= 0x24f) || (cp >= 0x1e00 && cp <= 0x1eff) ||
+      (cp >= 0x2000 && cp <= 0x206f) || (cp >= 0x20a0 && cp <= 0x20cf);
+  }
+  function isGreekCyrillic(cp) { return cp >= 0x370 && cp <= 0x52f; }
+
+  function covers(font, ch) {
+    const cp = ch.codePointAt(0);
+    if (cp <= 0x20) return true;
+    if (cp <= 0x7e) return true;
+    if (font.coverage === 'all') return true;
+    if (font.coverage === 'cjk') return isLatinExt(cp) || isGreekCyrillic(cp) || isCJK(cp);
+    if (font.coverage === 'latin') return isLatinExt(cp) || isGreekCyrillic(cp);
+    return isLatinExt(cp);
+  }
+
+  function needsCJK(text) {
+    for (const ch of String(text || '')) if (isCJK(ch.codePointAt(0))) return true;
+    return false;
+  }
+
+  function findExact(name, st) {
+    const n = norm(stripAt(name));
+    if (!n) return null;
+    let best = null;
+    let bestScore = Infinity;
+    const wantW = st.bold ? 700 : 400;
+    for (const f of P.fonts) {
+      const names = [f.family, f.full, f.ps, ...(f.localized || [])];
+      if (!names.some((x) => norm(x) === n)) continue;
+      const score = Math.abs((f.weight || 400) - wantW) + ((!!f.italic === !!st.italic) ? 0 : 260);
+      if (score < bestScore) { best = f; bestScore = score; }
+    }
+    return best;
+  }
+
+  function findAlias(name) {
+    const n = norm(stripAt(name));
+    if (!n) return null;
+    for (const f of P.fonts) {
+      if ((f.aliases || []).some((a) => norm(a) === n)) return f;
+    }
+    return null;
+  }
+
+  function pickFallback(st) {
+    return needsCJK(st.coverageText || st.sample) ? fontByFamily(P.cjkFont) : fontByFamily(P.defaultFont);
+  }
+
+  function pickGdi(st) {
+    const enc = Number(st.encoding);
+    const cjkEnc = [128, 129, 134, 136].includes(enc);
+    return (cjkEnc || needsCJK(st.coverageText || st.sample))
+      ? fontByFamily(P.cjkFont) : fontByFamily(P.defaultFont);
+  }
+
+  function embeddedFont(st) {
+    return F({
+      family: st.family, subfamily: 'Embedded', full: st.family, ps: st.family,
+      file: st.embeddedFile || `${stripAt(st.family)}.otf`, dir: '内嵌于字幕',
+      format: 'OpenType', size: 4_200_000, version: '字幕附件副本', designer: '—',
+      manufacturer: '—', copyright: '随字幕附件提供', license: '随字幕附件提供',
+      fsType: 0, glyphs: 12000, unitsPerEm: 1000,
+      coverage: 'cjk', scripts: ['Latin', 'Han', 'Kana'], embedded: true,
+    });
+  }
+
+  function lookup(st, backend) {
+    if (st.embedded) {
+      return { kind: 'embedded', font: embeddedFont(st), reason: '字幕 [Fonts] 内嵌字体附件' };
+    }
+    const exact = findExact(st.family, st);
+    const alias = exact ? null : findAlias(st.family);
+    const cjk = needsCJK(st.coverageText || st.sample);
+
+    switch (backend) {
+      case 'libass':
+        if (exact) return { kind: 'exact', font: exact, reason: 'family / localized name 命中' };
+        if (alias) return { kind: 'alias', font: alias, reason: `libass 替换表 → ${alias.family}` };
+        return { kind: 'fallback', font: pickFallback(st), reason: '请求字体未安装，按字形覆盖回退' };
+      case 'gdi':
+        if (exact) return { kind: 'exact', font: exact, reason: 'GDI family 命中' };
+        return { kind: 'fallback', font: pickGdi(st), reason: `GDI 按 charset ${st.encoding} 静默替换` };
+      case 'dwrite':
+        if (exact) return { kind: 'exact', font: exact, reason: 'DirectWrite 系统集合命中' };
+        return { kind: 'missing', font: fontByFamily(P.defaultFont), reason: 'DirectWrite 未命中，回退默认字体' };
+      case 'coretext':
+        if (exact) return { kind: 'exact', font: exact, reason: 'CoreText 系统集合命中' };
+        return { kind: 'fallback', font: pickFallback(st), reason: 'CoreText cascade list' };
+      case 'fontconfig':
+        if (exact) return { kind: 'exact', font: exact, reason: 'FC_FAMILY 命中' };
+        if (alias) return { kind: 'alias', font: alias, reason: `FcFontMatch 别名 → ${alias.family}` };
+        return { kind: 'fallback', font: pickFallback(st), reason: 'FcFontMatch 回退' };
+      default:
+        return { kind: 'missing', font: fontByFamily(P.defaultFont), reason: '未知查找方式' };
+    }
+  }
+
+  function uniqueChars(text) {
+    const set = new Set();
+    for (const ch of String(text || '')) {
+      const cp = ch.codePointAt(0);
+      if (cp <= 0x20) continue;
+      set.add(ch);
+    }
+    return [...set];
+  }
+
+  function coverageFor(st, font) {
+    const chars = uniqueChars(st.coverageText || st.sample);
+    const missing = chars.filter((ch) => !covers(font, ch));
+    const total = Math.max(st.uniqueCount || 0, chars.length, 1);
+    return { total, missing, pct: clamp(Math.round(((total - missing.length) / total) * 100), 0, 100) };
+  }
+
+  const STATUS = {
+    installed: { label: '已安装', cls: 'installed', color: 'var(--green)' },
+    alias: { label: '别名', cls: 'alias', color: 'var(--blue)' },
+    fallback: { label: '替换', cls: 'fallback', color: 'var(--amber)' },
+    missing: { label: '未找到', cls: 'missing', color: 'var(--red)' },
+    glyph: { label: '缺字', cls: 'glyph', color: 'var(--orange)' },
+    embedded: { label: '内嵌', cls: 'embedded', color: 'var(--purple)' },
+  };
+
+  function shortReason(r) {
+    if (r.status === 'glyph') return `缺 ${r.coverage.missing.length} 个字，已用其他字体补足`;
+    if (r.status === 'missing') return '未安装，使用默认字体';
+    if (r.kind === 'embedded') return '字幕内嵌字体';
+    if (r.kind === 'exact') return '名称直接匹配';
+    if (r.kind === 'alias') return '名称映射为其他字体';
+    if (r.backend === 'gdi') return `未安装，按编码 ${r.style.encoding} 替换`;
+    return '未安装，已换用其他字体';
+  }
+
+  function computeResult(st, backend) {
+    const r = lookup(st, backend);
+    const cov = coverageFor(st, r.font);
+    let status = r.kind === 'exact' ? 'installed'
+      : r.kind === 'alias' ? 'alias'
+      : r.kind === 'fallback' ? 'fallback'
+      : r.kind === 'embedded' ? 'embedded' : 'missing';
+
+    let glyphFont = null;
+    if ((status === 'installed' || status === 'alias' || status === 'embedded') && cov.missing.length) {
+      status = 'glyph';
+      glyphFont = pickFallback(st);
+      const gCov = coverageFor(st, glyphFont);
+      if (gCov.missing.length === cov.missing.length && r.font.coverage === 'latin') {
+        // The primary font lacks the script; the per-glyph face covers it.
+        glyphFont = needsCJK(st.coverageText || st.sample) ? fontByFamily(P.cjkFont) : glyphFont;
+      }
+    }
+    if (status === 'fallback' && cov.missing.length && cov.pct < 100 && needsCJK(st.coverageText || st.sample) && r.font.coverage === 'latin') {
+      // A Latin fallback cannot render CJK.
+      status = 'missing';
+    }
+    return { style: st, backend, kind: r.kind, status, font: r.font, glyphFont, reason: r.reason, coverage: cov };
+  }
+
+  function resultsFor(doc, backend) {
+    if (!doc._results || doc._backend !== backend) {
+      doc._results = doc.styles.map((st) => computeResult(st, backend));
+      doc._backend = backend;
+    }
+    return doc._results;
+  }
+
+  /* ======================================================================
+     ASS parser
+     ====================================================================== */
+  function decodeText(buf) {
+    const u8 = new Uint8Array(buf);
+    if (u8[0] === 0xff && u8[1] === 0xfe) return new TextDecoder('utf-16le').decode(u8.subarray(2));
+    if (u8[0] === 0xfe && u8[1] === 0xff) return new TextDecoder('utf-16be').decode(u8.subarray(2));
+    if (u8[0] === 0xef && u8[1] === 0xbb && u8[2] === 0xbf) return new TextDecoder('utf-8').decode(u8.subarray(3));
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); }
+    catch { try { return new TextDecoder('gbk').decode(u8); } catch { return new TextDecoder('utf-8').decode(u8); } }
+  }
+
+  function stripTags(s) {
+    return String(s || '')
+      .replace(/\{[^}]*\}/g, '')
+      .replace(/\\[Nn]/g, '\n')
+      .replace(/\\h/g, ' ')
+      .replace(/\r/g, '');
+  }
+
+  function splitFields(s) {
+    return String(s || '').split(',').map((x) => x.trim());
+  }
+
+  function parseASS(text, fileName) {
+    const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+    let section = '';
+    let styleFmt = [];
+    let eventFmt = [];
+    let resolution = '';
+    let playX = '', playY = '';
+    const styleMap = new Map();
+    const embeddedFiles = new Map();
+    let eventCount = 0;
+
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (/^\[.*\]$/.test(line)) { section = line.toLowerCase(); continue; }
+
+      if (section === '[script info]') {
+        let m = line.match(/^PlayResX:\s*(\d+)/i); if (m) playX = m[1];
+        m = line.match(/^PlayResY:\s*(\d+)/i); if (m) playY = m[1];
+        continue;
+      }
+
+      if (section === '[v4+ styles]' || section === '[v4 styles]') {
+        if (/^Format:/i.test(line)) { styleFmt = splitFields(line.slice(line.indexOf(':') + 1)).map((x) => x.toLowerCase()); continue; }
+        if (!/^Style:/i.test(line)) continue;
+        const vals = splitFields(line.slice(line.indexOf(':') + 1));
+        const get = (k) => { const i = styleFmt.indexOf(k); return i >= 0 ? (vals[i] ?? '') : ''; };
+        const name = get('name');
+        const family = get('fontname');
+        if (!name || !family) continue;
+        const encoding = Number(get('encoding') || '1');
+        const boldVal = get('bold');
+        const italicVal = get('italic');
+        styleMap.set(name, {
+          id: uid('st'), name, family, encoding: Number.isFinite(encoding) ? encoding : 1,
+          bold: Number(boldVal) !== 0 || /^-1$/.test(boldVal),
+          italic: Number(italicVal) !== 0 || /^-1$/.test(italicVal),
+          usage: 0, texts: [],
+        });
+        continue;
+      }
+
+      if (section === '[fonts]') {
+        const m = line.match(/^fontname:\s*(.+)$/i);
+        if (m) {
+          const f = m[1].trim();
+          const base = f.replace(/\.[^.]+$/, '');
+          embeddedFiles.set(base.toLowerCase(), f);
+        }
+        continue;
+      }
+
+      if (section === '[events]') {
+        if (/^Format:/i.test(line)) { eventFmt = splitFields(line.slice(line.indexOf(':') + 1)).map((x) => x.toLowerCase()); continue; }
+        if (!/^Dialogue:/i.test(line)) continue;
+        const vals = splitFields(line.slice(line.indexOf(':') + 1));
+        const si = eventFmt.indexOf('style');
+        const ti = eventFmt.length - 1;
+        const stName = si >= 0 ? (vals[si] ?? '') : '';
+        const st = styleMap.get(stName);
+        if (!st) continue;
+        eventCount++;
+        st.usage++;
+        const rawText = vals.slice(Math.max(ti, 0)).join(',');
+        const plain = stripTags(rawText).trim();
+        if (plain) st.texts.push(plain);
+      }
+    }
+
+    if (!styleMap.size) throw new Error('没有找到 [V4+ Styles] 中的样式');
+    if (playX && playY) resolution = `${playX} × ${playY}`;
+
+    const styles = [...styleMap.values()].map((st) => {
+      const allText = st.texts.join('\n');
+      const unique = new Set(uniqueChars(allText));
+      const embeddedFile = embeddedFiles.get(norm(st.family)) || embeddedFiles.get(norm(stripAt(st.family)));
+      return style({
+        id: st.id, name: st.name, family: fontNameFix(st.family), bold: st.bold, italic: st.italic,
+        encoding: st.encoding, usage: st.usage,
+        sample: (st.texts.find(Boolean) || st.family).slice(0, 120),
+        coverageText: allText.slice(0, 20000), uniqueCount: unique.size,
+        embedded: !!embeddedFile, embeddedFile,
+      });
+    });
+
+    return {
+      id: uid('doc'), name: fileName, path: P.demoDir + P.sep + fileName, dir: P.demoDir,
+      size: '—', modified: '刚刚', resolution: resolution || '—', events: eventCount,
+      dropped: true, styles,
+    };
+  }
+
+  function fontNameFix(s) { return String(s || '').trim(); }
+
+  /* ======================================================================
+     app state
+     ====================================================================== */
+  const state = {
+    docs: [],
+    activeDocId: null,
+    docMode: 'single',
+    selectedId: null,
+    backend: 'libass',
+    filter: 'all',
+    search: '',
+    sortKey: 'usage',
+    sortDir: 'desc',
+    theme: 'light',
+    scanning: false,
+    lastScanMs: 128,
+    scannedAt: '刚刚',
+    previewText: '',
+    previewSize: 28,
+    previewBg: 'light',
+    inspectorTab: 'meta',
+    pack: null,
+    dragDepth: 0,
+  };
+
+  const FILTERS = [
+    { id: 'all', label: '全部', color: 'var(--text-3)' },
+    { id: 'installed', label: '已安装', color: 'var(--green)' },
+    { id: 'alias', label: '别名', color: 'var(--blue)' },
+    { id: 'fallback', label: '未安装', color: 'var(--amber)' },
+    { id: 'glyph', label: '缺字', color: 'var(--orange)' },
+    { id: 'embedded', label: '字幕内嵌', color: 'var(--purple)' },
+  ];
+
+  const ICONS = {
+    file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',
+    files: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h7l4 4v11H9z"/><path d="M9 7h4"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 9v5M12 17.2v.1"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8.2v.1"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M14 7l5 5-5 5"/></svg>',
+    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    font: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l6-14 6 14"/><path d="M7.5 14h9"/><path d="M4 19h4M16 19h4"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
+    sortAsc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+    sortDesc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+  };
+
+  function pathOf(font) {
+    if (font.embedded) return `内嵌于字幕 · ${font.file}`;
+    if (!font.dir) return font.file || '—';
+    return font.dir.endsWith(P.sep) ? font.dir + font.file : font.dir + P.sep + font.file;
+  }
+
+  function activeDoc() { return state.docs.find((d) => d.id === state.activeDocId) || null; }
+  function activeResults() {
+    const doc = activeDoc();
+    return doc ? resultsFor(doc, state.backend) : [];
+  }
+  function resultId(r) {
+    return r.id || (r.style && r.style.id) || '';
+  }
+  function aggregateResults() {
+    const groups = new Map();
+    const priority = ['missing', 'fallback', 'glyph', 'alias', 'embedded', 'installed'];
+    for (const doc of state.docs) {
+      const list = resultsFor(doc, state.backend);
+      for (const r of list) {
+        const st = r.style;
+        const key = [st.family, st.name, st.encoding, st.bold ? 1 : 0, st.italic ? 1 : 0].join('|');
+        let g = groups.get(key);
+        if (!g) {
+          g = { ...r, id: 'agg-' + groups.size, docs: [], usage: 0 };
+          groups.set(key, g);
+        }
+        if (!g.docs.some((d) => d.docId === doc.id)) {
+          g.docs.push({ docId: doc.id, name: doc.name, status: r.status, reason: shortReason(r) });
+        }
+        g.usage += st.usage || 0;
+      }
+    }
+    const out = [...groups.values()];
+    for (const g of out) {
+      g.status = priority.find((s) => g.docs.some((d) => d.status === s)) || g.status;
+      const worst = g.docs.find((d) => d.status === g.status);
+      g.reason = worst ? worst.reason : shortReason(g);
+      g.docs.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return out;
+  }
+  function visibleResults() {
+    if (state.docMode === 'all' && state.docs.length > 1) return aggregateResults();
+    return activeResults();
+  }
+  function selectedResult() {
+    const list = visibleResults();
+    return list.find((r) => resultId(r) === state.selectedId) || null;
+  }
+  function countsOf(list) {
+    const c = { all: list.length, installed: 0, alias: 0, fallback: 0, missing: 0, glyph: 0, embedded: 0, problems: 0 };
+    for (const r of list) { c[r.status] = (c[r.status] || 0) + 1; }
+    c.problems = c.alias + c.fallback + c.missing + c.glyph;
+    return c;
+  }
+  function ensureSelection() {
+    const list = visibleResults();
+    if (!list.some((r) => resultId(r) === state.selectedId)) {
+      const first = list[0];
+      state.selectedId = first ? resultId(first) : null;
+      state.previewText = first ? first.style.sample : '';
+    }
+  }
+
+  /* ======================================================================
+     rendering
+     ====================================================================== */
+  function renderAll() {
+    if (state.docMode === 'all' && state.docs.length < 2) state.docMode = 'single';
+    if (state.docs.length && !activeDoc()) state.activeDocId = state.docs[0].id;
+    const doc = activeDoc();
+    ensureSelection();
+    $('#docTitle').textContent = state.docMode === 'all' && state.docs.length > 1
+      ? `全部文件 · ${state.docs.length} 个字幕`
+      : (doc ? doc.name : '');
+    const sep = $('.title-sep');
+    if (sep) sep.style.display = state.docs.length ? 'inline-block' : 'none';
+    renderDocList();
+    renderFilterList();
+    renderSummary();
+    renderTable();
+    renderInspector();
+    renderStatus();
+    renderBackendLabel();
+    $('#indexFonts').textContent = fmtNum(P.fontCount) + ' 个';
+    $('#themeBtn').innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+    $('#rebuildBtn').disabled = state.scanning;
+    $('#packBtn').disabled = !state.docs.length;
+    $('#rescanBtn').disabled = !state.docs.length;
+    const filterSection = $('#filterSection');
+    if (filterSection) filterSection.style.display = state.docs.length ? 'flex' : 'none';
+    $('.workspace').classList.toggle('no-doc', !state.docs.length);
+    $('.main').classList.toggle('scanning', state.scanning);
+    $('#progressLine').classList.toggle('on', state.scanning);
+  }
+
+  function renderBackendLabel() {
+    $('#backendLabel').textContent = backendLabel(state.backend);
+    $('#backendBtn').setAttribute('aria-expanded', 'false');
+  }
+
+  function statusText(status) {
+    const s = STATUS[status] || STATUS.missing;
+    return `<span class="status-text st-${s.cls}"><i></i>${s.label}</span>`;
+  }
+
+  function docMeta(list, c) {
+    const missing = c.fallback + c.missing;
+    const bits = [`${list.length} 个字体`];
+    if (missing) bits.push(`${missing} 个未安装`);
+    if (c.glyph) bits.push(`${c.glyph} 个缺字`);
+    if (!missing && !c.glyph) bits.push('全部已安装');
+    return bits.join(' · ');
+  }
+
+  function renderDocList() {
+    const box = $('#docList');
+    const modes = $('#docModes');
+    $('#docCount').textContent = String(state.docs.length);
+    const modeAll = state.docMode === 'all' && state.docs.length > 1;
+    modes.style.display = state.docs.length > 1 ? 'flex' : 'none';
+    modes.innerHTML = state.docs.length > 1
+      ? [['all', '聚合'], ['single', '单文件']].map(([id, label]) => `
+        <button class="${state.docMode === id ? 'active' : ''}" data-doc-mode="${id}" aria-pressed="${state.docMode === id}">${label}</button>`).join('')
+      : '';
+    if (!state.docs.length) {
+      box.innerHTML = `<div style="padding:8px 8px 4px;font-size: 14px;color:var(--text-3);line-height:1.5">拖入 .ass / .ssa 开始检查。</div>`;
+      return;
+    }
+    const agg = aggregateResults();
+    const allMeta = docMeta(agg, countsOf(agg));
+    const aggregateItem = state.docs.length > 1 ? `
+      <div class="doc-item aggregate ${modeAll ? 'active' : ''}" data-doc-all="1" role="button" tabindex="0" aria-current="${modeAll}" title="查看全部字幕的聚合字体">
+        <div class="doc-row">
+          <span class="doc-icon aggregate-icon">${ICONS.files}</span>
+          <span class="doc-name">全部文件</span>
+          <span class="doc-count">${state.docs.length}</span>
+        </div>
+        <div class="doc-meta">${esc(allMeta)}</div>
+      </div>` : '';
+    const items = state.docs.map((d) => {
+      const list = resultsFor(d, state.backend);
+      const c = countsOf(list);
+      const active = !modeAll && d.id === state.activeDocId;
+      return `
+        <div class="doc-item ${active ? 'active' : ''}" data-doc="${esc(d.id)}" role="button" tabindex="0" aria-current="${active}" title="${modeAll ? '切换到该文件的单一列表' : esc(d.name)}">
+          <div class="doc-row">
+            <span class="doc-icon">${ICONS.file}</span>
+            <span class="doc-name" title="${esc(d.name)}">${esc(d.name)}</span>
+            <button class="doc-close" data-close-doc="${esc(d.id)}" title="关闭" aria-label="关闭 ${esc(d.name)}">${ICONS.close}</button>
+          </div>
+          <div class="doc-meta">${esc(docMeta(list, c))}</div>
+        </div>`;
+    }).join('');
+    box.innerHTML = aggregateItem + items;
+  }
+
+  function renderFilterList() {
+    const list = visibleResults();
+    const c = countsOf(list);
+    $('#filterCount').textContent = String(c.all);
+    $('#filterList').innerHTML = FILTERS.map((f) => `
+      <div class="filter ${state.filter === f.id ? 'active' : ''}" data-filter="${f.id}" role="button" tabindex="0">
+        <span class="dot" style="background:${f.color}"></span>
+        <span>${f.label}</span>
+        <span class="count">${f.id === 'all' ? c.all : f.id === 'fallback' ? (c.fallback + c.missing) : (c[f.id] || 0)}</span>
+      </div>`).join('');
+  }
+
+  function renderSummary() {
+    const bar = $('#summaryBar');
+    if (!state.docs.length) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    const aggregate = state.docMode === 'all' && state.docs.length > 1;
+    bar.innerHTML = `<h2>${aggregate ? '全部文件中的字体' : '字幕中的字体'}</h2>`;
+  }
+
+  function filteredResults() {
+    const list = visibleResults();
+    const q = state.search.trim().toLowerCase();
+    let out = list.filter((r) => {
+      if (state.filter === 'fallback') {
+        if (!(r.status === 'fallback' || r.status === 'missing')) return false;
+      } else if (state.filter !== 'all' && r.status !== state.filter) return false;
+      if (!q) return true;
+      const hay = [r.style.name, r.style.family, r.font.family, r.font.file, pathOf(r.font), (r.docs || []).map((d) => d.name).join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    const dir = state.sortDir === 'asc' ? 1 : -1;
+    out.sort((a, b) => {
+      let av, bv;
+      if (state.sortKey === 'name') { av = a.style.family.toLowerCase(); bv = b.style.family.toLowerCase(); }
+      else if (state.sortKey === 'status') { av = a.status; bv = b.status; }
+      else { av = a.usage ?? a.style.usage; bv = b.usage ?? b.style.usage; }
+      if (av < bv) return -1 * dir;
+      if (av > bv) return 1 * dir;
+      return a.style.name.localeCompare(b.style.name);
+    });
+    return out;
+  }
+
+  function sortArrow(key) {
+    if (state.sortKey !== key) return '';
+    return `<span class="arrow">${state.sortDir === 'asc' ? ICONS.sortAsc : ICONS.sortDesc}</span>`;
+  }
+
+  function showTooltipFor(el) {
+    const tip = $('#tooltip');
+    if (!tip) return;
+    const lines = (el.getAttribute('data-used') || '').split('\n').filter(Boolean);
+    if (!lines.length) return;
+    tip.innerHTML = `<b>用于 ${lines.length} 个文件</b>` + lines.map((line) => `<div class="tip-file">${esc(line)}</div>`).join('');
+    tip.classList.add('on');
+    const rect = el.getBoundingClientRect();
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let left = rect.left;
+    let top = rect.bottom + 8;
+    if (left + tw > innerWidth - 8) left = innerWidth - tw - 8;
+    if (left < 8) left = 8;
+    if (top + th > innerHeight - 8) top = rect.top - th - 8;
+    if (top < 8) top = 8;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+
+  function hideTooltip() {
+    const tip = $('#tooltip');
+    if (tip) tip.classList.remove('on');
+  }
+
+  function renderTable() {
+    const wrap = $('#tableWrap');
+    const aggregate = state.docMode === 'all' && state.docs.length > 1;
+    hideTooltip();
+    const doc = activeDoc();
+    if (!doc) { wrap.classList.remove('is-empty', 'aggregate'); wrap.innerHTML = emptyStateHTML(); return; }
+    if (state.scanning) {
+      wrap.classList.remove('is-empty', 'aggregate');
+      wrap.innerHTML = `<div class="thead">
+          <div class="th th-name">字体</div><div class="th th-status">检查结果</div><div class="th th-file">字体文件</div>
+        </div>` + Array.from({ length: 6 }).map(() => `
+          <div class="row-skeleton">
+            <span class="sk" style="width:32%"></span><span class="sk" style="width:26%"></span><span class="sk" style="width:28%"></span>
+          </div>`).join('');
+      return;
+    }
+    const list = filteredResults();
+    if (!list.length) {
+      wrap.classList.add('is-empty');
+      wrap.classList.remove('aggregate');
+      wrap.innerHTML = `<div class="table-empty">${ICONS.font}<h3>没有符合条件的字体</h3><p>清除搜索或切换筛选条件。</p></div>`;
+      return;
+    }
+    wrap.classList.remove('is-empty');
+    wrap.classList.toggle('aggregate', aggregate);
+    const head = `
+      <div class="thead">
+        <div class="th th-name sortable" data-sort="name">字体 ${sortArrow('name')}</div>
+        <div class="th th-status sortable" data-sort="status">检查结果 ${sortArrow('status')}</div>
+        <div class="th th-file">字体文件</div>
+        ${aggregate ? '<div class="th th-used">用于</div>' : ''}
+      </div>`;
+    wrap.innerHTML = head + list.map((r) => {
+      const st = r.style;
+      const font = r.font;
+      const rid = resultId(r);
+      const isSel = rid === state.selectedId;
+      const actualNote = shortReason(r);
+      const noteWarn = r.status === 'glyph' || r.status === 'missing';
+      const flags = st.bold && st.italic ? '粗斜体' : st.bold ? '粗体' : st.italic ? '斜体' : '常规';
+      const meta = [st.name, flags, `编码 ${st.encoding < 0 ? '自动' : st.encoding}`].join(' · ');
+      const fileDir = font.embedded ? '字幕附件' : (font.dir || '—');
+      const usedDocs = aggregate && r.docs
+        ? r.docs.map((d) => `${d.name} · ${(STATUS[d.status] || STATUS.missing).label}`).join('\n')
+        : '';
+      const usedCell = aggregate && r.docs
+        ? `<div class="cell cell-used"><span class="used-in" tabindex="0" aria-label="查看这个字体用于哪些文件" data-used="${esc(usedDocs)}">${ICONS.files}<span>${r.docs.length} 个</span></span></div>`
+        : '';
+      return `
+        <div class="row ${isSel ? 'selected' : ''}" data-style="${esc(rid)}" tabindex="0" role="row" aria-selected="${isSel}">
+          <div class="cell cell-name">
+            <div class="req-name" title="${esc(st.family)}">${esc(st.family)}</div>
+            <div class="req-meta" title="${esc(meta)}">${esc(meta)}</div>
+          </div>
+          <div class="cell cell-result">
+            <div>${statusText(r.status)}</div>
+            <div class="result-note ${noteWarn ? 'warn' : ''}" title="${esc(actualNote)}">${esc(actualNote)}</div>
+          </div>
+          <div class="cell cell-file">
+            <div class="file-cell">
+              <div class="file-main">
+                <div class="file-name" title="${esc(font.file)}">${esc(font.file || '—')}</div>
+                <div class="file-dir" title="${esc(fileDir)}">${esc(fileDir)}</div>
+              </div>
+              ${font.file && !font.embedded ? `<button class="copy-mini" data-copy="${esc(pathOf(font))}" title="复制完整路径" aria-label="复制路径">${ICONS.copy}</button>` : ''}
+            </div>
+          </div>
+          ${usedCell}
+        </div>`;
+    }).join('');
+  }
+
+  function emptyStateHTML() {
+    return `
+      <div class="empty">
+        <div class="empty-inner">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0">
+            <div class="drop-icon">${ICONS.upload}</div>
+            <h2>拖入字幕，检查字体</h2>
+            <p>支持 .ass / .ssa</p>
+            <div class="empty-actions">
+              <button class="btn primary" id="pickBtn">选择字幕文件</button>
+            </div>
+            <button class="link-btn" id="demoBtn">没有字幕？打开示例</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderInspector() {
+    const box = $('#inspector');
+    const r = selectedResult();
+    if (!r) {
+      box.innerHTML = `<div class="insp-empty"><div>${ICONS.font}<p>选择一个字体<br>查看信息和预览</p></div></div>`;
+      return;
+    }
+    const st = r.style;
+    const font = r.font;
+    const path = pathOf(font);
+    const sample = state.previewText || st.sample || st.family;
+    const previewFamily = stripAt(font.family);
+    box.innerHTML = `
+      <div class="insp-head">
+        <div class="insp-title" title="${esc(font.family)}">${esc(font.family)}</div>
+        <div class="insp-sub">${statusText(r.status)}</div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-surface ${state.previewBg}" id="previewSurface">
+          <div class="preview-text" id="previewText" style="font-size:${state.previewSize}px;line-height:1.28;font-family:'${esc(previewFamily)}', ${P.previewFallback};font-weight:${st.bold ? 700 : 400};font-style:${st.italic ? 'italic' : 'normal'}">${esc(sample)}</div>
+        </div>
+        <div class="preview-controls">
+          <input class="preview-input" id="previewInput" value="${esc(sample)}" placeholder="输入预览文字…" aria-label="预览文字">
+          <input class="range" id="previewRange" type="range" min="16" max="64" step="1" value="${state.previewSize}" aria-label="预览字号">
+          <span class="preview-size" id="previewSize">${state.previewSize}</span>
+          <button class="bg-btn" id="bgBtn" title="切换预览背景" aria-label="切换预览背景">${state.previewBg === 'dark' ? ICONS.sun : ICONS.grid}</button>
+        </div>
+      </div>
+
+      <div class="path-line">
+        <span class="path-label">文件</span>
+        <span class="path-text">${esc(path)}</span>
+        ${font.embedded ? '' : `<button class="copy-mini" style="opacity:1" data-copy="${esc(path)}" aria-label="复制路径" title="复制路径">${ICONS.copy}</button>`}
+      </div>
+
+      <div class="tabs" role="tablist">
+        ${['meta:字体信息', 'glyph:字符覆盖', 'engines:查找对比'].map((t) => {
+          const [id, label] = t.split(':');
+          return `<button class="tab ${state.inspectorTab === id ? 'active' : ''}" data-tab="${id}" role="tab" aria-selected="${state.inspectorTab === id}">${label}</button>`;
+        }).join('')}
+      </div>
+      <div class="insp-body" id="inspBody">${inspectorBody(r)}</div>`;
+  }
+
+  function inspectorBody(r) {
+    if (state.inspectorTab === 'glyph') return glyphTab(r);
+    if (state.inspectorTab === 'engines') return enginesTab(r);
+    return metaTab(r);
+  }
+
+  function styleNameCn(s) {
+    const map = { Regular: '常规', Normal: '常规', Bold: '粗体', Italic: '斜体', 'Bold Italic': '粗斜体', Medium: '中等', Light: '细体', Semibold: '半粗' };
+    return map[s] || s || '常规';
+  }
+
+  function weightCn(w) {
+    const n = Number(w) || 400;
+    if (n <= 150) return '极细';
+    if (n <= 250) return '特细';
+    if (n <= 350) return '细体';
+    if (n <= 450) return '常规';
+    if (n <= 550) return '中等';
+    if (n <= 650) return '半粗';
+    if (n <= 750) return '粗体';
+    if (n <= 850) return '特粗';
+    return '黑体';
+  }
+
+  function fsTypeCn(n) {
+    n = Number(n) || 0;
+    if (n & 0x0002) return '受限（仅预览/打印）';
+    if (n & 0x0008) return '可编辑嵌入';
+    if (n & 0x0004) return '仅预览/打印';
+    return '可安装嵌入';
+  }
+
+  function formatCn(s) {
+    const map = { 'TrueType': 'TrueType', 'OpenType': 'OpenType', 'TrueType Collection': 'TrueType 集合', 'OpenType Collection': 'OpenType 集合' };
+    return map[s] || s;
+  }
+
+  function scriptCn(s) {
+    const map = { Latin: '拉丁字母', Han: '汉字', Kana: '日文假名', Hangul: '韩文', Greek: '希腊字母', Cyrillic: '西里尔字母', Symbols: '符号' };
+    return map[s] || s;
+  }
+
+  function metaTab(r) {
+    const f = r.font;
+    const rows = [];
+    const sub = styleNameCn(f.subfamily);
+    if (sub !== '常规') rows.push(['字体样式', sub]);
+    if (f.full && f.full !== f.family) rows.push(['完整名称', f.full]);
+    rows.push(
+      ['PostScript 名称', f.ps || '—', true],
+      ['版本', f.version],
+      ['设计师', f.designer],
+      ['厂商', f.manufacturer],
+      ['许可', f.license],
+      ['版权', f.copyright],
+    );
+    const nums = [
+      ['字重', `${f.weight}（${weightCn(f.weight)}）`],
+      ['字形数量', fmtNum(f.glyphs)],
+      ['每 em 单位', fmtNum(f.unitsPerEm)],
+      ['上伸部', String(f.ascender)],
+      ['下伸部', String(f.descender)],
+      ['嵌入权限', fsTypeCn(f.fsType)],
+      ['文件格式', formatCn(f.format)],
+      ['字面', f.faces > 1 ? `第 ${f.index + 1} 个，共 ${f.faces} 个` : '单个字面'],
+    ];
+    return `
+      <div class="section">
+        <div class="meta-group">
+          <div class="meta-group-title">名称</div>
+          <div class="meta-grid">${rows.map(([k, v, mono]) => `
+            <div class="meta-item"><span class="k">${k}</span><span class="v ${mono ? 'mono' : ''}">${esc(v)}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="meta-group">
+          <div class="meta-group-title">字体</div>
+          <div class="meta-grid">${nums.map(([k, v]) => `
+            <div class="meta-item"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="note">信息读取自字体文件；集合字体显示当前字面。</div>
+      </div>`;
+  }
+
+  function glyphTab(r) {
+    const font = r.font;
+    const cov = r.coverage;
+    const scripts = (font.scripts || ['Latin']).map(scriptCn).join('、');
+    const missing = cov.missing.slice(0, 80);
+    return `
+      <div class="cov-summary">
+        <div class="cov-line"><b>已覆盖 ${fmtNum(Math.max(0, cov.total - cov.missing.length))} / ${fmtNum(cov.total)} 个字符</b>${cov.missing.length ? `<span class="warn">缺 ${cov.missing.length} 个</span>` : '<span>完整</span>'}</div>
+        <div class="cov-track"><i class="${cov.missing.length ? 'warn' : ''}" style="width:${cov.pct}%"></i></div>
+      </div>
+      ${cov.missing.length ? `<div class="section">
+        <div class="section-title">缺失字符</div>
+        <div class="char-chips">${missing.map((ch) => `<span class="char-chip" title="U+${ch.codePointAt(0).toString(16).toUpperCase()}">${esc(ch)}</span>`).join('')}${cov.missing.length > missing.length ? `<span class="char-chip">+${cov.missing.length - missing.length}</span>` : ''}</div>
+        <div class="note">libass 会为缺字逐个寻找字体；VSFilter 依赖系统的字体链接，结果随机器变化。</div>
+      </div>` : ''}
+      <div class="section">
+        <div class="section-title">包含字符</div>
+        <div class="plain-line">${esc(scripts || '未知')}</div>
+        <div class="note">统计自该样式的 ${r.style.usage} 条对白，已去除特效标签。只检查字体是否包含该字符，不检查连字与变体。</div>
+      </div>`;
+  }
+
+  function enginesTab(r) {
+    const st = r.style;
+    const rows = BACKENDS.map((b) => {
+      const avail = b.platforms.includes(P.key);
+      if (!avail) {
+        return `<div class="engine-row disabled">
+          <div class="engine-name">${esc(b.id === 'libass' ? `libass（${P.provider}）` : b.label)}</div>
+          <div class="engine-result"><b>当前平台不可用</b><span>${esc(BACKEND_TEXT[b.id].hint)}</span></div>
+          <div class="engine-badge">—</div>
+        </div>`;
+      }
+      const rr = computeResult(st, b.id);
+      return `<div class="engine-row ${b.id === state.backend ? 'active' : ''}">
+        <div class="engine-name">${esc(b.id === 'libass' ? `libass（${P.provider}）` : b.label)}</div>
+        <div class="engine-result"><b>${esc(rr.font.family)}</b><span>${esc(shortReason(rr))}</span></div>
+        <div class="engine-badge">${b.id === state.backend ? '当前' : ''}</div>
+      </div>`;
+    }).join('');
+    return `
+      <div class="section">
+        <div class="section-title">不同查找方式的结果</div>
+        <div class="engine-list">${rows}</div>
+        <div class="note">libass 按字体名称和实际用字查找；VSFilter 按编码交给系统，缺字体时可能悄悄换掉。</div>
+      </div>`;
+  }
+
+  function renderStatus() {
+    const doc = activeDoc();
+    if (!doc) {
+      $('#statusbar').innerHTML = `<span>准备就绪</span><span class="spacer"></span><span>${esc(backendLabel(state.backend))}</span><span class="sep"></span><span>${esc(P.label)}</span>`;
+      return;
+    }
+    $('#statusbar').innerHTML = `<span>${state.scanning ? '正在检查字体…' : '检查完成'}</span><span class="spacer"></span>
+      <span>${esc(backendLabel(state.backend))}</span><span class="sep"></span>
+      <span>${esc(P.label)}</span>`;
+  }
+
+  /* ======================================================================
+     actions
+     ====================================================================== */
+  function toast(msg, kind = 'success') {
+    const root = $('#toasts');
+    const el = document.createElement('div');
+    el.className = `toast ${kind}`;
+    el.innerHTML = `${kind === 'warn' ? ICONS.alert : kind === 'info' ? ICONS.info : ICONS.check}<div>${esc(msg)}</div>`;
+    root.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(4px)';
+      el.style.transition = 'opacity .2s ease, transform .2s ease';
+      setTimeout(() => el.remove(), 220);
+    }, 3200);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('已复制到剪贴板');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('已复制到剪贴板'); }
+      catch { toast('复制失败，请手动选择', 'warn'); }
+      ta.remove();
+    }
+  }
+
+  function selectDoc(id) {
+    state.docMode = 'single';
+    state.activeDocId = id;
+    const doc = activeDoc();
+    const list = doc ? resultsFor(doc, state.backend) : [];
+    state.selectedId = list[0] ? resultId(list[0]) : null;
+    const r = selectedResult();
+    state.previewText = r ? r.style.sample : '';
+    state.previewSize = 28;
+    state.previewBg = state.theme === 'dark' ? 'dark' : 'light';
+    renderAll();
+  }
+
+  function selectDocMode(mode) {
+    if (mode === 'all' && state.docs.length < 2) return;
+    state.docMode = mode;
+    if (mode === 'single' && !activeDoc() && state.docs.length) state.activeDocId = state.docs[0].id;
+    const first = visibleResults()[0];
+    state.selectedId = first ? resultId(first) : null;
+    state.previewText = first ? first.style.sample : '';
+    state.previewSize = 28;
+    renderAll();
+  }
+
+  function selectStyle(id) {
+    state.selectedId = id;
+    const r = selectedResult();
+    if (r) { state.previewText = r.style.sample; state.previewSize = 28; }
+    renderTable();
+    renderInspector();
+  }
+
+  function loadDemo(which = 'demo-frieren') {
+    for (const d of [FRIEREN, MV]) {
+      if (!state.docs.find((x) => x.id === d.id)) state.docs.push(d);
+    }
+    state.docMode = state.docs.length > 1 ? 'all' : 'single';
+    state.activeDocId = which;
+    state.selectedId = null;
+    state.previewText = '';
+    renderAll();
+    toast('已载入示例 · 2 个字幕');
+  }
+
+  function rescan(message) {
+    if (state.scanning) return;
+    state.scanning = true;
+    state.docs.forEach((d) => { d._results = null; });
+    renderAll();
+    setTimeout(() => {
+      state.scanning = false;
+      state.lastScanMs = 70 + Math.round(Math.random() * 110);
+      state.scannedAt = '刚刚';
+      renderAll();
+      if (message) toast(message);
+    }, 720);
+  }
+
+  function setBackend(id) {
+    if (!backendAvailable(id)) return;
+    state.backend = id;
+    state.docs.forEach((d) => { d._results = null; });
+    closeBackendMenu();
+    renderBackendLabel();
+    renderAll();
+    rescan(`已切换为 ${backendLabel(id)}`);
+  }
+
+  function openBackendMenu() {
+    closeBackendMenu();
+    const btn = $('#backendBtn');
+    const rect = btn.getBoundingClientRect();
+    const width = 440;
+    const left = clamp(rect.right - width, 12, window.innerWidth - width - 12);
+    const estimated = 460;
+    const below = rect.bottom + 6;
+    const top = below + estimated > window.innerHeight - 12
+      ? Math.max(12, rect.top - estimated - 6) : below;
+
+    const rows = BACKENDS.map((b) => {
+      const avail = b.platforms.includes(P.key);
+      const active = state.backend === b.id;
+      const txt = BACKEND_TEXT[b.id];
+      return `
+        <div class="menu-item ${active ? 'active' : ''} ${avail ? '' : 'disabled'}" data-backend="${b.id}" role="menuitemradio" aria-checked="${active}" aria-disabled="${!avail}">
+          <span class="menu-radio"></span>
+          <span class="menu-main">
+            <span class="menu-title">${esc(txt.title)}${b.id === 'libass' ? ' <span class="menu-hint">推荐</span>' : ''}${!avail ? ` <span class="menu-hint">${esc(txt.hint)}</span>` : ''}</span>
+            <span class="menu-desc">${esc(txt.desc)}${!avail ? '。当前平台不可用' : ''}</span>
+          </span>
+        </div>`;
+    }).join('');
+
+    const menu = document.createElement('div');
+    menu.className = 'menu';
+    menu.id = 'backendMenu';
+    menu.style.left = left + 'px';
+    menu.style.top = top + 'px';
+    menu.innerHTML = `
+      <div class="menu-label">按哪种方式查找</div>
+      ${rows}
+      <div class="menu-foot">切换只影响检查结果，不会修改字幕。</div>`;
+    $('#menuRoot').appendChild(menu);
+    btn.setAttribute('aria-expanded', 'true');
+
+    setTimeout(() => {
+      document.addEventListener('click', onDocClickCloseMenu);
+      document.addEventListener('keydown', onMenuKey);
+    }, 0);
+  }
+
+  function closeBackendMenu() {
+    const m = $('#backendMenu');
+    if (m) m.remove();
+    $('#backendBtn').setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', onDocClickCloseMenu);
+    document.removeEventListener('keydown', onMenuKey);
+  }
+  function onDocClickCloseMenu(e) {
+    if (!e.target.closest('#backendMenu') && !e.target.closest('#backendBtn')) closeBackendMenu();
+  }
+  function onMenuKey(e) { if (e.key === 'Escape') closeBackendMenu(); }
+
+  /* ======================================================================
+     pack dialog
+     ====================================================================== */
+  function collectPackFonts(docs, focusKey) {
+    const list = [];
+    for (const doc of docs) list.push(...resultsFor(doc, state.backend));
+    const map = new Map();
+    for (const r of list) {
+      const f = r.font;
+      const key = (f.file || f.family) + '#' + f.index;
+      if (!map.has(key)) {
+        map.set(key, { key, font: f, styles: [], missing: false, embedded: !!f.embedded });
+      }
+      map.get(key).styles.push(r.style.name);
+      if (r.status === 'fallback' || r.status === 'missing') map.get(key).missing = true;
+    }
+    const arr = [...map.values()];
+    for (const x of arr) {
+      x.conflict = x.font.file === (P.key === 'win' ? 'msyh.ttc' : P.key === 'mac' ? 'PingFang.ttc' : 'NotoSansCJK-Regular.ttc');
+      x.checked = focusKey ? x.key === focusKey : true;
+    }
+    return arr;
+  }
+
+  function openPack(focusKey) {
+    const active = activeDoc();
+    const docs = state.docMode === 'all' && state.docs.length > 1 ? state.docs : (active ? [active] : []);
+    const doc = active || docs[0];
+    if (!doc) { toast('先载入一个字幕文件', 'warn'); return; }
+    const fonts = collectPackFonts(docs, focusKey);
+    if (!fonts.length) { toast('当前没有可打包的字体', 'warn'); return; }
+    state.pack = {
+      open: true, docId: doc.id, fonts, mode: 'copy', state: 'idle',
+      allDocs: docs.length > 1,
+      progress: 0, doneCount: 0,
+    };
+    renderPackDialog();
+  }
+
+  function closePack() {
+    state.pack = null;
+    $('#modalRoot').innerHTML = '';
+  }
+
+  function packPath() {
+    const doc = state.docs.find((d) => d.id === state.pack.docId) || activeDoc();
+    return doc.dir.endsWith(P.sep) ? doc.dir + 'fonts' : doc.dir + P.sep + 'fonts';
+  }
+
+  function renderPackDialog() {
+    const p = state.pack;
+    if (!p) { $('#modalRoot').innerHTML = ''; return; }
+    const doc = state.docs.find((d) => d.id === p.docId);
+    const selected = p.fonts.filter((f) => f.checked);
+    const totalSize = selected.reduce((a, f) => a + (f.font.size || 0), 0);
+
+    if (p.state === 'done') {
+      $('#modalRoot').innerHTML = `
+        <div class="overlay" data-overlay="1">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="packTitle">
+            <div class="dialog-body">
+              <div class="success">
+                <div class="success-icon">${ICONS.check}</div>
+                <h3>${p.mode === 'zip' ? '字体包已生成' : `已复制 ${selected.length} 个字体`}</h3>
+                <p>${esc(p.mode === 'zip' ? packPath().replace(/[\\/]fonts$/, '') + P.sep + doc.name.replace(/\.(ass|ssa)$/i, '') + '.fonts.zip' : packPath())}</p>
+                <div style="font-size: 14px;color:var(--text-3);margin-top:2px">包含 ${selected.length} 个文件 · ${fmtSize(totalSize)}${p.mode === 'zip' ? ' · ZIP 压缩' : ''}</div>
+              </div>
+            </div>
+            <div class="dialog-foot">
+              <span class="total">manifest.json 已记录样式 → 字体映射</span>
+              <button class="btn" data-close-pack="1">完成</button>
+              <button class="btn outline" data-reveal-pack="1">${ICONS.folder}在文件夹中显示</button>
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const rows = p.fonts.map((f) => {
+      const notes = [];
+      if (f.conflict) notes.push('<span class="warn">同名文件已存在</span>');
+      if (f.embedded) notes.push('字幕内嵌');
+      return `
+      <div class="pack-item" data-pack-font="${esc(f.key)}">
+        <span class="check ${f.checked ? 'on' : ''}">${f.checked ? ICONS.check : ''}</span>
+        <span class="doc-icon">${ICONS.font}</span>
+        <div class="pack-main">
+          <div class="pack-name">${esc(f.font.file || f.font.family)}<span class="pack-sub">${esc(f.font.family)} · ${f.styles.length} 个样式${notes.length ? ' · ' + notes.join(' · ') : ''}</span></div>
+        </div>
+        <span class="pack-size">${fmtSize(f.font.size)}</span>
+      </div>`;
+    }).join('');
+
+    const progress = p.state === 'progress' ? `
+      <div class="section">
+        <div class="section-title">正在打包 <span>${p.doneCount}/${selected.length}</span></div>
+        <div class="progress"><i style="width:${p.progress}%"></i></div>
+        <div class="note">${p.mode === 'zip' ? '正在压缩字体与清单…' : '正在复制到字幕旁边的 fonts 文件夹…'}</div>
+      </div>` : '';
+
+    $('#modalRoot').innerHTML = `
+      <div class="overlay" data-overlay="1">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="packTitle">
+          <div class="dialog-head">
+            <div class="dialog-icon">${ICONS.box}</div>
+            <div>
+              <div class="dialog-title" id="packTitle">打包字体</div>
+              <div class="dialog-sub">把字幕用到的字体放到字幕旁边，换台电脑也能正常显示。</div>
+            </div>
+            <button class="dialog-close" data-close-pack="1" aria-label="关闭">${ICONS.close}</button>
+          </div>
+          <div class="dialog-body">
+            <div>
+              <div class="section-title" style="margin-bottom:5px">字体文件 <span>${selected.length}/${p.fonts.length}</span></div>
+              <div class="pack-list">${rows}</div>
+            </div>
+            <div>
+              <div class="section-title" style="margin-bottom:5px">目标</div>
+              <div class="field-row">
+                <span class="field-label">保存到</span>
+                <input class="input" value="${esc(packPath())}" readonly aria-label="目标文件夹">
+                <button class="btn outline" data-pick-dest="1" style="height:29px">更改…</button>
+              </div>
+            </div>
+            <div>
+              <div class="section-title" style="margin-bottom:5px">方式</div>
+              <div class="seg-wide">
+                <button class="${p.mode === 'copy' ? 'active' : ''}" data-pack-mode="copy">复制到 fonts 文件夹</button>
+                <button class="${p.mode === 'zip' ? 'active' : ''}" data-pack-mode="zip">压缩成 ZIP</button>
+              </div>
+            </div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" checked> 同名文件跳过</label>
+              <label class="opt"><input type="checkbox" checked> 生成字体清单（manifest.json）</label>
+            </div>
+            ${progress}
+          </div>
+          <div class="dialog-foot">
+            <span class="total">${selected.length} 个文件 · ${fmtSize(totalSize)}${p.mode === 'zip' ? ' · ZIP' : ''}</span>
+            <button class="btn" data-close-pack="1">取消</button>
+            <button class="btn primary" id="startPack" ${p.state === 'progress' ? 'disabled' : ''}>${p.state === 'progress' ? '打包中…' : '开始打包'}</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  async function startPack() {
+    const p = state.pack;
+    if (!p) return;
+    const selected = p.fonts.filter((f) => f.checked);
+    if (!selected.length) { toast('至少选择一个字体文件', 'warn'); return; }
+    p.state = 'progress';
+    p.progress = 0;
+    p.doneCount = 0;
+    renderPackDialog();
+    for (let i = 0; i < selected.length; i++) {
+      await sleep(210);
+      if (!state.pack) return;
+      p.doneCount = i + 1;
+      p.progress = Math.round(((i + 1) / selected.length) * 100);
+      renderPackDialog();
+    }
+    await sleep(260);
+    if (!state.pack) return;
+    p.state = 'done';
+    renderPackDialog();
+    toast(p.mode === 'zip' ? '字体包已生成' : `已复制 ${selected.length} 个字体到 fonts/`);
+  }
+
+  /* ======================================================================
+     file handling
+     ====================================================================== */
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList || []);
+    const ass = files.filter((f) => /\.(ass|ssa)$/i.test(f.name));
+    if (!ass.length) { toast('只支持 .ass / .ssa 文件', 'warn'); return; }
+    const added = [];
+    for (const file of ass) {
+      try {
+        const buf = await file.arrayBuffer();
+        const text = decodeText(buf);
+        const doc = parseASS(text, file.name);
+        doc.size = fmtSize(file.size);
+        added.push(doc);
+      } catch (err) {
+        toast(`无法解析 ${file.name}：${err.message || err}`, 'warn');
+      }
+    }
+    if (!added.length) return;
+    state.docs.push(...added);
+    state.activeDocId = added[0].id;
+    state.docMode = state.docs.length > 1 ? 'all' : 'single';
+    state.selectedId = null;
+    state.previewText = '';
+    renderAll();
+    const totalStyles = added.reduce((n, d) => n + d.styles.length, 0);
+    toast(`已载入 ${added.length} 个字幕 · ${totalStyles} 个字体请求`);
+  }
+
+  function openFilePicker() { $('#fileInput').click(); }
+
+  /* ======================================================================
+     events
+     ====================================================================== */
+  function bindEvents() {
+    $('#addBtn').addEventListener('click', openFilePicker);
+    $('#fileInput').addEventListener('change', (e) => { handleFiles(e.target.files); e.target.value = ''; });
+    $('#rescanBtn').addEventListener('click', () => rescan('扫描完成'));
+    $('#rebuildBtn').addEventListener('click', () => rescan('系统字体索引已重建'));
+    $('#packBtn').addEventListener('click', () => openPack());
+    $('#backendBtn').addEventListener('click', (e) => { e.stopPropagation(); openBackendMenu(); });
+    $('#themeBtn').addEventListener('click', toggleTheme);
+    $('#searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderTable(); });
+    $('#searchInput').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.search = ''; renderTable(); e.target.blur(); } });
+
+    document.addEventListener('mouseover', (e) => {
+      const used = e.target.closest('.used-in');
+      if (used) showTooltipFor(used);
+    });
+    document.addEventListener('mouseout', (e) => {
+      const used = e.target.closest('.used-in');
+      if (used && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.used-in'))) hideTooltip();
+    });
+    document.addEventListener('focusin', (e) => {
+      const used = e.target.closest('.used-in');
+      if (used) showTooltipFor(used);
+    });
+    document.addEventListener('focusout', (e) => {
+      if (e.target.closest('.used-in')) hideTooltip();
+    });
+    window.addEventListener('scroll', hideTooltip, true);
+
+    // sidebar / table / inspector delegation
+    document.addEventListener('click', (e) => {
+      const backendItem = e.target.closest('[data-backend]');
+      if (backendItem) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = backendItem.getAttribute('data-backend');
+        if (!backendAvailable(id)) { toast('该查找方式在当前平台不可用', 'warn'); return; }
+        setBackend(id);
+        return;
+      }
+      if (e.target.closest('#pickBtn')) { openFilePicker(); return; }
+      if (e.target.closest('#demoBtn')) { loadDemo('demo-frieren'); return; }
+      const modeEl = e.target.closest('[data-doc-mode]');
+      if (modeEl) { selectDocMode(modeEl.getAttribute('data-doc-mode')); return; }
+      const allEl = e.target.closest('[data-doc-all]');
+      if (allEl) { selectDocMode('all'); return; }
+      const closeDoc = e.target.closest('[data-close-doc]');
+      if (closeDoc) {
+        e.stopPropagation();
+        const id = closeDoc.getAttribute('data-close-doc');
+        state.docs = state.docs.filter((d) => d.id !== id);
+        if (state.docs.length <= 1) state.docMode = 'single';
+        if (!state.docs.some((d) => d.id === state.activeDocId)) state.activeDocId = state.docs[0] ? state.docs[0].id : null;
+        state.selectedId = null;
+        renderAll();
+        return;
+      }
+      const loadDemoEl = e.target.closest('[data-load-demo]');
+      if (loadDemoEl) { loadDemo(loadDemoEl.getAttribute('data-load-demo')); return; }
+      const docEl = e.target.closest('[data-doc]');
+      if (docEl) { selectDoc(docEl.getAttribute('data-doc')); return; }
+      const filterEl = e.target.closest('[data-filter]');
+      if (filterEl) { state.filter = filterEl.getAttribute('data-filter'); renderFilterList(); renderTable(); return; }
+      const sortEl = e.target.closest('[data-sort]');
+      if (sortEl) {
+        const key = sortEl.getAttribute('data-sort');
+        if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortKey = key; state.sortDir = key === 'name' ? 'asc' : 'desc'; }
+        renderTable();
+        return;
+      }
+      const copyEl = e.target.closest('[data-copy]');
+      if (copyEl) { e.stopPropagation(); copyText(copyEl.getAttribute('data-copy')); return; }
+      const rowEl = e.target.closest('[data-style]');
+      if (rowEl && !e.target.closest('button')) { hideTooltip(); selectStyle(rowEl.getAttribute('data-style')); return; }
+      const tabEl = e.target.closest('[data-tab]');
+      if (tabEl) { state.inspectorTab = tabEl.getAttribute('data-tab'); renderInspector(); return; }
+      const preset = e.target.closest('[data-preset]');
+      if (preset) {
+        const v = preset.getAttribute('data-preset');
+        state.previewText = v === 'Aa' ? 'Aa Bb Cc 0123' : v === '中' ? '永字八法 · 葬送のフリーレン' : '0123456789';
+        renderInspector();
+        return;
+      }
+      const bg = e.target.closest('#bgBtn');
+      if (bg) {
+        state.previewBg = state.previewBg === 'light' ? 'dark' : state.previewBg === 'dark' ? 'grid' : 'light';
+        renderInspector();
+        return;
+      }
+      const dropzone = e.target.closest('#dropzone');
+      if (dropzone && !e.target.closest('button')) openFilePicker();
+    });
+
+    // table keyboard
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('#dropzone,[data-doc],[data-doc-all],[data-filter],[data-load-demo]')) {
+        e.preventDefault();
+        document.activeElement.click();
+        return;
+      }
+      const row = document.activeElement && document.activeElement.closest('[data-style]');
+      if (row && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        const rows = $$('#tableWrap [data-style]');
+        const i = rows.indexOf(row);
+        const next = rows[clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, rows.length - 1)];
+        if (next) { next.focus(); selectStyle(next.getAttribute('data-style')); }
+      }
+      if (row && e.key === 'Enter') {
+        e.preventDefault();
+        $('#previewInput')?.focus();
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); openFilePicker(); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'r') { e.preventDefault(); rescan('扫描完成'); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); openPack(); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('#searchInput')?.focus(); }
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'l') { e.preventDefault(); toggleTheme(); }
+      if (e.key === 'Escape') {
+        if (state.pack) { closePack(); return; }
+        closeBackendMenu();
+      }
+    });
+
+    // inspector dynamic inputs
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'previewInput') {
+        state.previewText = e.target.value;
+        const t = $('#previewText');
+        if (t) t.textContent = state.previewText || ' ';
+      }
+      if (e.target.id === 'previewRange') {
+        state.previewSize = Number(e.target.value);
+        const t = $('#previewText');
+        if (t) t.style.fontSize = state.previewSize + 'px';
+        const s = $('#previewSize');
+        if (s) s.textContent = String(state.previewSize);
+      }
+    });
+
+    // pack modal delegation
+    $('#modalRoot').addEventListener('click', (e) => {
+      if (e.target.closest('[data-close-pack]')) { closePack(); return; }
+      const fontEl = e.target.closest('[data-pack-font]');
+      if (fontEl) {
+        const key = fontEl.getAttribute('data-pack-font');
+        const f = state.pack.fonts.find((x) => x.key === key);
+        if (f) { f.checked = !f.checked; renderPackDialog(); }
+        return;
+      }
+      const modeEl = e.target.closest('[data-pack-mode]');
+      if (modeEl) { state.pack.mode = modeEl.getAttribute('data-pack-mode'); renderPackDialog(); return; }
+      if (e.target.closest('[data-pick-dest]')) { toast('原型中目标固定为字幕旁的 fonts/', 'info'); return; }
+      if (e.target.closest('[data-reveal-pack]')) { toast('已在文件管理器中显示（原型模拟）', 'info'); return; }
+      if (e.target.closest('#startPack')) { startPack(); return; }
+      if (e.target.hasAttribute('data-overlay')) { closePack(); }
+    });
+
+    // drag & drop
+    window.addEventListener('dragenter', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      e.preventDefault();
+      state.dragDepth++;
+      const names = Array.from(e.dataTransfer.items || []).filter((i) => i.kind === 'file').map((i) => i.getAsFile()?.name).filter(Boolean);
+      if (names.length) $('#dropNames').textContent = names.join(' · ');
+      $('#dropOverlay').classList.add('on');
+    });
+    window.addEventListener('dragover', (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+      }
+    });
+    window.addEventListener('dragleave', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      state.dragDepth = Math.max(0, state.dragDepth - 1);
+      if (state.dragDepth === 0) $('#dropOverlay').classList.remove('on');
+    });
+    window.addEventListener('drop', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+      e.preventDefault();
+      state.dragDepth = 0;
+      $('#dropOverlay').classList.remove('on');
+      handleFiles(e.dataTransfer.files);
+    });
+    window.addEventListener('blur', () => { state.dragDepth = 0; $('#dropOverlay').classList.remove('on'); });
+  }
+
+  /* ======================================================================
+     theme & init
+     ====================================================================== */
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('assf.theme', theme); } catch {}
+    if (state.previewBg !== 'grid') state.previewBg = theme === 'dark' ? 'dark' : 'light';
+    const btn = $('#themeBtn');
+    if (btn) btn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
+  }
+
+  function toggleTheme() {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    if (activeDoc()) renderInspector();
+  }
+
+  function init() {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.classList.toggle('mac', P.chrome === 'mac');
+    document.body.classList.toggle('mac', P.chrome === 'mac');
+
+    const savedTheme = (() => { try { return localStorage.getItem('assf.theme'); } catch { return null; } })();
+    const theme = params.get('theme') || savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(theme);
+
+    if (params.get('empty') !== '1') {
+      state.docs = [FRIEREN, MV];
+      state.activeDocId = FRIEREN.id;
+      state.docMode = state.docs.length > 1 ? 'all' : 'single';
+      state.selectedId = null;
+      state.previewText = '';
+    }
+    if (params.get('dialog') === 'empty') {
+      state.docs = [];
+      state.activeDocId = null;
+      state.docMode = 'single';
+      state.selectedId = null;
+    }
+    if (params.get('nomotion') === '1') document.body.classList.add('nomotion');
+    if (params.get('doc') === '2' && state.docs.length) {
+      state.docMode = 'single';
+      state.activeDocId = MV.id;
+      state.selectedId = MV.styles[0].id;
+      state.previewText = MV.styles[0].sample;
+    }
+    const tab = params.get('tab');
+    if (['overview', 'meta', 'glyph', 'engines'].includes(tab)) state.inspectorTab = tab === 'overview' ? 'meta' : tab;
+    const backendParam = params.get('backend');
+    if (backendParam && backendAvailable(backendParam)) state.backend = backendParam;
+    const selectName = params.get('select');
+    if (selectName) {
+      const target = visibleResults().find((r) => r.style.name.toLowerCase() === selectName.toLowerCase());
+      if (target) {
+        state.selectedId = resultId(target);
+        state.previewText = target.style.sample;
+      }
+    }
+
+    bindEvents();
+    renderAll();
+
+    if (params.get('menu') === '1') openBackendMenu();
+    if (params.get('dialog') === 'pack') {
+      openPack();
+      if (params.get('packmode') === 'zip' && state.pack) {
+        state.pack.mode = 'zip';
+        renderPackDialog();
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

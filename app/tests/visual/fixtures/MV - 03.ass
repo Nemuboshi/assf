@@ -1,0 +1,151 @@
+[Script Info]
+Title: MV 03 sample
+ScriptType: v4.00+
+WrapStyle: 0
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 48, &H00FFFFFF, &H000000FF, &H00000000, &H80000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 0, 2, 10, 10, 10, 1
+Style: Title, Times New Roman, 48, &H00FFFFFF, &H000000FF, &H00000000, &H80000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 0, 2, 10, 10, 10, 1
+Style: Sign, Arial, 48, &H00FFFFFF, &H000000FF, &H00000000, &H80000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 0, 2, 10, 10, 10, 1
+
+[Fonts]
+fontname: IwataMinchoPro.otf
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:04.00,0:00:06.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:07.00,0:00:09.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:10.00,0:00:12.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:13.00,0:00:15.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:16.00,0:00:18.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:19.00,0:00:21.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:22.00,0:00:24.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:25.00,0:00:27.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:28.00,0:00:30.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:31.00,0:00:33.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:34.00,0:00:36.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:37.00,0:00:39.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:40.00,0:00:42.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:43.00,0:00:45.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:46.00,0:00:48.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:49.00,0:00:51.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:52.00,0:00:54.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:55.00,0:00:57.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:00:58.00,0:01:00.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:01.00,0:01:03.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:04.00,0:01:06.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:07.00,0:01:09.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:10.00,0:01:12.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:13.00,0:01:15.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:16.00,0:01:18.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:19.00,0:01:21.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:22.00,0:01:24.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:25.00,0:01:27.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:28.00,0:01:30.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:31.00,0:01:33.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:34.00,0:01:36.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:37.00,0:01:39.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:40.00,0:01:42.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:43.00,0:01:45.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:46.00,0:01:48.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:49.00,0:01:51.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:52.00,0:01:54.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:01:55.00,0:01:57.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:01:58.00,0:02:00.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:01.00,0:02:03.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:04.00,0:02:06.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:07.00,0:02:09.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:10.00,0:02:12.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:13.00,0:02:15.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:16.00,0:02:18.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:19.00,0:02:21.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:22.00,0:02:24.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:25.00,0:02:27.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:28.00,0:02:30.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:31.00,0:02:33.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:34.00,0:02:36.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:37.00,0:02:39.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:40.00,0:02:42.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:43.00,0:02:45.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:46.00,0:02:48.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:49.00,0:02:51.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:52.00,0:02:54.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:02:55.00,0:02:57.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:02:58.00,0:03:00.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:01.00,0:03:03.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:04.00,0:03:06.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:07.00,0:03:09.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:10.00,0:03:12.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:13.00,0:03:15.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:16.00,0:03:18.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:19.00,0:03:21.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:22.00,0:03:24.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:25.00,0:03:27.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:28.00,0:03:30.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:31.00,0:03:33.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:34.00,0:03:36.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:37.00,0:03:39.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:40.00,0:03:42.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:43.00,0:03:45.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:46.00,0:03:48.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:49.00,0:03:51.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:52.00,0:03:54.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:03:55.00,0:03:57.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:03:58.00,0:04:00.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:01.00,0:04:03.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:04.00,0:04:06.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:07.00,0:04:09.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:10.00,0:04:12.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:13.00,0:04:15.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:16.00,0:04:18.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:19.00,0:04:21.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:22.00,0:04:24.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:25.00,0:04:27.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:28.00,0:04:30.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:31.00,0:04:33.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:34.00,0:04:36.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:37.00,0:04:39.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:40.00,0:04:42.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:04:43.00,0:04:45.00,Default,,0,0,0,,Stay with me, through the night.
+Dialogue: 0,0:04:46.00,0:04:48.00,Default,,0,0,0,,Stay with me, through the night. 0123
+Dialogue: 0,0:00:01.00,0:00:03.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:04.00,0:00:06.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:07.00,0:00:09.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:10.00,0:00:12.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:13.00,0:00:15.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:16.00,0:00:18.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:19.00,0:00:21.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:22.00,0:00:24.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:25.00,0:00:27.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:28.00,0:00:30.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:31.00,0:00:33.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:34.00,0:00:36.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:37.00,0:00:39.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:40.00,0:00:42.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:43.00,0:00:45.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:46.00,0:00:48.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:49.00,0:00:51.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:52.00,0:00:54.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:55.00,0:00:57.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:00:58.00,0:01:00.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:01:01.00,0:01:03.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:01:04.00,0:01:06.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:01:07.00,0:01:09.00,Title,,0,0,0,,MUSIC VIDEO
+Dialogue: 0,0:01:10.00,0:01:12.00,Title,,0,0,0,,MUSIC VIDEO 2024
+Dialogue: 0,0:00:01.00,0:00:03.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:04.00,0:00:06.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:07.00,0:00:09.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:10.00,0:00:12.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:13.00,0:00:15.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:16.00,0:00:18.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:19.00,0:00:21.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:22.00,0:00:24.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:25.00,0:00:27.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:28.00,0:00:30.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:31.00,0:00:33.00,Sign,,0,0,0,,2024.10 — TOKYO
+Dialogue: 0,0:00:34.00,0:00:36.00,Sign,,0,0,0,,2024.10 — TOKYO

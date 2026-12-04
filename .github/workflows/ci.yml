@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install latest stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Check
+        run: cargo check --all-targets --all-features --locked
+
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --all-features --locked
+
+      - name: Check gdi-font
+        shell: pwsh
+        run: |
+          Push-Location gdi-font
+          try {
+            cargo fmt --check
+            cargo check --all-targets
+            cargo clippy --all-targets -- -D warnings
+            cargo test
+          } finally {
+            Pop-Location
+          }
+
+      - name: Visual contract
+        run: node tests/visual/check.mjs
+
+      - name: Docs
+        shell: pwsh
+        run: |
+          $env:RUSTDOCFLAGS = "-D warnings"
+          cargo doc --no-deps --all-features --locked
+
+      - name: Install strict checkers
+        run: |
+          cargo install deslop-please --locked
+          cargo install cargo-deny --locked
+          cargo install cargo-audit --locked
+          cargo install cargo-machete --locked
+
+      - name: deslop-please
+        run: deslop-please --lang rust
+
+      - name: Supply chain
+        run: |
+          cargo deny check
+          cargo audit --ignore RUSTSEC-2026-0620 --ignore RUSTSEC-2026-0192 --ignore RUSTSEC-2026-0543
+          cargo machete
+
+      - name: Install nsh
+        shell: pwsh
+        run: irm https://nsh.dev/install.ps1 | iex
+
+      - name: nsh check
+        shell: pwsh
+        run: |
+          $nsh = Join-Path $env:LOCALAPPDATA "nsh\bin\nsh.exe"
+          & $nsh check
+          & $nsh test
+

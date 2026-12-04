@@ -1,0 +1,17 @@
+{
+  "name": "assf-visual-contract",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Design contract capture and pixel diff for ASSF (test-only; not shipped).",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "check": "node check.mjs",
+    "pixels": "node capture.mjs --out .run --quiet && node compare.mjs --golden contract/states --actual .run/states"
+  },
+  "devDependencies": {
+    "pixelmatch": "7.1.0",
+    "playwright": "1.65.1",
+    "pngjs": "7.0.0"
+  }
+}

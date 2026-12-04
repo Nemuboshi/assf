@@ -1,0 +1,42 @@
+[
+  {
+    "requested": "Arial",
+    "file": "C:/WINDOWS/fonts/arial.ttf",
+    "index": 0,
+    "family": "Arial",
+    "postscript": "ArialMT",
+    "fontconfig": null
+  },
+  {
+    "requested": "Times New Roman",
+    "file": "C:/WINDOWS/fonts/times.ttf",
+    "index": 0,
+    "family": "Times New Roman",
+    "postscript": "TimesNewRomanPSMT",
+    "fontconfig": null
+  },
+  {
+    "requested": "Courier New",
+    "file": "C:/WINDOWS/fonts/cour.ttf",
+    "index": 0,
+    "family": "Courier New",
+    "postscript": "CourierNewPSMT",
+    "fontconfig": null
+  },
+  {
+    "requested": "Microsoft YaHei UI",
+    "file": "C:/WINDOWS/fonts/msyh.ttc",
+    "index": 1,
+    "family": "Microsoft YaHei UI",
+    "postscript": "MicrosoftYaHeiUI",
+    "fontconfig": null
+  },
+  {
+    "requested": "SimHei",
+    "file": "C:/WINDOWS/fonts/simhei.ttf",
+    "index": 0,
+    "family": "SimHei,黑体",
+    "postscript": "SimHei",
+    "fontconfig": null
+  }
+]

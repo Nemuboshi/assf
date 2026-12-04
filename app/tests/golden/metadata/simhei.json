@@ -1,0 +1,46 @@
+{
+  "case": "simhei",
+  "path": "C:/Windows/Fonts/simhei.ttf",
+  "face_index": 0,
+  "face_count": 1,
+  "names": {
+    "family": [
+      "SimHei",
+      "黑体"
+    ],
+    "subfamily": [
+      "Normal",
+      "obyčejné",
+      "normal",
+      "Standard",
+      "Κανονικά",
+      "Regular",
+      "Normaali",
+      "Normál",
+      "Normale",
+      "Standaard",
+      "Normalny",
+      "Обычный",
+      "Normálne",
+      "Navadno",
+      "Arrunta"
+    ],
+    "full_name": [
+      "SimHei",
+      "黑体"
+    ],
+    "postscript_name": [
+      "SimHei",
+      "黑体"
+    ]
+  },
+  "weight": 400,
+  "units_per_em": 256,
+  "glyph_count": 28562,
+  "ascender": 220,
+  "descender": -36,
+  "is_variable": false,
+  "color_font": false,
+  "fs_type": 8,
+  "axes": []
+}

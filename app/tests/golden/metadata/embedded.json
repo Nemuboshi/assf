@@ -1,0 +1,29 @@
+{
+  "case": "embedded",
+  "path": "E:/project/assf/app/tests/fixtures/embedded_font.ttf",
+  "face_index": 0,
+  "face_count": 1,
+  "names": {
+    "family": [
+      "ASSF Embedded Test"
+    ],
+    "subfamily": [
+      "Regular"
+    ],
+    "full_name": [
+      "ASSF Embedded Test Regular"
+    ],
+    "postscript_name": [
+      "ASSFEmbeddedTest-Regular"
+    ]
+  },
+  "weight": 400,
+  "units_per_em": 1000,
+  "glyph_count": 2,
+  "ascender": 800,
+  "descender": -200,
+  "is_variable": false,
+  "color_font": false,
+  "fs_type": 4,
+  "axes": []
+}

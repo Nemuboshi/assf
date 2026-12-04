@@ -1,0 +1,10 @@
+{
+  "case": "simhei_gb2312",
+  "requested": "SimHei",
+  "bold": false,
+  "italic": false,
+  "encoding": 134,
+  "charset": 134,
+  "actual": "黑体",
+  "os": "Microsoft Windows NT 10.0.26100.0"
+}

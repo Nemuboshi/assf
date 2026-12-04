@@ -1,0 +1,11 @@
+[Script Info]
+Title: arial bold italic
+ScriptType: v4.00+
+PlayResX: 640
+PlayResY: 360
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, Bold, Italic, Encoding
+Style: Default,Arial,24,&H00FFFFFF,-1,-1,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:10.00,Default,,0,0,0,,Bold Italic
