@@ -11,18 +11,11 @@ use nsh_core::prelude::{BoxShadow, Points, Rgba, rgb, rgba};
 /// The typography floor: no UI copy below this size (preview §7.1).
 pub const MIN_FONT: f32 = 14.0;
 
-/// The monospace family for paths.
-#[cfg(target_os = "windows")]
-pub const MONO_FAMILY: &str = "Consolas";
-/// The monospace family for paths.
-#[cfg(target_os = "macos")]
-pub const MONO_FAMILY: &str = "SF Mono";
-/// The monospace family for paths.
-#[cfg(target_os = "linux")]
-pub const MONO_FAMILY: &str = "DejaVu Sans Mono";
-/// The monospace family for paths.
-#[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
-pub const MONO_FAMILY: &str = "monospace";
+/// The monospace stack for paths, as `design/preview.html` declares it; the
+/// platform picks the first installed face and fills missing glyphs from its
+/// system fallback.
+pub const MONO_FAMILY: &str =
+    "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Consolas, monospace";
 
 /// The operating system name shown in the status bar.
 #[must_use]
