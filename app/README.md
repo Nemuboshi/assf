@@ -145,6 +145,7 @@ src/
     model.rs             single/aggregate rows, filters, counts
     app.rs               nsh shell, state and interactions
     inspector.rs         right-panel tabs: metadata / coverage / engines
+    preview.rs           type-preview card: sample text, size, background
     pack_panel.rs        P3 dialog, progress and result page
   gdi-font/              Windows-only safe GDI/DirectWrite wrapper crate
 ```

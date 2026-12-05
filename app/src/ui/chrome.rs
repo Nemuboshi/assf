@@ -288,6 +288,76 @@ pub(super) fn backend_menu_item(
     })
 }
 
+/// The backend chooser popover: a full-window scrim with the list at the
+/// toolbar's right edge. It closes on a scrim press or after a pick.
+pub(super) fn backend_menu(
+    backend: Signal<Backend>,
+    platform_available: Signal<bool>,
+    gdi_available: Signal<bool>,
+    theme: Memo<Theme>,
+    on_pick: impl Fn(Backend) + 'static,
+    on_close: impl Fn() + 'static,
+) -> impl IntoElement {
+    let pick = Rc::new(on_pick);
+    let close = Rc::new(on_close);
+    view().absolute().inset_0().on_press(move || close()).child(
+        view()
+            .absolute()
+            .top(px(122.0))
+            .right(px(16.0))
+            .w(px(440.0))
+            .p(px(6.0))
+            .flex_col()
+            .rounded(px(14.0))
+            .border(px(stroke::INK))
+            .border_color(move || theme.get().ink)
+            .bg(move || theme.get().panel)
+            .shadow(shadow::OVERLAY)
+            .child(
+                text("查找方式")
+                    .px(px(10.0))
+                    .py(px(8.0))
+                    .text_size(px(14.0))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_color(move || theme.get().text_secondary),
+            )
+            .child(backend_menu_item(
+                Backend::Platform,
+                backend,
+                platform_available,
+                theme,
+                {
+                    let pick = Rc::clone(&pick);
+                    move |backend| pick(backend)
+                },
+            ))
+            .child(backend_menu_item(
+                Backend::Gdi,
+                backend,
+                gdi_available,
+                theme,
+                {
+                    let pick = Rc::clone(&pick);
+                    move |backend| pick(backend)
+                },
+            ))
+            .child(backend_menu_item(
+                Backend::FontDb,
+                backend,
+                platform_available,
+                theme,
+                move |backend| pick(backend),
+            ))
+            .child(
+                text("切换只影响检查结果，不修改字幕文件。")
+                    .px(px(10.0))
+                    .py(px(8.0))
+                    .text_size(px(14.0))
+                    .text_color(move || theme.get().text_muted),
+            ),
+    )
+}
+
 pub(super) fn mode_button(
     label: &'static str,
     all: bool,

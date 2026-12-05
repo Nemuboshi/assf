@@ -5,6 +5,7 @@ pub mod chrome;
 pub mod inspector;
 pub mod model;
 pub mod pack_panel;
+pub mod preview;
 pub mod table;
 pub mod theme;
 pub mod tokens;

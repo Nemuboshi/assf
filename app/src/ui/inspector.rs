@@ -5,10 +5,14 @@
 //! declarative builder with its own responsibility.
 
 use std::collections::BTreeSet;
+use std::path::PathBuf;
 
 use nsh_core::prelude::*;
 
-use super::theme::Theme;
+use super::preview::{PreviewState, card};
+use super::table::status_view;
+use super::tokens::{MONO_FAMILY, stroke};
+use super::{model::TableRow, theme::Theme, widgets::icon};
 use crate::core::{
     face::Coverage,
     metadata::FontMetadata,
@@ -507,7 +511,7 @@ fn fallback_block(
 }
 
 pub(super) fn engines_tab(
-    engines: Signal<Vec<EngineOutcome>>,
+    engines: Memo<Vec<EngineOutcome>>,
     backend: Signal<Backend>,
     theme: Memo<Theme>,
 ) -> impl IntoElement {
@@ -631,4 +635,157 @@ const fn weight_cn(weight: u16) -> &'static str {
         750..=849 => "特粗",
         _ => "黑体",
     }
+}
+
+pub(super) fn inspector_empty(theme: Memo<Theme>) -> impl IntoElement {
+    view()
+        .flex_1()
+        .items_center()
+        .justify_center()
+        .p(px(24.0))
+        .child(
+            text("选择一个字体\n查看信息和预览")
+                .text_size(px(14.0))
+                .text_color(move || theme.get().text_muted),
+        )
+}
+
+pub(super) fn inspector_body(
+    row: &TableRow,
+    theme: Memo<Theme>,
+    preview: PreviewState,
+    tab: Signal<InspectorTab>,
+    engines: Memo<Vec<EngineOutcome>>,
+    backend: Signal<Backend>,
+) -> impl IntoElement {
+    let path = row.face.path.clone();
+    let path_text = path
+        .as_ref()
+        .map_or_else(String::new, |value| value.display().to_string());
+    let coverage = row.coverage.clone();
+    let glyph_fallbacks = row.glyph_fallbacks.clone();
+    let unresolved = row.unresolved.clone();
+    let chars = row.chars.clone();
+    let usage = row.usage;
+    let family = row.family.clone();
+    let status = row.status;
+    view()
+        .flex_1()
+        .flex_col()
+        .child(
+            view()
+                .px(px(18.0))
+                .pt(px(16.0))
+                .pb(px(12.0))
+                .border_b(px(stroke::HAIRLINE))
+                .border_b_color(move || theme.get().border_strong)
+                .child(
+                    text(family)
+                        .text_size(px(20.0))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(move || theme.get().text)
+                        .truncate(),
+                )
+                .child(view().mt(px(4.0)).child(status_view(status, theme))),
+        )
+        .child(card(preview, theme))
+        .child(when(
+            move || !preview.note.get().is_empty() || !preview.error.get().is_empty(),
+            move || {
+                view().px(px(18.0)).pt(px(8.0)).child(
+                    text(move || {
+                        let error = preview.error.get();
+                        if error.is_empty() {
+                            preview.note.get()
+                        } else {
+                            error
+                        }
+                    })
+                    .text_size(px(14.0))
+                    .text_color(move || {
+                        if preview.error.get().is_empty() {
+                            theme.get().text_muted
+                        } else {
+                            theme.get().red
+                        }
+                    }),
+                )
+            },
+        ))
+        .child(path_row(path, path_text, theme))
+        .child(tab_bar(tab, theme))
+        .child(
+            scroll()
+                .flex_1()
+                .child(view().px(px(18.0)).py(px(14.0)).child(dynamic(move || {
+                    match tab.get() {
+                        InspectorTab::Meta => {
+                            metadata_tab(preview.metadata, preview.metadata_error, theme)
+                                .into_element()
+                        }
+                        InspectorTab::Glyph => coverage_tab(
+                            &coverage,
+                            &chars,
+                            usage,
+                            &glyph_fallbacks,
+                            &unresolved,
+                            theme,
+                        )
+                        .into_element(),
+                        InspectorTab::Engines => {
+                            engines_tab(engines, backend, theme).into_element()
+                        }
+                    }
+                }))),
+        )
+}
+
+fn path_row(copy_path: Option<PathBuf>, path_text: String, theme: Memo<Theme>) -> impl IntoElement {
+    let has_path = copy_path.is_some();
+    view()
+        .px(px(18.0))
+        .py(px(10.0))
+        .flex_row()
+        .items_center()
+        .gap(px(8.0))
+        .child(
+            text("文件")
+                .text_size(px(14.0))
+                .text_color(move || theme.get().text_muted),
+        )
+        .child(
+            text(path_text)
+                .flex_1()
+                .font_family(MONO_FAMILY)
+                .text_size(px(14.0))
+                .text_color(move || theme.get().text_secondary)
+                .truncate(),
+        )
+        .child(when(move || has_path, {
+            let copy = copy_path;
+            move || {
+                view()
+                    .w(px(26.0))
+                    .h(px(26.0))
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(4.0))
+                    .border(px(stroke::HAIRLINE))
+                    .border_color(move || theme.get().border)
+                    .bg(move || theme.get().panel)
+                    .hover(move |style| style.bg(theme.get().inset))
+                    .on_press({
+                        let copy = copy.clone();
+                        move || {
+                            if let Some(path) = copy.clone() {
+                                drop(spawn(async move {
+                                    let _ = set_clipboard(path.display().to_string()).await;
+                                }));
+                            }
+                        }
+                    })
+                    .child(icon(icon::COPY, 14.0, theme.get().text_muted))
+                    .label("复制路径")
+            }
+        }))
 }

@@ -16,17 +16,14 @@ Strict lints are the default. Accepted exceptions:
 These are local to `ui::app`, `ui::chrome`, `ui::table` and the inspector/pack
 panels, and each carries a reason in the source:
 
-- `clippy::too_many_lines` on `Ui::new`, `Ui::root`, `Ui::body`, `Ui::sidebar`,
-  `inspector_body`, `table_row`, `coverage_tab` and `setup_view`: each is one
-  declarative pane/state tree, table row or inspector panel. Splitting the
-  builder would scatter the mode, file, filter, preview and inspector hierarchy
-  (or the coverage summary, progress bar, missing-character chips and script
-  line) across helpers without adding a narrow interface.
-- `clippy::needless_pass_by_value` on `doc_row`, `drop_zone` and
-  `inspector_body`: `Ui` is a cheap cloneable handle captured by independent
-  reactive closures; `TableRow` is consumed into a static inspector view so its
-  closures own their strings. `doc_row` and `drop_zone` live in `ui::chrome`
-  after the shell split; `inspector_body` stays in `ui::app`.
+- `clippy::too_many_lines` on `Ui::sidebar`, `table_row`, `coverage_tab` and
+  `setup_view`: each is one declarative pane, table row or inspector panel.
+  Splitting the builder would scatter the mode, file and filter hierarchy (or
+  the coverage summary, progress bar, missing-character chips and script line)
+  across helpers without adding a narrow interface.
+- `clippy::needless_pass_by_value` on `doc_row` and `drop_zone`: `Ui` is a
+  cheap cloneable handle captured by independent reactive closures, and the
+  row helpers consume their strings into static views.
 
 
 No other exception is approved. Any new exception needs a reason here and in the
