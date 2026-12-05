@@ -98,30 +98,61 @@ pub struct FontMatch {
 /// Finds the first DirectWrite face whose family, full or PostScript name
 /// matches one of `names`.
 ///
-/// This is the provider's lazy `match_fonts` retry: it enumerates DirectWrite
-/// font metadata without creating a face for every font, then creates the
-/// face only for the match to obtain its file path and index.
+/// This is the provider's lazy `match_fonts` retry. It asks DirectWrite's own
+/// family index first: one lookup per name, and the index knows every
+/// localized family name, so `SimSun` finds the family DirectWrite reports as
+/// `宋体`. Only when no name is a family does it walk face metadata for a full
+/// or PostScript name match, and that walk runs once, not twice.
 #[must_use]
 pub fn find_face(names: &[&str]) -> Option<FontMatch> {
     let collection = dwrote::FontCollection::system();
-    if let Some(found) = find_family_or_full(&collection, names) {
+    if let Some(found) = find_family(&collection, names) {
         return Some(found);
     }
-    find_postscript(&collection, names)
+    find_full_or_postscript(&collection, names)
 }
 
-fn find_family_or_full(collection: &dwrote::FontCollection, names: &[&str]) -> Option<FontMatch> {
-    for family in collection.families_iter() {
+/// DirectWrite's family index: a hash lookup, not a scan.
+fn find_family(collection: &dwrote::FontCollection, names: &[&str]) -> Option<FontMatch> {
+    for name in names {
+        let Ok(Some(family)) = collection.font_family_by_name(name) else {
+            continue;
+        };
+        let family_name = family.family_name().unwrap_or_default();
         for index in 0..family.get_font_count() {
             let Ok(font) = family.font(index) else {
                 continue;
             };
-            let family_name = family.family_name().unwrap_or_default();
             let full_name = font
                 .informational_string(dwrote::InformationalStringId::FullName)
                 .unwrap_or_default();
-            let postscript_name = font
-                .informational_string(dwrote::InformationalStringId::PostscriptName)
+            if let Some(found) =
+                build_match(&font, family_name.clone(), full_name, MatchKind::Family)
+            {
+                return Some(found);
+            }
+        }
+    }
+    None
+}
+
+/// One pass over every face for a full or PostScript name match.
+///
+/// A family or full name wins over a PostScript name wherever it appears, so
+/// the first PostScript candidate is held until the scan ends.
+fn find_full_or_postscript(
+    collection: &dwrote::FontCollection,
+    names: &[&str],
+) -> Option<FontMatch> {
+    let mut postscript_candidate: Option<FontMatch> = None;
+    for family in collection.families_iter() {
+        let family_name = family.family_name().unwrap_or_default();
+        for index in 0..family.get_font_count() {
+            let Ok(font) = family.font(index) else {
+                continue;
+            };
+            let full_name = font
+                .informational_string(dwrote::InformationalStringId::FullName)
                 .unwrap_or_default();
             let win32_family = font
                 .informational_string(dwrote::InformationalStringId::Win32FamilyNames)
@@ -133,6 +164,12 @@ fn find_family_or_full(collection: &dwrote::FontCollection, names: &[&str]) -> O
                 .iter()
                 .any(|name| full_name.eq_ignore_ascii_case(name));
             if !family_match && !full_match {
+                let Some(matched) = postscript_match(&font, &family_name, full_name, names) else {
+                    continue;
+                };
+                if postscript_candidate.is_none() {
+                    postscript_candidate = Some(matched);
+                }
                 continue;
             }
             let kind = if family_match {
@@ -140,56 +177,50 @@ fn find_family_or_full(collection: &dwrote::FontCollection, names: &[&str]) -> O
             } else {
                 MatchKind::FullName
             };
-            return build_match(&font, family_name, full_name, postscript_name, kind);
+            if let Some(found) = build_match(&font, family_name.clone(), full_name, kind) {
+                return Some(found);
+            }
         }
     }
-    None
+    postscript_candidate
 }
 
-fn find_postscript(collection: &dwrote::FontCollection, names: &[&str]) -> Option<FontMatch> {
-    for family in collection.families_iter() {
-        for index in 0..family.get_font_count() {
-            let Ok(font) = family.font(index) else {
-                continue;
-            };
-            let postscript_name = font
-                .informational_string(dwrote::InformationalStringId::PostscriptName)
-                .unwrap_or_default();
-            if postscript_name.is_empty()
-                || !names
-                    .iter()
-                    .any(|name| postscript_name.eq_ignore_ascii_case(name))
-            {
-                continue;
-            }
-            let family_name = family.family_name().unwrap_or_default();
-            let full_name = font
-                .informational_string(dwrote::InformationalStringId::FullName)
-                .unwrap_or_default();
-            let Some(matched) = build_match(
-                &font,
-                family_name,
-                full_name,
-                postscript_name,
-                MatchKind::Postscript,
-            ) else {
-                continue;
-            };
-            if has_postscript_outlines(&matched.path, matched.face_index) {
-                return Some(matched);
-            }
-        }
+/// The match when this face's PostScript name is one of `names` and its
+/// outlines are CFF; libass treats PostScript names as SFNT-irrelevant.
+fn postscript_match(
+    font: &dwrote::Font,
+    family_name: &str,
+    full_name: String,
+    names: &[&str],
+) -> Option<FontMatch> {
+    let postscript_name = font
+        .informational_string(dwrote::InformationalStringId::PostscriptName)
+        .unwrap_or_default();
+    if postscript_name.is_empty()
+        || !names
+            .iter()
+            .any(|name| postscript_name.eq_ignore_ascii_case(name))
+    {
+        return None;
     }
-    None
+    let matched = build_match(
+        font,
+        family_name.to_owned(),
+        full_name,
+        MatchKind::Postscript,
+    )?;
+    has_postscript_outlines(&matched.path, matched.face_index).then_some(matched)
 }
 
 fn build_match(
     font: &dwrote::Font,
     family: String,
     full_name: String,
-    postscript_name: String,
     matched_by: MatchKind,
 ) -> Option<FontMatch> {
+    let postscript_name = font
+        .informational_string(dwrote::InformationalStringId::PostscriptName)
+        .unwrap_or_default();
     let face = font.create_font_face();
     let path = face
         .files()
@@ -632,6 +663,7 @@ fn encode_utf16(character: char) -> Option<[u16; 2]> {
 #[cfg(test)]
 mod tests {
     use super::{covered_chars, fallback_family, select_face};
+    use std::path::Path;
 
     type TestResult = Result<(), Box<dyn std::error::Error>>;
 
@@ -656,6 +688,56 @@ mod tests {
         let family = fallback_family('中').ok_or("DirectWrite has no Han fallback")?;
         assert!(!family.is_empty(), "DirectWrite fallback has no family");
         Ok(())
+    }
+
+    /// On a localized Windows the family DirectWrite reports can be the
+    /// localized name (`宋体`) while the font file also carries an English
+    /// family name (`SimSun`). The family index must resolve both to one file.
+    #[test]
+    fn directwrite_family_index_resolves_localized_and_english_names() -> TestResult {
+        let collection = dwrote::FontCollection::system();
+        for family in collection.families_iter() {
+            let localized = family.family_name().unwrap_or_default();
+            let Ok(font) = family.font(0) else {
+                continue;
+            };
+            let face = font.create_font_face();
+            let Some(path) = face
+                .files()
+                .ok()
+                .and_then(|files| files.first().and_then(|file| file.font_file_path().ok()))
+            else {
+                continue;
+            };
+            let Some(english) = other_family_name(&path, face.get_index(), &localized) else {
+                continue;
+            };
+            let by_english =
+                super::find_face(&[english.as_str()]).ok_or("English family name is not found")?;
+            let by_local = super::find_face(&[localized.as_str()])
+                .ok_or("Localized family name is not found")?;
+            assert_eq!(by_english.path, by_local.path);
+            assert_eq!(by_english.face_index, by_local.face_index);
+            return Ok(());
+        }
+        Ok(())
+    }
+
+    /// A Windows-platform family name in the file's name table that differs
+    /// from the localized one, read with `ttf-parser` so the test does not
+    /// depend on DirectWrite's localization.
+    fn other_family_name(path: &Path, face_index: u32, localized: &str) -> Option<String> {
+        let bytes = std::fs::read(path).ok()?;
+        let parsed = ttf_parser::Face::parse(&bytes, face_index).ok()?;
+        parsed
+            .names()
+            .into_iter()
+            .filter(|name| {
+                name.name_id == ttf_parser::name_id::FAMILY
+                    && name.platform_id == ttf_parser::PlatformId::Windows
+            })
+            .filter_map(|name| name.to_string())
+            .find(|name| !name.eq_ignore_ascii_case(localized))
     }
 
     #[test]

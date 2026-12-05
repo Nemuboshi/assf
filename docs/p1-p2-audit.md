@@ -424,3 +424,30 @@ what the cache should hold.**
 The 81 MB is a real cost and the reason it is paid is fan-out: one lookup over
 four families touched 14 font files. A bounded/LRU byte cache would cap this
 without giving up the read saving; it is not implemented.
+
+## Measured: DirectWrite name lookup
+
+`find_face` used to walk every family and every face, fetching three localized
+strings per face, and then walk again for PostScript names. On a zh-CN system
+it also **never matched any CJK font**: DirectWrite reports the family as
+`宋体` and the English `SimSun` appears in no DirectWrite string, only in the
+file's name table.
+
+`find_face` now asks DirectWrite's own family index first
+(`IDWriteFontCollection::FindFamilyName`, exposed by `dwrote` as
+`font_family_by_name`). Only a name that is not a family falls through to face
+metadata, and that fallback is now one pass instead of two.
+
+Measured on the same machine, release:
+
+| Request | Before | After |
+|---|---|---|
+| `SimSun` | 2775 ms, `None` | 32 ms, `宋体` |
+| `Microsoft YaHei` | ~2.5 s, `None` | 15 ms, `微软雅黑` |
+| `Arial` | ~2.5 s at the fallback | 1.5 ms |
+| unknown family | 2517 ms | 1656 ms |
+
+The family index matches every localized name, so English and localized
+requests resolve to the same file; `directwrite_family_index_resolves_localized_and_english_names`
+locks that. A genuine miss still costs one metadata pass, because an unknown
+name may be a full or PostScript name and only per-face strings answer that.

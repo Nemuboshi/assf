@@ -262,6 +262,22 @@ ASS 的 `[Fonts]` 附件在解析时由 `LoadFont()`（`src/subtitles/STS.cpp:17
 8. **内嵌字体不要装进系统**：libass 的做法（内存流 + 进程内 FreeType）可避免 `AddFontResource` 的会话级副作用和清理问题。
 9. **记录选择结果**：libass 每次选择都会打日志（`fontselect: (family, bold, italic) -> path, index, psname`），这对排查“为什么这台机器字体不对”极其重要；VSFilter 完全没有这类信息。
 
+## 4.1 缓存的漂移边界
+
+本应用没有任何落盘字体缓存，所有缓存都是**进程生命周期**的：
+
+| 缓存 | 位置 | 失效方式 |
+|---|---|---|
+| 字体文件字节 / name 表 / 覆盖率 | `core::face_cache::FaceCache` | 进程退出 |
+| family → handle 列表 | `PlatformProvider::family_cache` | 进程退出 |
+| 名称探测结果 | `core::provider::name_probe::NameProbe` | 进程退出 |
+| fontdb 覆盖率 | `SystemFontProvider::coverage_cache` | 进程退出 / `rebuild` |
+| 预览文本 | `ui::app` | 进程退出 |
+
+**因此不存在漂移**：每次启动都重新枚举系统字体。唯一的“过期”场景是进程运行期间用户安装了新字体，这由标题栏的重建索引按钮显式解决 —— `rebuild` 直接丢弃旧索引并从系统重新加载，而不是修补旧缓存。
+
+这条不变量是刻意的：一旦引入跨重启的字体索引文件，就必须同时设计版本号、字体验证（mtime/size）、失效与迁移策略，否则布局、样式匹配和回退会跟着陈旧的字体表漂移。要加的话，先补齐这套机制，再改本节。
+
 ---
 
 ## 5. 关键代码索引

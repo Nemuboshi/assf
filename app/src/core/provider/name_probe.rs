@@ -32,8 +32,9 @@ pub struct NameMatch {
 
 /// Name-table lookups, cached per requested name list.
 ///
-/// A miss costs a full DirectWrite metadata walk, and the fallback planner
-/// re-asks for the same names per missing character, so every answer is kept.
+/// A family hit is one index lookup; only a miss walks face metadata, and it
+/// walks once. The fallback planner re-asks for the same names per missing
+/// character, so every answer is kept.
 #[derive(Debug, Default)]
 pub struct NameProbe {
     cache: RefCell<HashMap<String, Option<NameMatch>>>,

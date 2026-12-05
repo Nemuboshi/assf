@@ -182,7 +182,6 @@ impl FaceCache {
     }
 
     /// The cached metadata for a file-backed handle.
-    /// The cached metadata for a file-backed handle.
     pub fn meta(&self, handle: &KitHandle) -> Option<FaceMeta> {
         let KitHandle::Path { path, font_index } = handle else {
             return None;
