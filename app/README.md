@@ -154,6 +154,20 @@ src/
 interfaces. The view helpers take signals/callbacks rather than reaching into
 `Ui`, and `Ui` owns actions.
 
+`App` creates one `Ui`, and `Ui::new` creates every signal, memo and effect
+once. Sections are plain functions over those handles, not `#[component]`s:
+nothing in a section owns state, so a component boundary would only add prop
+plumbing. The tree follows nsh's reactive rules:
+
+- What changes is bound where it is drawn (`text(move || …)`,
+  `.bg(move || …)`); a widget whose values are constant is built once.
+- `dynamic` wraps a structure that can change (the three breakpoint sections
+  and the selected-row inspector); `when` and `each` keep the parts that did
+  not change.
+- Derived state is a `computed` memo (`rows`, `counts`, `theme`, `engines`).
+  An `effect` is for side effects only: the metadata read, the sample-text
+  reset and the async font registration.
+
 `core/provider` is the only place that knows about operating systems.
 `name_probe` is the seam: `gdi-font` is a Windows-only dependency, so the
 portable provider asks `name_probe` for a name match instead of naming
