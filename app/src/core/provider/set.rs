@@ -1,7 +1,4 @@
 //! The backend switch over the indexed providers.
-//!
-//! Each provider answers on its own; this module owns which one is active and
-//! what the “查找对比” panel reports for the ones that cannot run here.
 
 use crate::core::font::{FontProvider, LookupResult, ProviderError, SystemFontProvider};
 use crate::core::model::{EmbeddedFont, StyleFontRequest};
@@ -85,6 +82,8 @@ pub struct ProviderSet {
     fontdb: SystemFontProvider,
     backend: Backend,
     gdi_available: bool,
+    #[cfg(target_os = "windows")]
+    gdi_cache: crate::core::provider::gdi_lookup::GdiCache,
 }
 
 impl std::fmt::Debug for ProviderSet {
@@ -118,6 +117,8 @@ impl ProviderSet {
             fontdb,
             backend,
             gdi_available,
+            #[cfg(target_os = "windows")]
+            gdi_cache: crate::core::provider::gdi_lookup::GdiCache::default(),
         })
     }
 
@@ -177,7 +178,10 @@ impl ProviderSet {
                         || self.fontdb.lookup(request, embedded),
                         |provider| {
                             crate::core::provider::gdi_lookup::lookup_gdi(
-                                provider, request, embedded,
+                                provider,
+                                &self.gdi_cache,
+                                request,
+                                embedded,
                             )
                         },
                     )
@@ -202,6 +206,10 @@ impl ProviderSet {
         self.gdi_available = cfg!(target_os = "windows") && platform.is_some();
         self.platform = platform;
         self.fontdb = fontdb;
+        #[cfg(target_os = "windows")]
+        {
+            self.gdi_cache = crate::core::provider::gdi_lookup::GdiCache::default();
+        }
         if !self.backend.compiled() {
             self.backend = Backend::FontDb;
         }
@@ -214,11 +222,7 @@ impl ProviderSet {
         Ok(())
     }
 
-    /// Every engine's result for the current request, for §5.4.
-    ///
-    /// The list always names the engines this build knows; engines that cannot
-    /// run on this platform are reported unavailable with a reason instead of
-    /// being dropped.
+    /// Every engine's result; unavailable engines are named with a reason, not dropped.
     #[must_use]
     pub fn compare(
         &self,
@@ -243,7 +247,12 @@ impl ProviderSet {
         #[cfg(target_os = "windows")]
         {
             let result = self.platform.as_ref().map(|platform| {
-                crate::core::provider::gdi_lookup::lookup_gdi(platform, request, embedded)
+                crate::core::provider::gdi_lookup::lookup_gdi(
+                    platform,
+                    &self.gdi_cache,
+                    request,
+                    embedded,
+                )
             });
             engines.push(EngineOutcome {
                 label: "VSFilter（GDI）".to_owned(),

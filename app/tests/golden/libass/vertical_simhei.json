@@ -1,0 +1,21 @@
+{
+  "case": "vertical_simhei",
+  "fixture": "tests/fixtures/oracle/vertical_simhei.ass",
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "libass": "commit: 0.17.5-25-g21b5a54fceff49c126c201d4b51c6445287a5072",
+  "styles": [
+    {
+      "family": "@SimHei",
+      "bold": false,
+      "italic": false,
+      "encoding": 1,
+      "initial": {
+        "face": "SimHei",
+        "index": 0,
+        "postscript": "SimHei"
+      },
+      "fallbacks": [],
+      "unresolved": []
+    }
+  ]
+}

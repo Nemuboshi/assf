@@ -1,10 +1,5 @@
-//! libass-style per-glyph fallback planning.
-//!
-//! libass keeps at most `ASS_FONT_MAX_FACES` (10) faces per style: the initial
-//! face selected for the style, then one additional face per missing code
-//! point, in the order the glyphs are shaped. This module owns that policy and
-//! leaves coverage and family lookup to a provider through `GlyphResolver`,
-//! so provider-specific details stay out of the planner.
+//! libass-style per-glyph fallback planning, at most `ASS_FONT_MAX_FACES` (10)
+//! faces per style via `GlyphResolver`.
 
 use std::collections::BTreeSet;
 
@@ -64,11 +59,7 @@ pub trait GlyphResolver {
     fn native_fallback_family(&self, character: char) -> Option<String>;
 }
 
-/// Plans the faces libass would append for `missing`.
-///
-/// `missing` are the code points the initial face lacks; `request` supplies
-/// the family and the first-seen character order. The initial face is not
-/// repeated in the plan.
+/// Plans the faces libass would append for `missing` (initial face not repeated).
 #[must_use]
 pub fn plan(
     initial: &FontFace,
@@ -83,10 +74,11 @@ pub fn plan(
     for character in ordered {
         if let Some(index) = faces
             .iter()
-            .position(|face| resolver.covers(face, character))
+            .enumerate()
+            .skip(1)
+            .find_map(|(index, face)| resolver.covers(face, character).then_some(index))
         {
-            if index > 0
-                && let Some(fallback) = plan.fallbacks.get_mut(index.saturating_sub(1))
+            if let Some(fallback) = plan.fallbacks.get_mut(index.saturating_sub(1))
                 && !fallback.chars.contains(&character)
             {
                 fallback.chars.push(character);
@@ -140,14 +132,15 @@ fn candidate_face(
 }
 
 fn requested_order(request: &StyleFontRequest, missing: &BTreeSet<char>) -> Vec<char> {
+    let mut seen = std::collections::HashSet::with_capacity(missing.len());
     let mut ordered = Vec::with_capacity(missing.len());
     for character in &request.char_order {
-        if missing.contains(character) && !ordered.contains(character) {
+        if missing.contains(character) && seen.insert(*character) {
             ordered.push(*character);
         }
     }
     for character in missing {
-        if !ordered.contains(character) {
+        if seen.insert(*character) {
             ordered.push(*character);
         }
     }

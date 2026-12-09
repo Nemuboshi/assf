@@ -1,8 +1,5 @@
-//! DirectWrite name-table probing behind a portable seam.
-//!
-//! `gdi-font` only exists on Windows, so the cross-platform provider asks this
-//! module for a name match instead of naming `gdi_font` itself. Off Windows the
-//! probe always misses and the provider falls back to its own index.
+//! DirectWrite name-table probing behind a portable seam; off Windows the
+//! probe always misses.
 
 use std::{cell::RefCell, collections::HashMap, path::PathBuf};
 
@@ -31,10 +28,6 @@ pub struct NameMatch {
 }
 
 /// Name-table lookups, cached per requested name list.
-///
-/// A family hit is one index lookup; only a miss walks face metadata, and it
-/// walks once. The fallback planner re-asks for the same names per missing
-/// character, so every answer is kept.
 #[derive(Debug, Default)]
 pub struct NameProbe {
     cache: RefCell<HashMap<String, Option<NameMatch>>>,

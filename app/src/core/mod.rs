@@ -1,10 +1,9 @@
 //! Pure-Rust subtitle parsing, font discovery and packing.
-//!
-//! This layer has no nsh dependency, so it can be tested in isolation and
-//! reused by the analysis and UI layers.
 
 /// ASS/SSA style and dialogue parsing.
 pub mod ass;
+/// Exact code-point coverage for a parsed font face.
+pub mod charset;
 /// Byte-to-text decoding with BOM and legacy encoding support.
 pub mod encoding;
 /// Font-face and coverage records shared by providers and the UI.

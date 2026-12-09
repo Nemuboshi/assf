@@ -1,20 +1,17 @@
-//! System font indexing, libass-like family/style matching and character
-//! coverage.
-//!
-//! `fontdb` provides the portable index; the platform backends live in
-//! `core::platform` (DirectWrite, CoreText, fontconfig via font-kit). Both feed
-//! the same name-matching and per-glyph fallback rules from `core::matching`
-//! and `core::fallback`.
+//! System font indexing and libass-like matching/coverage; platform backends
+//! live in `core::platform` and share `core::matching`/`core::fallback`.
 
 use std::{
     cell::RefCell,
     collections::{BTreeSet, HashMap},
     path::PathBuf,
+    rc::Rc,
 };
 
 use fontdb::{Database, Family, Query, Source, Stretch, Style as DbStyle, Weight as DbWeight};
 use thiserror::Error;
 
+use crate::core::charset::CharSet;
 use crate::core::face::{Coverage, FontFace, FontSource};
 use crate::core::fallback::{self, GlyphFallback, GlyphPlan, GlyphResolver};
 use crate::core::matching::{self, FaceAttributes, StyleAttributes};
@@ -142,12 +139,8 @@ impl FontFace {
     }
 }
 
-/// Resolves a request that names a `[Fonts]` attachment.
-///
-/// When the attachment has decoded bytes, the face metadata and cmap come from
-/// those bytes (so a TTC's first face and its PostScript name are real); a
-/// missing glyph list is still reported because libass can fall back to system
-/// faces for the missing code points.
+/// Resolves a request that names a `[Fonts]` attachment; libass falls back to
+/// system faces for missing glyphs.
 #[must_use]
 pub fn embedded_result(
     request: &StyleFontRequest,
@@ -264,13 +257,8 @@ fn embedded_coverage(font: &EmbeddedFont, chars: &BTreeSet<char>) -> Coverage {
     let Ok(parsed) = ttf_parser::Face::parse(&font.data, 0) else {
         return Coverage::complete(requested);
     };
-    let mut missing = Vec::new();
-    for character in chars {
-        if parsed.glyph_index(*character).is_none() {
-            missing.push(*character);
-        }
-    }
-    Coverage { requested, missing }
+    let charset = CharSet::from_face(&parsed);
+    Coverage::from_charset(&charset, chars)
 }
 
 /// One system face in the provider index.
@@ -326,11 +314,23 @@ impl FaceRecord {
     }
 }
 
+type CoverKey = (String, bool, bool, char);
+type CoverCache = RefCell<HashMap<CoverKey, Option<FontFace>>>;
+type DefaultCoverCache = RefCell<HashMap<(bool, bool, char), Option<FontFace>>>;
+
 /// A system-font provider backed by `fontdb`.
 pub struct SystemFontProvider {
     database: Database,
     records: Vec<FaceRecord>,
-    coverage_cache: RefCell<HashMap<(fontdb::ID, char), bool>>,
+    family_index: HashMap<String, Vec<usize>>,
+    full_or_postscript_index: HashMap<String, Vec<usize>>,
+    record_by_file: HashMap<(PathBuf, u32), usize>,
+    record_by_postscript: HashMap<String, usize>,
+    char_sets: RefCell<HashMap<fontdb::ID, Option<Rc<CharSet>>>>,
+    default_cache: RefCell<Option<Vec<usize>>>,
+    family_cover_cache: CoverCache,
+    default_cover_cache: DefaultCoverCache,
+    fallback_family_cache: RefCell<HashMap<char, Option<String>>>,
 }
 
 impl std::fmt::Debug for SystemFontProvider {
@@ -356,10 +356,6 @@ pub enum ProviderError {
 impl SystemFontProvider {
     /// Builds the provider by loading the platform's system font index.
     ///
-    /// Full names are read from each face's `name` table while the index is
-    /// built. This is the portable backend; the measured startup cost is in
-    /// `docs/oracle.md`.
-    ///
     /// # Errors
     ///
     /// Returns [`ProviderError::Empty`] when the platform reports no fonts.
@@ -373,10 +369,20 @@ impl SystemFontProvider {
         if records.is_empty() {
             return Err(ProviderError::Empty);
         }
+        let (family_index, full_or_postscript_index) = build_name_index(&records);
+        let (record_by_file, record_by_postscript) = build_face_index(&records);
         Ok(Self {
             database,
             records,
-            coverage_cache: RefCell::new(HashMap::new()),
+            family_index,
+            full_or_postscript_index,
+            record_by_file,
+            record_by_postscript,
+            char_sets: RefCell::new(HashMap::new()),
+            default_cache: RefCell::new(None),
+            family_cover_cache: RefCell::new(HashMap::new()),
+            default_cover_cache: RefCell::new(HashMap::new()),
+            fallback_family_cache: RefCell::new(HashMap::new()),
         })
     }
 
@@ -395,7 +401,15 @@ impl SystemFontProvider {
         let fresh = Self::load()?;
         self.database = fresh.database;
         self.records = fresh.records;
-        self.coverage_cache.get_mut().clear();
+        self.family_index = fresh.family_index;
+        self.full_or_postscript_index = fresh.full_or_postscript_index;
+        self.record_by_file = fresh.record_by_file;
+        self.record_by_postscript = fresh.record_by_postscript;
+        self.char_sets.get_mut().clear();
+        *self.default_cache.get_mut() = None;
+        self.family_cover_cache.get_mut().clear();
+        self.default_cover_cache.get_mut().clear();
+        self.fallback_family_cache.get_mut().clear();
         Ok(())
     }
 
@@ -486,59 +500,60 @@ impl SystemFontProvider {
     }
 
     fn candidates(&self, request: &StyleFontRequest) -> Vec<&FaceRecord> {
-        let family_matches = self
-            .records
-            .iter()
-            .filter(|record| matching::matches_family(&record.families, &request.family))
-            .collect::<Vec<_>>();
-        if !family_matches.is_empty() {
-            return family_matches;
+        let name = name_key(&request.family);
+        if let Some(indices) = self.family_index.get(&name) {
+            return indices
+                .iter()
+                .filter_map(|index| self.records.get(*index))
+                .collect();
         }
-        self.records
-            .iter()
-            .filter(|record| {
-                matching::matches_full_or_postscript(
-                    &record.full_names,
-                    Some(record.postscript_name.as_str()),
-                    record.is_postscript,
-                    &request.family,
-                )
+        self.full_or_postscript_index
+            .get(&name)
+            .map_or_else(Vec::new, |indices| {
+                indices
+                    .iter()
+                    .filter_map(|index| self.records.get(*index))
+                    .collect()
             })
-            .collect()
     }
 
     fn coverage(&self, record: &FaceRecord, chars: &BTreeSet<char>) -> Option<Coverage> {
-        self.database
-            .with_face_data(record.id, |data, face_index| {
-                let face = ttf_parser::Face::parse(data, face_index).ok()?;
-                let mut missing = Vec::new();
-                for character in chars {
-                    let present = face.glyph_index(*character).is_some();
-                    let _ = self
-                        .coverage_cache
-                        .borrow_mut()
-                        .insert((record.id, *character), present);
-                    if !present {
-                        missing.push(*character);
-                    }
-                }
-                Some(Coverage {
-                    requested: chars.len(),
-                    missing,
-                })
-            })
-            .flatten()
+        let charset = self.char_set(record)?;
+        Some(Coverage::from_charset(&charset, chars))
     }
 
-    fn default_candidates(&self) -> Vec<&FaceRecord> {
+    fn char_set(&self, record: &FaceRecord) -> Option<Rc<CharSet>> {
+        if let Some(cached) = self.char_sets.borrow().get(&record.id) {
+            return cached.clone();
+        }
+        let charset = self
+            .database
+            .with_face_data(record.id, |data, face_index| {
+                let face = ttf_parser::Face::parse(data, face_index).ok()?;
+                Some(Rc::new(CharSet::from_face(&face)))
+            })
+            .flatten();
+        let _ = self
+            .char_sets
+            .borrow_mut()
+            .insert(record.id, charset.clone());
+        charset
+    }
+
+    fn default_indices(&self) -> Vec<usize> {
+        if let Some(cached) = self.default_cache.borrow().as_ref() {
+            return cached.clone();
+        }
+        let indices = self.compute_default_indices();
+        let _ = self.default_cache.borrow_mut().insert(indices.clone());
+        indices
+    }
+
+    fn compute_default_indices(&self) -> Vec<usize> {
         for name in default_family_names() {
-            let matches = self
-                .records
-                .iter()
-                .filter(|record| matching::matches_family(&record.families, name))
-                .collect::<Vec<_>>();
-            if !matches.is_empty() {
-                return matches;
+            let key = name_key(name);
+            if let Some(indices) = self.family_index.get(&key) {
+                return indices.clone();
             }
         }
         let families = [Family::SansSerif];
@@ -550,8 +565,68 @@ impl SystemFontProvider {
         };
         self.database
             .query(&query)
-            .and_then(|id| self.records.iter().find(|record| record.id == id))
-            .map_or_else(Vec::new, |record| vec![record])
+            .and_then(|id| self.records.iter().position(|record| record.id == id))
+            .map_or_else(Vec::new, |index| vec![index])
+    }
+
+    fn default_candidates(&self) -> Vec<&FaceRecord> {
+        self.default_indices()
+            .iter()
+            .filter_map(|index| self.records.get(*index))
+            .collect()
+    }
+
+    fn matching_indices(&self, name: &str) -> Vec<usize> {
+        let key = name_key(name);
+        let mut indices = self.family_index.get(&key).cloned().unwrap_or_default();
+        if let Some(full_or_postscript) = self.full_or_postscript_index.get(&key) {
+            indices.extend(full_or_postscript.iter().copied());
+        }
+        indices.sort_unstable();
+        indices.dedup();
+        indices
+    }
+
+    fn family_face_covering_uncached(
+        &self,
+        family: &str,
+        request: &StyleFontRequest,
+        character: char,
+    ) -> Option<FontFace> {
+        let style = StyleAttributes {
+            bold: request.bold,
+            italic: request.italic,
+        };
+        let mut best: Option<(&FaceRecord, u32)> = None;
+        for index in self.matching_indices(family) {
+            let Some(record) = self.records.get(index) else {
+                continue;
+            };
+            if !self.record_covers(record, character) {
+                continue;
+            }
+            let score = matching::attribute_similarity(record.attributes(), style);
+            if best.is_none_or(|(_, current)| score < current) {
+                best = Some((record, score));
+            }
+        }
+        best.map(|(record, _)| record.face())
+    }
+
+    fn default_face_covering_uncached(
+        &self,
+        request: &StyleFontRequest,
+        character: char,
+    ) -> Option<FontFace> {
+        let style = StyleAttributes {
+            bold: request.bold,
+            italic: request.italic,
+        };
+        self.default_candidates()
+            .into_iter()
+            .filter(|record| self.record_covers(record, character))
+            .min_by_key(|record| matching::attribute_similarity(record.attributes(), style))
+            .map(FaceRecord::face)
     }
 
     fn default_face(&self, request: &StyleFontRequest) -> Option<FontFace> {
@@ -611,34 +686,21 @@ impl SystemFontProvider {
     }
 
     fn record_for_face(&self, face: &FontFace) -> Option<&FaceRecord> {
-        self.records
-            .iter()
-            .find(|record| fallback::same_face(&record.face(), face))
+        if let Some(path) = face.path.as_ref() {
+            return self
+                .record_by_file
+                .get(&(path.clone(), face.face_index))
+                .and_then(|index| self.records.get(*index));
+        }
+        let postscript_name = face.postscript_name.to_ascii_lowercase();
+        self.record_by_postscript
+            .get(&postscript_name)
+            .and_then(|index| self.records.get(*index))
     }
 
     fn record_covers(&self, record: &FaceRecord, character: char) -> bool {
-        if let Some(present) = self
-            .coverage_cache
-            .borrow()
-            .get(&(record.id, character))
-            .copied()
-        {
-            return present;
-        }
-        let present = self
-            .database
-            .with_face_data(record.id, |data, face_index| {
-                ttf_parser::Face::parse(data, face_index)
-                    .ok()
-                    .and_then(|face| face.glyph_index(character))
-                    .is_some()
-            })
-            .unwrap_or(false);
-        let _ = self
-            .coverage_cache
-            .borrow_mut()
-            .insert((record.id, character), present);
-        present
+        self.char_set(record)
+            .is_some_and(|charset| charset.contains(character))
     }
 }
 
@@ -654,29 +716,16 @@ impl GlyphResolver for SystemFontProvider {
         request: &StyleFontRequest,
         character: char,
     ) -> Option<FontFace> {
-        let style = StyleAttributes {
-            bold: request.bold,
-            italic: request.italic,
-        };
-        let mut best: Option<(&FaceRecord, u32)> = None;
-        for record in self.records.iter().filter(|record| {
-            matching::matches_family(&record.families, family)
-                || matching::matches_full_or_postscript(
-                    &record.full_names,
-                    Some(record.postscript_name.as_str()),
-                    record.is_postscript,
-                    family,
-                )
-        }) {
-            if !self.record_covers(record, character) {
-                continue;
-            }
-            let score = matching::attribute_similarity(record.attributes(), style);
-            if best.is_none_or(|(_, current)| score < current) {
-                best = Some((record, score));
-            }
+        let key = (family.to_owned(), request.bold, request.italic, character);
+        if let Some(cached) = self.family_cover_cache.borrow().get(&key) {
+            return cached.clone();
         }
-        best.map(|(record, _)| record.face())
+        let face = self.family_face_covering_uncached(family, request, character);
+        let _ = self
+            .family_cover_cache
+            .borrow_mut()
+            .insert(key, face.clone());
+        face
     }
 
     fn default_face_covering(
@@ -684,23 +733,32 @@ impl GlyphResolver for SystemFontProvider {
         request: &StyleFontRequest,
         character: char,
     ) -> Option<FontFace> {
-        let style = StyleAttributes {
-            bold: request.bold,
-            italic: request.italic,
-        };
-        self.default_candidates()
-            .into_iter()
-            .filter(|record| self.record_covers(record, character))
-            .min_by_key(|record| matching::attribute_similarity(record.attributes(), style))
-            .map(FaceRecord::face)
+        let key = (request.bold, request.italic, character);
+        if let Some(cached) = self.default_cover_cache.borrow().get(&key) {
+            return cached.clone();
+        }
+        let face = self.default_face_covering_uncached(request, character);
+        let _ = self
+            .default_cover_cache
+            .borrow_mut()
+            .insert(key, face.clone());
+        face
     }
 
     fn native_fallback_family(&self, character: char) -> Option<String> {
+        if let Some(cached) = self.fallback_family_cache.borrow().get(&character) {
+            return cached.clone();
+        }
         let candidates = script_fallback_families(script::classify(character));
-        candidates.iter().find_map(|family| {
+        let family = candidates.iter().find_map(|family| {
             self.family_face_covering(family, &generic_request(), character)
                 .map(|_| (*family).to_owned())
-        })
+        });
+        let _ = self
+            .fallback_family_cache
+            .borrow_mut()
+            .insert(character, family.clone());
+        family
     }
 }
 
@@ -792,6 +850,60 @@ fn record_from_face(database: &Database, face: &fontdb::FaceInfo) -> Option<Face
         weight: face.weight.0,
         italic: matches!(face.style, DbStyle::Italic | DbStyle::Oblique),
     })
+}
+
+fn build_name_index(
+    records: &[FaceRecord],
+) -> (HashMap<String, Vec<usize>>, HashMap<String, Vec<usize>>) {
+    let mut families = HashMap::new();
+    let mut full_or_postscript = HashMap::new();
+    for (index, record) in records.iter().enumerate() {
+        for family in &record.families {
+            push_index_name(&mut families, family, index);
+        }
+        for full_name in &record.full_names {
+            push_index_name(&mut full_or_postscript, full_name, index);
+        }
+        if record.is_postscript {
+            push_index_name(&mut full_or_postscript, &record.postscript_name, index);
+        }
+    }
+    (families, full_or_postscript)
+}
+
+fn name_key(name: &str) -> String {
+    matching::without_vertical(name).to_ascii_lowercase()
+}
+
+fn push_index_name(map: &mut HashMap<String, Vec<usize>>, name: &str, index: usize) {
+    if name.is_empty() {
+        return;
+    }
+    let key = name_key(name);
+    let slot = map.entry(key).or_default();
+    if slot.last().copied() != Some(index) {
+        slot.push(index);
+    }
+}
+
+fn build_face_index(
+    records: &[FaceRecord],
+) -> (HashMap<(PathBuf, u32), usize>, HashMap<String, usize>) {
+    let mut by_file = HashMap::new();
+    let mut by_postscript = HashMap::new();
+    for (index, record) in records.iter().enumerate() {
+        if let Some(path) = record.path.as_ref() {
+            let _ = by_file
+                .entry((path.clone(), record.face_index))
+                .or_insert(index);
+        }
+        if !record.postscript_name.is_empty() {
+            let _ = by_postscript
+                .entry(record.postscript_name.to_ascii_lowercase())
+                .or_insert(index);
+        }
+    }
+    (by_file, by_postscript)
 }
 
 pub(crate) const fn requested_weight(request: &StyleFontRequest) -> u16 {

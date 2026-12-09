@@ -1,10 +1,9 @@
 //! Font-face and coverage records shared by providers, matching and the UI.
-//!
-//! These records deliberately hold no behavior beyond display helpers, so the
-//! provider layer and the fallback planner can both use them without a module
-//! cycle.
 
+use std::collections::BTreeSet;
 use std::path::PathBuf;
+
+use crate::core::charset::CharSet;
 
 /// The source of a resolved face.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -67,6 +66,21 @@ pub struct Coverage {
 }
 
 impl Coverage {
+    /// Creates a coverage record by querying an exact face character set.
+    #[must_use]
+    pub fn from_charset(charset: &CharSet, chars: &BTreeSet<char>) -> Self {
+        let mut missing = Vec::new();
+        for character in chars {
+            if !charset.contains(*character) {
+                missing.push(*character);
+            }
+        }
+        Self {
+            requested: chars.len(),
+            missing,
+        }
+    }
+
     /// Creates an empty, complete coverage record.
     #[must_use]
     pub const fn complete(requested: usize) -> Self {

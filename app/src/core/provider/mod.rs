@@ -1,8 +1,4 @@
 //! The font providers and the backend switch over them.
-//!
-//! `platform` is the native source through font-kit (DirectWrite, CoreText,
-//! fontconfig) with `fontdb` as the portable fallback; `set` owns the switch;
-//! `name_probe` and `gdi_lookup` are the Windows-only seams.
 
 /// The Windows-only VSFilter/GDI selection path.
 #[cfg(target_os = "windows")]

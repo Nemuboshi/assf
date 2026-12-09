@@ -1,9 +1,7 @@
-//! The classic `VSFilter`/GDI selection path.
-//!
-//! This is the Windows-only backend: GDI picks a face by `CreateFontIndirectW`
-//! and reports the name it actually selected, which the provider then resolves
-//! back to a file through its own index. Keeping it here means the portable
-//! provider never names `gdi-font`.
+//! The classic `VSFilter`/GDI selection path. The portable provider never
+//! names `gdi-font`.
+
+use std::{cell::RefCell, collections::HashMap};
 
 use crate::core::face::{Coverage, FontFace, FontSource};
 use crate::core::fallback::GlyphPlan;
@@ -12,12 +10,82 @@ use crate::core::matching;
 use crate::core::model::{EmbeddedFont, StyleFontRequest};
 use crate::core::provider::platform::PlatformProvider;
 
-/// Classic `VSFilter`'s `Encoding` → `Windows` charset byte mapping.
-///
-/// `ASS` stores the `Windows` charset byte directly for the legacy range; the
-/// values listed in `docs/p1-p2-audit.md` §10.3 are the ones `VSFilter`'s
-/// `CreateFontIndirect` sees. Negative or unknown values fall back to
-/// `DEFAULT_CHARSET` (1), matching `VSFilter`'s automatic mode.
+type SelectionKey = (String, u8, u16, bool);
+
+/// Memoized GDI selection and coverage for the process lifetime; rebuilding
+/// the font index replaces it.
+#[derive(Debug, Default)]
+pub struct GdiCache {
+    selections: RefCell<HashMap<SelectionKey, Result<gdi_font::probe::FaceSelection, String>>>,
+    coverages: RefCell<HashMap<SelectionKey, HashMap<char, bool>>>,
+}
+
+impl GdiCache {
+    fn select(
+        &self,
+        family: &str,
+        charset: u8,
+        weight: u16,
+        italic: bool,
+    ) -> Result<gdi_font::probe::FaceSelection, String> {
+        let key = (family.to_owned(), charset, weight, italic);
+        if let Some(cached) = self.selections.borrow().get(&key) {
+            return cached.clone();
+        }
+        let selection = gdi_font::probe::select_face(family, charset, weight, italic)
+            .map_err(|error| error.to_string());
+        let _ = self.selections.borrow_mut().insert(key, selection.clone());
+        selection
+    }
+
+    /// Which of `chars` the selected face contains, using GDI only for the
+    /// characters not answered before.
+    fn covered(
+        &self,
+        selection: &gdi_font::probe::FaceSelection,
+        weight: u16,
+        italic: bool,
+        chars: &[char],
+    ) -> Result<Vec<bool>, String> {
+        let key = (selection.actual.clone(), selection.charset, weight, italic);
+        let mut present = Vec::with_capacity(chars.len());
+        let mut unknown = Vec::new();
+        {
+            let cached = self.coverages.borrow();
+            let answers = cached.get(&key);
+            for character in chars {
+                let value = answers.and_then(|answers| answers.get(character)).copied();
+                present.push(value.unwrap_or(false));
+                if value.is_none() {
+                    unknown.push(*character);
+                }
+            }
+        }
+        if !unknown.is_empty() {
+            let covered = gdi_font::probe::covered_chars(
+                &selection.actual,
+                selection.charset,
+                weight,
+                italic,
+                &unknown,
+            )
+            .map_err(|error| error.to_string())?;
+            let mut cached = self.coverages.borrow_mut();
+            let answers = cached.entry(key).or_default();
+            for (character, value) in covered {
+                let _ = answers.insert(character, value);
+            }
+            for (index, character) in unknown.iter().enumerate() {
+                if let Some(value) = present.get_mut(index) {
+                    *value = answers.get(character).copied().unwrap_or(false);
+                }
+            }
+        }
+        Ok(present)
+    }
+}
+
+/// Classic `VSFilter`'s `Encoding` → `Windows` charset byte mapping. `ASS` stores the charset byte directly.
 #[must_use]
 pub fn encoding_to_charset(encoding: i32) -> u8 {
     match encoding {
@@ -32,6 +100,7 @@ pub fn encoding_to_charset(encoding: i32) -> u8 {
 #[must_use]
 pub fn lookup_gdi(
     provider: &PlatformProvider,
+    cache: &GdiCache,
     request: &StyleFontRequest,
     embedded: &[EmbeddedFont],
 ) -> LookupResult {
@@ -39,12 +108,8 @@ pub fn lookup_gdi(
         return result;
     }
     let charset = encoding_to_charset(request.encoding);
-    let selection = gdi_font::probe::select_face(
-        &request.family,
-        charset,
-        matching::requested_weight(request.bold),
-        request.italic,
-    );
+    let weight = matching::requested_weight(request.bold);
+    let selection = cache.select(&request.family, charset, weight, request.italic);
     let Ok(selection) = selection else {
         return LookupResult {
             style: request.clone(),
@@ -68,37 +133,32 @@ pub fn lookup_gdi(
             postscript_name: String::new(),
             path: None,
             face_index: 0,
-            weight: matching::requested_weight(request.bold),
+            weight,
             italic: request.italic,
             source: FontSource::Gdi,
         });
     face.source = FontSource::Gdi;
     let coverage = provider
         .coverage_for_face(&face, &request.chars)
-        .or_else(|| {
+        .unwrap_or_else(|| {
             let chars = request.chars.iter().copied().collect::<Vec<_>>();
-            let covered = gdi_font::probe::covered_chars(
-                &selection.actual,
-                charset,
-                matching::requested_weight(request.bold),
-                request.italic,
-                &chars,
-            )
-            .ok()?;
-            let missing = covered
-                .into_iter()
-                .filter_map(|(character, present)| (!present).then_some(character))
-                .collect::<Vec<_>>();
-            Some(Coverage {
-                requested: request.chars.len(),
-                missing,
-            })
-        })
-        .unwrap_or_else(|| Coverage {
-            requested: request.chars.len(),
-            missing: request.chars.iter().copied().collect(),
+            match cache.covered(&selection, weight, request.italic, &chars) {
+                Ok(present) => Coverage {
+                    requested: request.chars.len(),
+                    missing: chars
+                        .iter()
+                        .zip(present)
+                        .filter_map(|(character, covered)| (!covered).then_some(*character))
+                        .collect(),
+                },
+                Err(_) => Coverage {
+                    requested: request.chars.len(),
+                    missing: chars,
+                },
+            }
         });
-    let same_name = selection.actual.eq_ignore_ascii_case(&request.family);
+    let same_name = matching::without_vertical(&selection.actual)
+        .eq_ignore_ascii_case(matching::without_vertical(&request.family));
     let (status, reason) = if !same_name {
         (
             LookupStatus::Alias,

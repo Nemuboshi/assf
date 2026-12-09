@@ -1,10 +1,5 @@
-//! Native platform font providers and the backend switch.
-//!
-//! `font-kit` selects DirectWrite on Windows, CoreText on macOS and
-//! fontconfig on Linux; `fontdb` remains the portable fallback. The Windows
-//! build additionally exposes the classic VSFilter/GDI selection through the
-//! `gdi-font` safe wrapper crate. Keeping all of them behind
-//! `ProviderSet` makes the backend switch explicit and testable.
+//! Native platform font providers; `font-kit` selects DirectWrite/CoreText/
+//! fontconfig per OS, with `fontdb` as portable fallback.
 
 use std::{
     cell::RefCell,
@@ -20,6 +15,7 @@ use font_kit::{
     source::SystemSource,
 };
 
+use crate::core::charset::CharSet;
 use crate::core::face::{Coverage, FontFace, FontSource};
 use crate::core::face_cache::{FaceCache, FaceMeta, ParsedMeta};
 use crate::core::fallback::{self, GlyphPlan, GlyphResolver};
@@ -54,13 +50,42 @@ pub const fn platform_label() -> &'static str {
     }
 }
 
+/// One face of a queried family, with its metadata and character set ready.
+struct FamilyFace {
+    meta: Rc<FaceMeta>,
+    charset: Option<Rc<CharSet>>,
+}
+
+struct FamilyEntry {
+    faces: Vec<FamilyFace>,
+}
+
+type SelectionKey = (String, bool, bool);
+type SelectionCache = RefCell<HashMap<SelectionKey, Option<FontFace>>>;
+type CoverKey = (String, bool, bool, char);
+type CoverCache = RefCell<HashMap<CoverKey, Option<FontFace>>>;
+type DefaultCoverCache = RefCell<HashMap<(bool, bool, char), Option<FontFace>>>;
+
+/// A cached platform handle: not asked yet, absent, or found.
+#[derive(Debug)]
+enum CachedHandle {
+    Unknown,
+    Missing,
+    Found(KitHandle),
+}
+
 /// A platform-native provider through font-kit.
 pub struct PlatformProvider {
     source: SystemSource,
     faces: usize,
     cache: FaceCache,
     names: NameProbe,
-    family_cache: RefCell<HashMap<String, Rc<Vec<KitHandle>>>>,
+    family_cache: RefCell<HashMap<String, Rc<FamilyEntry>>>,
+    selection_cache: SelectionCache,
+    cover_cache: CoverCache,
+    default_cover_cache: DefaultCoverCache,
+    fallback_family_cache: RefCell<HashMap<char, Option<String>>>,
+    sans_serif: RefCell<CachedHandle>,
 }
 
 impl std::fmt::Debug for PlatformProvider {
@@ -83,11 +108,7 @@ impl PlatformProvider {
     /// empty.
     pub fn load() -> Result<Self, ProviderError> {
         let source = SystemSource::new();
-        // Do not enumerate every face here: font-kit's DirectWrite source
-        // creates a font face for each handle and takes seconds on a large
-        // Windows font set. Family enumeration is enough for the startup
-        // count and keeps first paint interactive; a name miss asks
-        // DirectWrite's metadata directly through `gdi-font`.
+        // Do not enumerate every face: font-kit's DirectWrite source is slow on large sets.
         let families = source
             .all_families()
             .map_err(|error| ProviderError::Platform(error.to_string()))?
@@ -101,14 +122,15 @@ impl PlatformProvider {
             cache: FaceCache::new(),
             names: NameProbe::default(),
             family_cache: RefCell::new(HashMap::new()),
+            selection_cache: RefCell::new(HashMap::new()),
+            cover_cache: RefCell::new(HashMap::new()),
+            default_cover_cache: RefCell::new(HashMap::new()),
+            fallback_family_cache: RefCell::new(HashMap::new()),
+            sans_serif: RefCell::new(CachedHandle::Unknown),
         })
     }
 
     /// Number of indexed families (not faces).
-    ///
-    /// Counting faces requires the expensive DirectWrite handle walk, so the
-    /// startup status reports families; a name miss asks DirectWrite for
-    /// metadata without building a full face index.
     #[must_use]
     pub const fn face_count(&self) -> usize {
         self.faces
@@ -124,28 +146,23 @@ impl PlatformProvider {
         if let Some(result) = self.embedded_lookup(request, embedded) {
             return result;
         }
-        let family = substituted_family(&request.family);
-        let mut best = self.best_face_from_handles(self.family_handles(family), request);
-        if best.is_none()
-            && let Some(matched) = self.names.find(&[family])
-        {
-            if matched.family_matched {
-                best = self.best_face_from_handles(self.family_handles(&matched.family), request);
-            }
-            if best.is_none() {
-                let face = face_from_match(&matched);
-                let coverage = self
-                    .coverage_for_face(&face, &request.chars)
-                    .unwrap_or_else(|| Coverage {
-                        requested: request.chars.len(),
-                        missing: request.chars.iter().copied().collect(),
-                    });
-                best = Some((face, coverage, 0));
-            }
-        }
-        let Some((face, coverage, _)) = best else {
+        let family = matching::without_vertical(substituted_family(&request.family));
+        let key = (family.to_owned(), request.bold, request.italic);
+        let cached = self.selection_cache.borrow().get(&key).cloned();
+        let selected = cached.unwrap_or_else(|| {
+            let face = self.select_initial_face(family, request);
+            let _ = self.selection_cache.borrow_mut().insert(key, face.clone());
+            face
+        });
+        let Some(face) = selected else {
             return self.fallback_result(request);
         };
+        let coverage = self
+            .coverage_for_face(&face, &request.chars)
+            .unwrap_or_else(|| Coverage {
+                requested: request.chars.len(),
+                missing: request.chars.iter().copied().collect(),
+            });
         if coverage.is_complete() {
             let alias = !face.family.eq_ignore_ascii_case(&request.family)
                 && !substituted_family(&request.family).eq_ignore_ascii_case(&request.family);
@@ -278,55 +295,77 @@ impl PlatformProvider {
         }
     }
 
-    fn family_handles(&self, family: &str) -> Vec<KitHandle> {
+    fn family_entry(&self, family: &str) -> Rc<FamilyEntry> {
         if let Some(cached) = self.family_cache.borrow().get(family) {
-            return cached.as_ref().clone();
+            return Rc::clone(cached);
         }
-        // The family list is immutable for the process lifetime, and the
-        // fallback planner re-asks for the same families per missing
-        // character; each DirectWrite query costs tens of microseconds.
+        // Cache faces+metadata+charsets; families are immutable per process.
         let handles = self
             .source
             .select_family_by_name(family)
             .map_or_else(|_| Vec::new(), |family| family.fonts().to_vec());
-        let handles = Rc::new(handles);
+        let mut faces = Vec::new();
+        for handle in handles {
+            let Some(meta) = self.face_meta(&handle) else {
+                continue;
+            };
+            let charset = self.cache.charset(&handle);
+            faces.push(FamilyFace { meta, charset });
+        }
+        let entry = Rc::new(FamilyEntry { faces });
         let _ = self
             .family_cache
             .borrow_mut()
-            .insert(family.to_owned(), Rc::clone(&handles));
-        handles.as_ref().clone()
+            .insert(family.to_owned(), Rc::clone(&entry));
+        entry
     }
 
-    fn best_face_from_handles(
-        &self,
-        handles: Vec<KitHandle>,
-        request: &StyleFontRequest,
-    ) -> Option<(FontFace, Coverage, u32)> {
+    fn select_face_in(entry: &FamilyEntry, request: &StyleFontRequest) -> Option<FontFace> {
         let style = matching::StyleAttributes {
             bold: request.bold,
             italic: request.italic,
         };
-        let mut best: Option<(FontFace, Coverage, u32)> = None;
-        for handle in handles {
-            let Some((face, coverage)) = self.face_and_coverage(&handle, &request.chars) else {
-                continue;
-            };
+        let mut best: Option<(&FamilyFace, u32)> = None;
+        for face in &entry.faces {
             let score = matching::attribute_similarity(
                 matching::FaceAttributes {
-                    weight: face.weight,
-                    italic: face.italic,
-                    bold: face.weight >= 600,
+                    weight: face.meta.0.weight,
+                    italic: face.meta.0.italic,
+                    bold: face.meta.0.weight >= 600,
                 },
                 style,
             );
-            if best.as_ref().is_none_or(|(_, _, current)| score < *current) {
-                best = Some((face, coverage, score));
+            if best.is_none_or(|(_, current)| score < current) {
+                best = Some((face, score));
             }
         }
-        best
+        best.map(|(face, _)| face_from_meta(&face.meta))
     }
 
-    fn face_meta(&self, handle: &KitHandle) -> Option<FaceMeta> {
+    fn select_initial_face(&self, family: &str, request: &StyleFontRequest) -> Option<FontFace> {
+        let entry = self.family_entry(family);
+        if let Some(face) = Self::select_face_in(&entry, request) {
+            return Some(face);
+        }
+        let matched = self.names.find(&[family])?;
+        if matched.family_matched && !matched.family.eq_ignore_ascii_case(family) {
+            let entry = self.family_entry(&matched.family);
+            if let Some(face) = Self::select_face_in(&entry, request) {
+                return Some(face);
+            }
+        }
+        Some(face_from_match(&matched))
+    }
+
+    fn coverage_for_handle(&self, handle: &KitHandle, chars: &BTreeSet<char>) -> Option<Coverage> {
+        if let Some(charset) = self.cache.charset(handle) {
+            return Some(Coverage::from_charset(&charset, chars));
+        }
+        let font = font_from_handle(handle)?;
+        Some(coverage_from_kit(&font, chars))
+    }
+
+    fn face_meta(&self, handle: &KitHandle) -> Option<Rc<FaceMeta>> {
         if let Some(meta) = self.cache.meta(handle) {
             return Some(meta);
         }
@@ -339,34 +378,88 @@ impl PlatformProvider {
             weight: face.weight,
             italic: face.italic,
         };
-        Some((meta, face.path, face.face_index))
+        Some(Rc::new((meta, face.path, face.face_index)))
     }
 
-    fn face_and_coverage(
+    fn family_face_covering_uncached(
         &self,
-        handle: &KitHandle,
-        chars: &BTreeSet<char>,
-    ) -> Option<(FontFace, Coverage)> {
-        if let Some((meta, path, index)) = self.cache.meta(handle) {
-            let face = meta.face(path, index);
-            let coverage = self.cache.with_parsed(handle, |parsed, _, _| {
-                let mut missing = Vec::new();
-                for character in chars {
-                    if parsed.glyph_index(*character).is_none() {
-                        missing.push(*character);
-                    }
-                }
-                Coverage {
-                    requested: chars.len(),
-                    missing,
-                }
-            })?;
-            return Some((face, coverage));
+        family: &str,
+        request: &StyleFontRequest,
+        character: char,
+    ) -> Option<FontFace> {
+        let family = matching::without_vertical(family);
+        let style = matching::StyleAttributes {
+            bold: request.bold,
+            italic: request.italic,
+        };
+        let mut entry = self.family_entry(family);
+        if entry.faces.is_empty()
+            && let Some(matched) = self.names.find(&[family])
+        {
+            let face = face_from_match(&matched);
+            if self.covers(&face, character) {
+                return Some(face);
+            }
+            if matched.family_matched {
+                entry = self.family_entry(&matched.family);
+            }
         }
-        let font = font_from_handle(handle)?;
-        let face = face_from_kit(&font, handle);
-        let coverage = coverage_from_kit(&font, chars);
-        Some((face, coverage))
+        let mut best: Option<(&FamilyFace, u32)> = None;
+        for face in &entry.faces {
+            if !face
+                .charset
+                .as_ref()
+                .is_some_and(|charset| charset.contains(character))
+            {
+                continue;
+            }
+            let score = matching::attribute_similarity(
+                matching::FaceAttributes {
+                    weight: face.meta.0.weight,
+                    italic: face.meta.0.italic,
+                    bold: face.meta.0.weight >= 600,
+                },
+                style,
+            );
+            if best.is_none_or(|(_, current)| score < current) {
+                best = Some((face, score));
+            }
+        }
+        best.map(|(face, _)| face_from_meta(&face.meta))
+    }
+
+    fn sans_serif_handle(&self) -> Option<KitHandle> {
+        match &*self.sans_serif.borrow() {
+            CachedHandle::Unknown => {}
+            CachedHandle::Missing => return None,
+            CachedHandle::Found(handle) => return Some(handle.clone()),
+        }
+        let handle = self
+            .source
+            .select_best_match(&[FamilyName::SansSerif], &KitProperties::new())
+            .ok();
+        let state = handle
+            .clone()
+            .map_or(CachedHandle::Missing, CachedHandle::Found);
+        *self.sans_serif.borrow_mut() = state;
+        handle
+    }
+
+    fn default_face_covering_uncached(
+        &self,
+        request: &StyleFontRequest,
+        character: char,
+    ) -> Option<FontFace> {
+        for family in default_family_names() {
+            if let Some(face) = self.family_face_covering(family, request, character) {
+                return Some(face);
+            }
+        }
+        let handle = self.sans_serif_handle()?;
+        if !self.cache.contains(&handle, character) {
+            return None;
+        }
+        self.face_meta(&handle).map(|meta| face_from_meta(&meta))
     }
 
     fn default_face(&self, request: &StyleFontRequest) -> Option<(FontFace, u32)> {
@@ -375,34 +468,28 @@ impl PlatformProvider {
             italic: request.italic,
         };
         for family in default_family_names() {
-            let mut best: Option<(FontFace, u32)> = None;
-            for handle in self.family_handles(family) {
-                let Some((meta, path, index)) = self.face_meta(&handle) else {
-                    continue;
-                };
-                let face = meta.face(path, index);
+            let entry = self.family_entry(family);
+            let mut best: Option<(&FamilyFace, u32)> = None;
+            for face in &entry.faces {
                 let score = matching::attribute_similarity(
                     matching::FaceAttributes {
-                        weight: face.weight,
-                        italic: face.italic,
-                        bold: face.weight >= 600,
+                        weight: face.meta.0.weight,
+                        italic: face.meta.0.italic,
+                        bold: face.meta.0.weight >= 600,
                     },
                     style,
                 );
-                if best.as_ref().is_none_or(|(_, current)| score < *current) {
+                if best.is_none_or(|(_, current)| score < current) {
                     best = Some((face, score));
                 }
             }
-            if best.is_some() {
-                return best;
+            if let Some((face, score)) = best {
+                return Some((face_from_meta(&face.meta), score));
             }
         }
-        let handle = self
-            .source
-            .select_best_match(&[FamilyName::SansSerif], &KitProperties::new())
-            .ok()?;
-        let (meta, path, index) = self.face_meta(&handle)?;
-        Some((meta.face(path, index), 0))
+        let handle = self.sans_serif_handle()?;
+        let meta = self.face_meta(&handle)?;
+        Some((face_from_meta(&meta), 0))
     }
 
     pub(crate) fn coverage_for_face(
@@ -412,31 +499,17 @@ impl PlatformProvider {
     ) -> Option<Coverage> {
         let path = face.path.as_ref()?;
         let handle = KitHandle::from_path(path.clone(), face.face_index);
-        self.cache.with_parsed(&handle, |parsed, _, _| {
-            let mut missing = Vec::new();
-            for character in chars {
-                if parsed.glyph_index(*character).is_none() {
-                    missing.push(*character);
-                }
-            }
-            Coverage {
-                requested: chars.len(),
-                missing,
-            }
-        })
+        self.coverage_for_handle(&handle, chars)
     }
 
     pub(crate) fn find_face_by_name(&self, name: &str) -> Option<FontFace> {
-        let family_handles = self.family_handles(name);
-        for handle in &family_handles {
-            let Some((meta, path, index)) = self.face_meta(handle) else {
-                continue;
-            };
-            if meta.family.eq_ignore_ascii_case(name)
-                || meta.full_name.eq_ignore_ascii_case(name)
-                || meta.postscript_name.eq_ignore_ascii_case(name)
+        let name = matching::without_vertical(name);
+        for face in &self.family_entry(name).faces {
+            if face.meta.0.family.eq_ignore_ascii_case(name)
+                || face.meta.0.full_name.eq_ignore_ascii_case(name)
+                || face.meta.0.postscript_name.eq_ignore_ascii_case(name)
             {
-                return Some(meta.face(path, index));
+                return Some(face_from_meta(&face.meta));
             }
         }
         self.names
@@ -450,12 +523,7 @@ impl GlyphResolver for PlatformProvider {
         let Some(path) = face.path.as_ref() else {
             return false;
         };
-        let handle = KitHandle::from_path(path.clone(), face.face_index);
-        self.cache
-            .with_parsed(&handle, |parsed, _, _| {
-                parsed.glyph_index(character).is_some()
-            })
-            .unwrap_or(false)
+        self.cache.contains_path(path, face.face_index, character)
     }
 
     fn family_face_covering(
@@ -464,50 +532,13 @@ impl GlyphResolver for PlatformProvider {
         request: &StyleFontRequest,
         character: char,
     ) -> Option<FontFace> {
-        let style = matching::StyleAttributes {
-            bold: request.bold,
-            italic: request.italic,
-        };
-        let mut best: Option<(FontFace, u32)> = None;
-        let mut handles = self.family_handles(family);
-        if handles.is_empty()
-            && let Some(matched) = self.names.find(&[family])
-        {
-            let face = face_from_match(&matched);
-            if self.covers(&face, character) {
-                return Some(face);
-            }
-            if matched.family_matched {
-                handles = self.family_handles(&matched.family);
-            }
+        let key = (family.to_owned(), request.bold, request.italic, character);
+        if let Some(cached) = self.cover_cache.borrow().get(&key) {
+            return cached.clone();
         }
-        for handle in handles {
-            let Some((meta, path, index)) = self.face_meta(&handle) else {
-                continue;
-            };
-            let covers = self
-                .cache
-                .with_parsed(&handle, |parsed, _, _| {
-                    parsed.glyph_index(character).is_some()
-                })
-                .unwrap_or(false);
-            if !covers {
-                continue;
-            }
-            let face = meta.face(path, index);
-            let score = matching::attribute_similarity(
-                matching::FaceAttributes {
-                    weight: face.weight,
-                    italic: face.italic,
-                    bold: face.weight >= 600,
-                },
-                style,
-            );
-            if best.as_ref().is_none_or(|(_, current)| score < *current) {
-                best = Some((face, score));
-            }
-        }
-        best.map(|(face, _)| face)
+        let face = self.family_face_covering_uncached(family, request, character);
+        let _ = self.cover_cache.borrow_mut().insert(key, face.clone());
+        face
     }
 
     fn default_face_covering(
@@ -515,30 +546,28 @@ impl GlyphResolver for PlatformProvider {
         request: &StyleFontRequest,
         character: char,
     ) -> Option<FontFace> {
-        for family in default_family_names() {
-            if let Some(face) = self.family_face_covering(family, request, character) {
-                return Some(face);
-            }
+        let key = (request.bold, request.italic, character);
+        if let Some(cached) = self.default_cover_cache.borrow().get(&key) {
+            return cached.clone();
         }
-        let handle = self
-            .source
-            .select_best_match(&[FamilyName::SansSerif], &KitProperties::new())
-            .ok()?;
-        let covers = self
-            .cache
-            .with_parsed(&handle, |parsed, _, _| {
-                parsed.glyph_index(character).is_some()
-            })
-            .unwrap_or(false);
-        if !covers {
-            return None;
-        }
-        let (meta, path, index) = self.face_meta(&handle)?;
-        Some(meta.face(path, index))
+        let face = self.default_face_covering_uncached(request, character);
+        let _ = self
+            .default_cover_cache
+            .borrow_mut()
+            .insert(key, face.clone());
+        face
     }
 
     fn native_fallback_family(&self, character: char) -> Option<String> {
-        crate::core::provider::name_probe::fallback_family(character)
+        if let Some(cached) = self.fallback_family_cache.borrow().get(&character) {
+            return cached.clone();
+        }
+        let family = crate::core::provider::name_probe::fallback_family(character);
+        let _ = self
+            .fallback_family_cache
+            .borrow_mut()
+            .insert(character, family.clone());
+        family
     }
 }
 
@@ -626,6 +655,10 @@ fn face_from_kit(font: &KitFont, handle: &KitHandle) -> FontFace {
         italic: matches!(properties.style, KitStyle::Italic | KitStyle::Oblique),
         source: FontSource::System,
     }
+}
+
+fn face_from_meta(meta: &FaceMeta) -> FontFace {
+    meta.0.face(meta.1.clone(), meta.2)
 }
 
 fn coverage_from_kit(font: &KitFont, chars: &BTreeSet<char>) -> Coverage {
