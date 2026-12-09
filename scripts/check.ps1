@@ -1,4 +1,3 @@
-# Mandatory local checks. Run from the repository root.
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location (Join-Path $root "app")
@@ -14,6 +13,10 @@ try {
         $nsh = Join-Path $env:LOCALAPPDATA "nsh\bin\nsh.exe"
     } else {
         $nsh = $nsh.Source
+    }
+    $nshVersion = (& $nsh --version) -join " "
+    if ($nshVersion -notmatch '^nsh 0\.8\.1(\s|$)') {
+        throw "nsh 0.8.1 is required, found: $nshVersion"
     }
     & $nsh check
     & $nsh test

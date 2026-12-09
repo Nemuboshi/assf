@@ -1,4 +1,3 @@
-# Full checks: mandatory + supply chain. Run from the repository root.
 $ErrorActionPreference = "Stop"
 & (Join-Path $PSScriptRoot "check.ps1")
 $root = Split-Path -Parent $PSScriptRoot

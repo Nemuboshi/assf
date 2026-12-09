@@ -72,7 +72,7 @@ jobs:
       - name: Supply chain
         run: |
           cargo deny check
-          cargo audit --ignore RUSTSEC-2026-0620 --ignore RUSTSEC-2026-0192 --ignore RUSTSEC-2026-0543
+          cargo audit --ignore RUSTSEC-2026-0192 --ignore RUSTSEC-2026-0543
           cargo machete
 
       - name: Install nsh
