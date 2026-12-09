@@ -35,8 +35,6 @@ fn report_glyph_probe_costs() -> Result<(), Box<dyn std::error::Error>> {
         char_order: vec!['A', '永'],
         sample: String::new(),
     };
-    // Cold lookup: a fresh provider each round, so every round pays the
-    // uncached cost. Warm: the same provider, so caches are already filled.
     let mut cold = Vec::new();
     for _ in 0..8 {
         let provider = PlatformProvider::load()?;
@@ -122,6 +120,150 @@ fn report_font_index_timings() -> Result<(), Box<dyn std::error::Error>> {
         result.status,
         result.face.display_path()
     )?;
+    Ok(())
+}
+
+#[test]
+#[ignore = "manual timing probe"]
+fn report_platform_call_costs() -> Result<(), Box<dyn std::error::Error>> {
+    use std::collections::BTreeSet;
+    let mut out = std::io::stderr();
+
+    let start = Instant::now();
+    let family = font_kit::source::SystemSource::new()
+        .select_family_by_name("Arial")
+        .map_err(|error| error.to_string())?;
+    let handles = family.fonts().to_vec();
+    writeln!(
+        out,
+        "font-kit Arial family: {:?} ({} handles)",
+        start.elapsed(),
+        handles.len()
+    )?;
+
+    let start = Instant::now();
+    let bytes = std::fs::read("C:/Windows/Fonts/arial.ttf")?;
+    writeln!(
+        out,
+        "arial.ttf read: {:?} ({} bytes)",
+        start.elapsed(),
+        bytes.len()
+    )?;
+    for _ in 0..3 {
+        let start = Instant::now();
+        let parsed = ttf_parser::Face::parse(&bytes, 0)?;
+        let glyph = parsed.glyph_index('A');
+        writeln!(
+            out,
+            "arial.ttf parse + glyph: {:?} ({glyph:?})",
+            start.elapsed()
+        )?;
+    }
+    let parsed = ttf_parser::Face::parse(&bytes, 0)?;
+    let mut codepoints = 0_usize;
+    for subtable in parsed.tables().cmap.ok_or("no cmap")?.subtables {
+        if subtable.is_unicode() {
+            subtable.codepoints(|_| codepoints = codepoints.saturating_add(1));
+        }
+    }
+    writeln!(out, "arial cmap codepoints: {codepoints}")?;
+
+    let mut fallback = Vec::new();
+    for character in ['中', '永', 'あ', '한', '😀', 'Ω', 'Ж'] {
+        let start = Instant::now();
+        let family = gdi_font::probe::fallback_family(character);
+        fallback.push(start.elapsed());
+        writeln!(
+            out,
+            "fallback {character:?}: {:?} -> {family:?}",
+            start.elapsed()
+        )?;
+    }
+    fallback.sort_unstable();
+    writeln!(
+        out,
+        "fallback min/median: {:?}",
+        first_and_median(&fallback)
+    )?;
+
+    let start = Instant::now();
+    let selection = gdi_font::probe::select_face("Arial", 1, 400, false)?;
+    writeln!(
+        out,
+        "gdi select Arial: {:?} -> {}",
+        start.elapsed(),
+        selection.actual
+    )?;
+    let chars: Vec<char> = "的一是不了人我在有他这为之大来以个中上们到说国和地也子时道出而要于就下得可你年生自会那后能对着事其里所去行过家十用发天如然作方成者多日都三小军二无同么经法当起与好看学进种将还分此心前面又定见只主没公从".chars().collect();
+    let start = Instant::now();
+    let covered = gdi_font::probe::covered_chars("Arial", 1, 400, false, &chars)?;
+    writeln!(
+        out,
+        "gdi covered_chars {} chars: {:?} ({} covered)",
+        chars.len(),
+        start.elapsed(),
+        covered.iter().filter(|(_, present)| *present).count()
+    )?;
+
+    let start = Instant::now();
+    let source = font_kit::source::SystemSource::new();
+    let _ = source.select_family_by_name("Microsoft YaHei UI")?;
+    writeln!(out, "font-kit YaHei UI family: {:?}", start.elapsed())?;
+
+    let mut provider = ProviderSet::load()?;
+    let _ = provider.set_backend(nsh_app_assf::core::platform::Backend::Gdi);
+    let request = StyleFontRequest {
+        style_name: "Default".to_owned(),
+        family: "Arial".to_owned(),
+        bold: false,
+        italic: false,
+        encoding: 1,
+        usage: 1,
+        chars: BTreeSet::from(['A', '永']),
+        char_order: vec!['A', '永'],
+        sample: String::new(),
+    };
+    let start = Instant::now();
+    let _ = provider.lookup(&request, &[]);
+    writeln!(out, "provider set gdi lookup: {:?}", start.elapsed())?;
+    Ok(())
+}
+
+#[test]
+#[ignore = "manual timing probe"]
+fn report_charset_build_costs() -> Result<(), Box<dyn std::error::Error>> {
+    use nsh_app_assf::core::charset::CharSet;
+    let mut out = std::io::stderr();
+    for (path, index) in [
+        ("C:/Windows/Fonts/arial.ttf", 0_u32),
+        ("C:/Windows/Fonts/times.ttf", 0),
+        ("C:/Windows/Fonts/simhei.ttf", 0),
+        ("C:/Windows/Fonts/msyh.ttc", 1),
+        ("C:/Windows/Fonts/seguiemj.ttf", 0),
+    ] {
+        let start = Instant::now();
+        let bytes = std::fs::read(path)?;
+        let read = start.elapsed();
+        let start = Instant::now();
+        let face = ttf_parser::Face::parse(&bytes, index)?;
+        let parse = start.elapsed();
+        let mut codes = 0_usize;
+        if let Some(cmap) = face.tables().cmap {
+            for subtable in cmap.subtables {
+                if subtable.is_unicode() {
+                    subtable.codepoints(|_| codes = codes.saturating_add(1));
+                }
+            }
+        }
+        let start = Instant::now();
+        let charset = CharSet::from_face(&face);
+        let build = start.elapsed();
+        writeln!(
+            out,
+            "{path} face {index}: read {read:?}, parse {parse:?}, {codes} cmap codes, charset {build:?}",
+        )?;
+        let _ = (charset.contains('A'), charset.contains('中'));
+    }
     Ok(())
 }
 

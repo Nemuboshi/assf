@@ -1,9 +1,5 @@
-//! Cross-check DirectWrite file/index resolution with `fc-match`.
-//!
-//! `tests/oracle/collect_fontconfig.ps1` records fontconfig's file, face index
-//! and PostScript name for installed families. DirectWrite and fontconfig are
-//! independent matchers, so agreement on the same physical face for a direct
-//! family hit is a useful external check.
+//! Cross-check DirectWrite with `fc-match` (independent matchers via
+//! `tests/oracle/collect_fontconfig.ps1`).
 
 #![cfg(target_os = "windows")]
 

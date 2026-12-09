@@ -1,8 +1,4 @@
-//! Metadata cross-checks against fontTools (`ttx`'s library).
-//!
-//! `tests/oracle/collect_metadata.py` reads the same font files with
-//! fontTools and records authoritative name/OS/2/head/hhea/maxp values. This
-//! test compares ASSF's `ttf-parser` metadata record with those values.
+//! Metadata cross-checks against fontTools (`tests/oracle/collect_metadata.py`).
 
 #![cfg(target_os = "windows")]
 

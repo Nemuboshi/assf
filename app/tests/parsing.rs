@@ -1,8 +1,4 @@
-//! Real-fixture acceptance tests for decoding and `.ass`/`.ssa` parsing.
-//!
-//! Fixtures under `tests/fixtures/` are the actual bytes a user would drop on
-//! the window: UTF-8/BOM, UTF-16LE BOM, GBK, Big5, Shift-JIS, V4 and V4+, a
-//! dialogue text with commas, and a font name containing a comma.
+//! Real-fixture tests for decoding and `.ass`/`.ssa` parsing.
 
 use std::path::PathBuf;
 

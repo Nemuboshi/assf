@@ -1,15 +1,5 @@
 //! Differential oracle for libass font selection.
-//!
-//! Golden files under `tests/golden/libass/` are captured from the libass
-//! bundled with the local ffmpeg (DirectWrite provider on Windows):
-//!
-//! ```text
-//! cargo test --test libass_oracle collect_libass_goldens -- --ignored --nocapture
-//! ```
-//!
-//! The normal test never runs ffmpeg: it parses the fixtures, asks ASSF's
-//! platform provider for the same style, and compares the initial face and
-//! every appended glyph face with the golden.
+//! Collect: `cargo test --test libass_oracle collect_libass_goldens -- --ignored --nocapture`
 
 #![cfg(target_os = "windows")]
 
@@ -113,7 +103,6 @@ fn collect_libass_goldens() -> TestResult {
             .and_then(std::ffi::OsStr::to_str)
             .ok_or("fixture has no UTF-8 name")?;
         if name == "embedded_font.ass" {
-            // Included as a parser fixture; the oracle copy is embedded_oracle.ass.
             continue;
         }
         let relative = format!("tests/fixtures/oracle/{name}");

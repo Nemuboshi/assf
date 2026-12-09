@@ -1,15 +1,5 @@
 #!/usr/bin/env node
-// Captures the design contract from design/preview.html with Playwright.
-//
-// Output (app/tests/visual/contract):
-//   manifest.json                 what was captured, from which bytes
-//   tokens.json                   theme.ts exports + preview CSS vars + geometry
-//   states/<state>@<vp>@<theme>.png   full-viewport reference screenshot
-//   states/<state>@<vp>@<theme>.json  bounding rects + computed styles + text
-//
-// Usage:
-//   node capture.mjs [--only a,b] [--theme light|dark] [--viewport 1440x900]
-//                    [--browser <chrome.exe>] [--out <dir>] [--quiet]
+// Usage: node capture.mjs [--only a,b] [--theme light|dark] [--viewport 1440x900] [--browser <chrome.exe>] [--out <dir>] [--quiet]
 
 import { chromium } from "playwright";
 import { createHash } from "node:crypto";

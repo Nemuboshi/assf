@@ -1,10 +1,5 @@
-//! Differential checks for classic VSFilter/GDI selection.
-//!
-//! Goldens are produced by `tests/oracle/collect_gdi.ps1`, which calls
-//! `CreateFontIndirectW`/`GetTextFaceW` directly through C# P/Invoke. The
-//! normal test compares ASSF's `gdi-font` wrapper with those actual Windows
-//! selections and verifies that the reverse-resolved file really contains the
-//! reported face name.
+//! Differential checks for VSFilter/GDI selection against
+//! `tests/oracle/collect_gdi.ps1` goldens.
 
 #![cfg(target_os = "windows")]
 

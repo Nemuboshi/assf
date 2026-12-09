@@ -1,9 +1,5 @@
-//! Cross-check reverse lookup against the Windows font registry.
-//!
-//! The registry records the label(s) the installer used for each font file.
-//! `tests/oracle/collect_registry.ps1` dumps both HKLM and HKCU entries; this
-//! test checks that DirectWrite's resolved file for representative families
-//! is the same file the registry names.
+//! Cross-check reverse lookup against the Windows registry
+//! (`tests/oracle/collect_registry.ps1`).
 
 #![cfg(target_os = "windows")]
 

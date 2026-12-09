@@ -1,14 +1,7 @@
 #!/usr/bin/env node
-// Compares two capture sets (PNG + state JSON) and writes a JSON and HTML
-// report. Intended for native-app goldens: `app/tests/visual/golden/native`
-// against a fresh run. Design-contract screenshots are preview references;
-// comparing them pixel-for-pixel with native output is not meaningful (fonts,
-// window chrome and real font lookup data differ), so the contract check
-// compares tokens and box geometry instead.
-//
-// Usage:
-//   node compare.mjs --golden <dir> --actual <dir> [--out <dir>]
-//                    [--threshold 0.1] [--max-ratio 0.0005] [--max-pixels 40]
+// Compares capture sets; pixel comparison with preview references is meaningless
+// (fonts/chrome/lookup data differ) — the contract check compares tokens/geometry.
+// Usage: node compare.mjs --golden <dir> --actual <dir> [--out <dir>] [--threshold 0.1] [--max-ratio 0.0005] [--max-pixels 40]
 
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
