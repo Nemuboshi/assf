@@ -29,12 +29,6 @@ type TestResult = Result<(), Box<dyn std::error::Error>>;
 
 #[test]
 fn directwrite_faces_agree_with_fc_match() -> TestResult {
-    let entries: Vec<Entry> = serde_json::from_slice(&fs::read(
-        manifest_dir().join("tests/golden/fontconfig/matches.json"),
-    )?)?;
-    assert!(!entries.is_empty(), "no fc-match goldens");
-    let mut provider = ProviderSet::load()?;
-    assert!(provider.set_backend(Backend::Platform));
     // Windows CI images carry Arial/Times/Courier/YaHei but not SimHei.
     // Only the guaranteed set is asserted here; a golden whose face is
     // absent on this machine is skipped instead of failing the suite.
@@ -44,6 +38,12 @@ fn directwrite_faces_agree_with_fc_match() -> TestResult {
         "Courier New",
         "Microsoft YaHei UI",
     ];
+    let entries: Vec<Entry> = serde_json::from_slice(&fs::read(
+        manifest_dir().join("tests/golden/fontconfig/matches.json"),
+    )?)?;
+    assert!(!entries.is_empty(), "no fc-match goldens");
+    let mut provider = ProviderSet::load()?;
+    assert!(provider.set_backend(Backend::Platform));
     for entry in entries {
         let request = StyleFontRequest {
             style_name: "Default".to_owned(),
