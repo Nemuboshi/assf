@@ -77,7 +77,10 @@ jobs:
 
       - name: Install nsh
         shell: pwsh
-        run: irm https://nsh.dev/install.ps1 | iex
+        run: |
+          # The repo pins nsh 0.8.1 (Cargo.toml, check.ps1, agent_contract).
+          $env:NSH_VERSION = 'v0.8.1'
+          irm https://nsh.dev/install.ps1 | iex
 
       - name: nsh check
         shell: pwsh
