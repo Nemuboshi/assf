@@ -109,7 +109,12 @@ pub fn lookup_gdi(
     }
     let charset = encoding_to_charset(request.encoding);
     let weight = matching::requested_weight(request.bold);
-    let selection = cache.select(&request.family, charset, weight, request.italic);
+    let selection = cache.select(
+        matching::without_vertical(&request.family),
+        charset,
+        weight,
+        request.italic,
+    );
     let Ok(selection) = selection else {
         return LookupResult {
             style: request.clone(),
