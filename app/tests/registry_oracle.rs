@@ -60,6 +60,21 @@ fn directwrite_paths_agree_with_registry() -> TestResult {
             sample: String::new(),
         };
         let result = provider.lookup(&request, &[]);
+        // Windows CI images keep the SimHei registry entry without the
+        // font file, so DirectWrite substitutes Arial there; only assert
+        // when the registered file exists on this machine.
+        let expected_path = Path::new(&expected.file);
+        let file_name = expected_path
+            .file_name()
+            .and_then(std::ffi::OsStr::to_str)
+            .unwrap_or_default();
+        let font_dir =
+            Path::new(&std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".to_owned()))
+                .join("Fonts");
+        if !font_dir.join(file_name).exists() {
+            let _ = writeln!(std::io::stderr(), "skip {family}: font file absent");
+            continue;
+        }
         let path = result
             .face
             .path
