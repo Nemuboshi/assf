@@ -2,9 +2,9 @@
   "schema": 1,
   "generator": "app/tests/visual/capture.mjs",
   "preview": "design/preview.html",
-  "previewSha256": "8312c88f1d08475a7182348050b11456968fd69a87e51edeb34f29bd1ca944b7",
+  "previewSha256": "d9f8c383dfb3b8370f2d8ce3c940574666432474b7aeccae3a612045d85043e6",
   "themeTs": "src/ui/theme.ts",
-  "themeTsSha256": "d01a9e7894e0ab47311be17a48d1efd0773934a2b1b0681271ff79658da3e59e",
+  "themeTsSha256": "c6a2d167110419addffef091c9cae045d2455187f07a389e1eecee90de80d28c",
   "statesConfig": "app/tests/visual/states.json",
   "statesConfigSha256": "c54e3f6814afe470970f1a56dd2d532f77d3b086f30cc8d9ca6160df195fdd43",
   "playwright": "1.65.1",
@@ -820,7 +820,7 @@
     {
       "path": "tokens.json",
       "bytes": 21505,
-      "sha256": "5da08de2dfcc8ba61b037e7945c346f97a392c35c7618b92b456f9fcff8f5d2b"
+      "sha256": "df339c1b4ab6e2489a8304573f45f1a578722a0664b56d2743bad1350c2ba6bb"
     }
   ]
 }
