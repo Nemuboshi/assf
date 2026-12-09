@@ -728,8 +728,6 @@ fn manifest_rows(font: &PackFont, file: &str, sha256: &str) -> Vec<ManifestFont>
     } else {
         font.styles.clone()
     };
-    // One manifest row per style keeps “style → family → file” reproducible
-    // even when several styles share a file.
     let mut rows = Vec::new();
     let face_indices = match &font.source {
         PackSource::File { face_indices, .. } => face_indices.clone(),

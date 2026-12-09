@@ -1,8 +1,4 @@
 //! Data records shared by the parser, analysis, packing and UI layers.
-//!
-//! These are deliberately plain records: the modules that own behavior take
-//! them by reference and return new values rather than exposing mutable
-//! internals.
 
 use std::{collections::BTreeSet, fmt, path::PathBuf};
 
@@ -48,12 +44,9 @@ pub struct StyleFontRequest {
     pub usage: usize,
     /// Non-whitespace characters used by this style's dialogue text.
     pub chars: BTreeSet<char>,
-    /// Characters in first-seen text order; used for libass-style per-glyph
-    /// fallback ordering. May be empty for records built by callers that only
-    /// have a set.
+    /// Characters in first-seen text order, for per-glyph fallback ordering.
     pub char_order: Vec<char>,
-    /// First dialogue text this style uses, with override tags removed and
-    /// whitespace collapsed; the preview's sample content.
+    /// First dialogue text (tags removed, whitespace collapsed); preview sample.
     pub sample: String,
 }
 
@@ -80,8 +73,8 @@ impl StyleFontRequest {
         }
     }
 
-    /// Increments usage by one, returning an error message when the counter
-    /// cannot grow (only possible if it already equals `usize::MAX`).
+    /// Increments usage by one.
+    ///
     /// # Errors
     ///
     /// Returns a message when the counter overflowed.
@@ -99,7 +92,7 @@ impl StyleFontRequest {
 pub struct EmbeddedFont {
     /// Original `fontname:` value.
     pub name: String,
-    /// Decoded `UUencode` font bytes, empty when the attachment is only a\n    /// marker or could not be decoded.
+    /// Decoded `UUencode` font bytes; empty for a marker-only/undecoded attachment.
     pub data: Vec<u8>,
     /// Decode failure text, when the attachment was present but malformed.
     pub decode_error: Option<String>,

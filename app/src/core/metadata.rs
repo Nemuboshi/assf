@@ -182,7 +182,6 @@ fn permission_label(permission: Permissions) -> String {
     label.to_owned()
 }
 
-/// One representative character per writing system, paired with its label.
 const SCRIPT_SAMPLES: [(char, &str); 7] = [
     ('A', "拉丁字母"),
     ('永', "汉字"),

@@ -1,7 +1,4 @@
-//! ASS/SSA parsing for styles, dialogue usage and embedded font markers.
-//!
-//! The parser intentionally consumes text that was already decoded by
-//! [`crate::core::encoding`], so it never guesses bytes itself.
+//! ASS/SSA parsing; it never guesses bytes (already decoded by [`crate::core::encoding`]).
 
 use std::{collections::BTreeSet, path::PathBuf};
 
@@ -266,12 +263,8 @@ fn parse_style(
     Ok(())
 }
 
-/// Splits a `Style:` row into one field per `Format:` column.
-///
-/// Font family names very occasionally contain a comma (design §6.7). A plain
-/// left-to-right split would shift every later column, so when there are more
-/// comma-separated tokens than columns, the extra commas are folded back into
-/// the `Fontname` column (and only that column).
+/// Splits a `Style:` row into one field per `Format:` column. Extra commas
+/// (a font name can contain one) are folded back into the `Fontname` column.
 fn split_style_fields(
     value: &str,
     format: &[String],

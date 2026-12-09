@@ -1,5 +1,4 @@
-//! Runs the Rust application directly on the machine's native backend.
-
+//! ASSF binary.
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 #![allow(
     clippy::multiple_crate_versions,

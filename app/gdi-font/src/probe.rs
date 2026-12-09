@@ -1,9 +1,5 @@
-//! GDI and DirectWrite probes.
-//!
-//! The functions mirror the parts of VSFilter and libass that ask Windows for
-//! a face: GDI's `CreateFontIndirectW`/`GetTextFaceW` selection and
-//! DirectWrite's system fallback for one code point. They return names, not
-//! files; the app resolves names to files with its own font index.
+//! GDI and DirectWrite probes mirroring VSFilter/libass; they return names,
+//! not files.
 
 use std::ptr;
 
@@ -95,14 +91,7 @@ pub struct FontMatch {
     pub matched_by: MatchKind,
 }
 
-/// Finds the first DirectWrite face whose family, full or PostScript name
-/// matches one of `names`.
-///
-/// This is the provider's lazy `match_fonts` retry. It asks DirectWrite's own
-/// family index first: one lookup per name, and the index knows every
-/// localized family name, so `SimSun` finds the family DirectWrite reports as
-/// `宋体`. Only when no name is a family does it walk face metadata for a full
-/// or PostScript name match, and that walk runs once, not twice.
+/// Finds the first DirectWrite face whose family, full or PostScript name matches one of `names`.
 #[must_use]
 pub fn find_face(names: &[&str]) -> Option<FontMatch> {
     let collection = dwrote::FontCollection::system();
@@ -112,7 +101,6 @@ pub fn find_face(names: &[&str]) -> Option<FontMatch> {
     find_full_or_postscript(&collection, names)
 }
 
-/// DirectWrite's family index: a hash lookup, not a scan.
 fn find_family(collection: &dwrote::FontCollection, names: &[&str]) -> Option<FontMatch> {
     for name in names {
         let Ok(Some(family)) = collection.font_family_by_name(name) else {
@@ -185,8 +173,7 @@ fn find_full_or_postscript(
     postscript_candidate
 }
 
-/// The match when this face's PostScript name is one of `names` and its
-/// outlines are CFF; libass treats PostScript names as SFNT-irrelevant.
+/// The match when this face's PostScript name is one of `names` and its outlines are CFF.
 fn postscript_match(
     font: &dwrote::Font,
     family_name: &str,
@@ -281,17 +268,11 @@ fn has_postscript_outlines(path: &std::path::Path, face_index: u32) -> bool {
     })
 }
 
-/// Selects the face GDI would use for `family` with `charset`.
-///
-/// The request mirrors classic `VSFilter`: `OUT_TT_PRECIS`,
-/// `ANTIALIASED_QUALITY`, `DEFAULT_PITCH | FF_DONTCARE`, a sentinel height and
-/// the style's weight/italic bit. GDI substitutes silently when `family` is
-/// absent, so the returned actual face can differ from the request.
+/// Selects the face GDI would use for `family` with `charset`. GDI substitutes silently when `family` is absent, so the returned face can differ.
 ///
 /// # Errors
 ///
-/// Returns [`ProbeError`] when GDI cannot create or select the font, or when
-/// `family` contains an interior NUL.
+/// Returns [`ProbeError`] when GDI cannot create or select the font, or when `family` contains an interior NUL.
 pub fn select_face(
     family: &str,
     charset: u8,
@@ -374,11 +355,7 @@ pub fn covered_chars(
 }
 
 /// Asks DirectWrite's system fallback which family covers `character`.
-///
-/// This mirrors `ass_directwrite.c`'s `get_fallback`: a layout with Arial,
-/// weight 500, normal style, then the first Win32 family name of the mapped
-/// font. The result is only returned when the mapped font really has the
-/// code point.
+/// Mirrors `ass_directwrite.c:get_fallback` (Arial, weight 500).
 #[must_use]
 pub fn fallback_family(character: char) -> Option<String> {
     fallback_family_inner(character).ok().flatten()
@@ -471,7 +448,6 @@ fn fallback_family_inner(character: char) -> Result<Option<String>, ProbeError> 
     Ok(Some(family))
 }
 
-/// `IDWriteTextAnalysisSource` for one code point.
 #[implement(IDWriteTextAnalysisSource)]
 struct SingleCharSource {
     text: Vec<u16>,
@@ -723,9 +699,6 @@ mod tests {
         Ok(())
     }
 
-    /// A Windows-platform family name in the file's name table that differs
-    /// from the localized one, read with `ttf-parser` so the test does not
-    /// depend on DirectWrite's localization.
     fn other_family_name(path: &Path, face_index: u32, localized: &str) -> Option<String> {
         let bytes = std::fs::read(path).ok()?;
         let parsed = ttf_parser::Face::parse(&bytes, face_index).ok()?;

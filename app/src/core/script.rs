@@ -1,8 +1,4 @@
 //! Classify subtitle characters into writing systems for the coverage panel.
-//!
-//! The design (§5.3) wants a plain-text line naming the scripts a style's text
-//! uses ("拉丁字母、汉字、日文假名"), not a row of badges. This module only
-//! buckets code points; it makes no claim about ligatures or GSUB.
 
 use std::collections::BTreeSet;
 

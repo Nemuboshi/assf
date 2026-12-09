@@ -1,9 +1,4 @@
-//! libass-compatible font selection scoring.
-//!
-//! This module is pure and dependency-free so the selection rules can be unit
-//! tested against the numeric behaviour of `ass_fontselect.c`
-//! (`font_attributes_similarity`, `matches_family_name`,
-//! `matches_full_or_postscript_name`). Providers feed it their indexed faces.
+//! libass-compatible font selection scoring (pure; providers feed it faces).
 
 use std::cmp::Ordering;
 
@@ -73,7 +68,8 @@ pub fn attribute_similarity(face: FaceAttributes, style: StyleAttributes) -> u32
 }
 
 /// The requested name without ASS's vertical-writing `@` prefix.
-fn without_vertical(name: &str) -> &str {
+#[must_use]
+pub fn without_vertical(name: &str) -> &str {
     name.strip_prefix('@').unwrap_or(name)
 }
 
@@ -127,7 +123,7 @@ pub fn is_better(candidate: (u32, usize), current: (u32, usize)) -> bool {
 mod tests {
     use super::{
         FaceAttributes, StyleAttributes, attribute_similarity, is_better, matches_family,
-        matches_full_or_postscript, requested_weight,
+        matches_full_or_postscript, requested_weight, without_vertical,
     };
 
     const fn face(weight: u16, italic: bool, bold: bool) -> FaceAttributes {
@@ -150,17 +146,14 @@ mod tests {
 
     #[test]
     fn italic_mismatch_is_asymmetric() {
-        // Requested italic, face not italic: +1.
         assert_eq!(
             attribute_similarity(face(400, false, false), style(false, true)),
             1
         );
-        // Requested upright, face italic: +4.
         assert_eq!(
             attribute_similarity(face(400, true, false), style(false, false)),
             4
         );
-        // Exact italic match: 0.
         assert_eq!(
             attribute_similarity(face(400, true, false), style(false, true)),
             0
@@ -169,12 +162,10 @@ mod tests {
 
     #[test]
     fn weight_penalty_follows_73_over_256() {
-        // 400 vs normal: 0.
         assert_eq!(
             attribute_similarity(face(400, false, false), style(false, false)),
             0
         );
-        // 700 vs normal: |700-400|=300 → 73*300/256 = 21900/256 = 85.
         assert_eq!(
             attribute_similarity(face(700, false, true), style(false, false)),
             85
@@ -185,7 +176,6 @@ mod tests {
             attribute_similarity(face(400, false, false), style(true, false)),
             51
         );
-        // Bold request against a real 700 bold face: 0.
         assert_eq!(
             attribute_similarity(face(700, false, true), style(true, false)),
             0
@@ -205,6 +195,8 @@ mod tests {
         let families = vec!["SimHei".to_owned()];
         assert!(matches_family(&families, "@SimHei"));
         assert!(matches_family(&["@SimHei".to_owned()], "SimHei"));
+        assert_eq!(without_vertical("@@SimHei"), "@SimHei");
+        assert_eq!(without_vertical("Sim@Hei"), "Sim@Hei");
         assert!(matches_full_or_postscript(
             &["SimHei".to_owned()],
             None,
@@ -216,7 +208,6 @@ mod tests {
     #[test]
     fn full_name_counts_for_truetype_and_postscript_only_for_cff() {
         let full = vec!["Arial Bold".to_owned()];
-        // TrueType: full name matches, PostScript-only request does not.
         assert!(matches_full_or_postscript(
             &full,
             Some("Arial-BoldMT"),
@@ -229,7 +220,6 @@ mod tests {
             false,
             "Arial-BoldMT"
         ));
-        // CFF/PostScript outline: the PostScript name matches.
         assert!(matches_full_or_postscript(
             &full,
             Some("Arial-BoldMT"),

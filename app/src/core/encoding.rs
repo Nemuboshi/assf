@@ -1,5 +1,4 @@
-//! Subtitle bytes to text: BOMs first, strict UTF-8 second, then legacy
-//! encoding detection with `chardetng` and `encoding_rs`.
+//! Subtitle bytes to text: BOM, strict UTF-8, then legacy detection.
 
 use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
 use thiserror::Error;
