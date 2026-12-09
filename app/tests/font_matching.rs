@@ -1,8 +1,5 @@
-//! Golden-table checks for font matching against the real system index.
-//!
-//! These run on the machine the app ships to. They assert invariants that hold
-//! across Windows font sets (Arial exists, Arial has no CJK glyphs, an unknown
-//! family is not "installed") and only probe CJK-specific faces when present.
+//! Golden-table checks against the real system index (invariants across
+//! Windows font sets; CJK faces probed only when present).
 
 #![cfg(target_os = "windows")]
 
@@ -11,6 +8,7 @@ use std::collections::BTreeSet;
 use nsh_app_assf::core::{
     font::{LookupStatus, SystemFontProvider},
     model::StyleFontRequest,
+    platform::{Backend, ProviderSet},
 };
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
@@ -125,6 +123,50 @@ fn fontdb_localized_family_matches() -> TestResult {
             "{result:?}"
         );
     }
+    Ok(())
+}
+
+#[test]
+fn platform_vertical_prefix_resolves_the_same_face() -> TestResult {
+    let mut provider = ProviderSet::load()?;
+    assert!(provider.set_backend(Backend::Platform));
+    let upright = provider.lookup(&request("SimHei", false, false, "中文"), &[]);
+    let vertical = provider.lookup(&request("@SimHei", false, false, "中文"), &[]);
+    assert_eq!(
+        upright.status, vertical.status,
+        "{upright:?} vs {vertical:?}"
+    );
+    assert_eq!(upright.face.path, vertical.face.path);
+    assert_eq!(upright.face.face_index, vertical.face.face_index);
+    Ok(())
+}
+
+#[test]
+fn gdi_vertical_prefix_resolves_the_same_face() -> TestResult {
+    let mut provider = ProviderSet::load()?;
+    assert!(provider.set_backend(Backend::Gdi));
+    let upright = provider.lookup(&request("SimHei", false, false, "中文"), &[]);
+    let vertical = provider.lookup(&request("@SimHei", false, false, "中文"), &[]);
+    assert_eq!(
+        upright.status, vertical.status,
+        "{upright:?} vs {vertical:?}"
+    );
+    assert_eq!(upright.face.path, vertical.face.path);
+    assert_eq!(upright.face.face_index, vertical.face.face_index);
+    Ok(())
+}
+
+#[test]
+fn fontdb_vertical_prefix_resolves_the_same_face() -> TestResult {
+    let provider = SystemFontProvider::load()?;
+    let upright = provider.lookup(&request("SimHei", false, false, "中文"), &[]);
+    let vertical = provider.lookup(&request("@SimHei", false, false, "中文"), &[]);
+    assert_eq!(
+        upright.status, vertical.status,
+        "{upright:?} vs {vertical:?}"
+    );
+    assert_eq!(upright.face.path, vertical.face.path);
+    assert_eq!(upright.face.face_index, vertical.face.face_index);
     Ok(())
 }
 

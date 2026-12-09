@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Verifies the design contract: source hashes, capture completeness, token
-// consistency between state snapshots and tokens.json, the theme.ts palette
-// mirror, measured geometry, and every checked-in file's manifest hash.
-//
 // Usage: node check.mjs [--quiet]
 
 import { createHash } from "node:crypto";
@@ -58,6 +54,20 @@ for (const slug of expected) {
   const wanted = tokens.cssVars[sample.theme];
   const mismatch = Object.keys(wanted).filter((key) => sample.tokens[key] !== wanted[key]);
   check(`${slug}: tokens match tokens.json`, mismatch.length === 0, mismatch.join(", "));
+}
+
+for (const slug of expected.filter((name) => name.startsWith("search-empty@"))) {
+  const sample = await readJson(path.join(outDir, "states", `${slug}.json`));
+  check(`${slug}: empty result has no table header`, sample.elements.thead === null);
+  check(`${slug}: empty result has no data rows`, sample.elements.row === null);
+  check(
+    `${slug}: empty result does not scroll sideways`,
+    sample.elements.tableWrap?.style?.["overflow-x"] === "hidden",
+  );
+  check(
+    `${slug}: empty result explains how to clear search`,
+    sample.elements.tableWrap?.text?.includes("清除搜索"),
+  );
 }
 
 const light = tokens.cssVars.light;

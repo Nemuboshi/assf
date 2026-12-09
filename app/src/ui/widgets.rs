@@ -1,17 +1,12 @@
-//! Shared tactile widgets: inline SVG icons and the layered keycap used by
-//! every toolbar action.
-//!
-//! The keycap is the preview's `theme.ts` button: a rim gradient, a face
-//! gradient, a white inner highlight and a hard 3 px base lip. Views pass a
-//! [`KeySkin`] resolved from [`crate::ui::tokens::key_skin`] and never write
-//! their own gradients or shadows.
+//! Shared tactile widgets: inline SVG icons and the layered keycap.
+//! Views pass a [`KeySkin`] from [`crate::ui::tokens::key_skin`].
 
 use nsh_core::{
     element::{ImageSrc, svg},
     prelude::*,
 };
 
-use super::tokens::{KeySkin, radius, shadow};
+use super::tokens::{EMPHASIS, KeySkin, radius, shadow};
 
 /// Lucide-style icons from `design/preview.html`, drawn with `currentColor`.
 pub mod icon {
@@ -73,8 +68,7 @@ pub fn icon(markup: &'static str, size: f32, color: Rgba) -> impl IntoElement {
         .text_color(color)
 }
 
-/// A toolbar keycap: rim gradient, face gradient, inner highlight and a hard
-/// base lip, with an optional leading icon.
+/// A toolbar keycap with an optional leading icon.
 pub fn keycap(
     label: &'static str,
     icon_markup: Option<&'static str>,
@@ -102,7 +96,7 @@ pub fn keycap(
     let face = face.child(
         text(label)
             .text_size(px(14.0))
-            .font_weight(FontWeight::SEMIBOLD)
+            .font_weight(EMPHASIS)
             .text_color(skin.label),
     );
     view()

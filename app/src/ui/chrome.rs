@@ -1,14 +1,11 @@
 //! Shell chrome: title bar, toolbar controls, sidebar rows and the drop zone.
-//!
-//! These are the app's decorative layer over nsh primitives; state and
-//! actions stay in the shell module.
 
 use nsh_core::{element::input, prelude::*};
 use std::rc::Rc;
 
 use super::{
     theme::Theme,
-    tokens::{KeyVariant, key_skin, radius, shadow, size as token_size, stroke},
+    tokens::{EMPHASIS, KeyVariant, key_skin, radius, shadow, size as token_size, stroke},
     widgets::{icon, keycap},
 };
 use crate::core::{font::LookupStatus, platform::Backend};
@@ -169,7 +166,7 @@ pub(super) fn backend_picker(
                     .child(
                         text(backend.get().display_label())
                             .text_size(px(14.0))
-                            .font_weight(FontWeight::SEMIBOLD)
+                            .font_weight(EMPHASIS)
                             .text_color(skin.label),
                     )
                     .child(icon(icon::CHEVRON_DOWN, 12.0, theme.get().text_muted)),
@@ -258,7 +255,7 @@ pub(super) fn backend_menu_item(
                             .child(
                                 text(title)
                                     .text_size(px(14.0))
-                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .font_weight(EMPHASIS)
                                     .text_color(move || theme.get().text),
                             )
                             .child(
@@ -288,8 +285,6 @@ pub(super) fn backend_menu_item(
     })
 }
 
-/// The backend chooser popover: a full-window scrim with the list at the
-/// toolbar's right edge. It closes on a scrim press or after a pick.
 pub(super) fn backend_menu(
     backend: Signal<Backend>,
     platform_available: Signal<bool>,
@@ -318,7 +313,7 @@ pub(super) fn backend_menu(
                     .px(px(10.0))
                     .py(px(8.0))
                     .text_size(px(14.0))
-                    .font_weight(FontWeight::SEMIBOLD)
+                    .font_weight(EMPHASIS)
                     .text_color(move || theme.get().text_secondary),
             )
             .child(backend_menu_item(
@@ -382,7 +377,7 @@ pub(super) fn mode_button(
         .child(
             text(label)
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(move || {
                     if aggregate.get() == all {
                         theme.get().text
@@ -425,7 +420,7 @@ pub(super) fn aggregate_row(
                     text("全部文件")
                         .flex_1()
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text),
                 )
                 .child(
@@ -526,7 +521,7 @@ pub(super) fn doc_row(
                     text(title)
                         .flex_1()
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text)
                         .truncate(),
                 ),
@@ -638,7 +633,7 @@ pub(super) fn drop_zone(
                 .child(
                     text("拖入字幕，检查字体")
                         .text_size(px(24.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text),
                 )
                 .child(

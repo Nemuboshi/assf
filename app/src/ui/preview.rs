@@ -1,8 +1,4 @@
 //! The inspector's type-preview card: sample text, size and background.
-//!
-//! The card is one narrow widget: it owns the preview signals and the
-//! controls that change them, so the inspector composes it without knowing
-//! how the sample is drawn.
 
 use nsh_core::{element::input, prelude::*};
 
@@ -13,7 +9,6 @@ use super::{
 };
 use crate::core::metadata::FontMetadata;
 
-/// Preview background choice.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum PreviewBg {
     Light,
@@ -31,8 +26,7 @@ impl PreviewBg {
     }
 }
 
-/// The preview card's state. The writable fields are shared with the shell's
-/// detail effects; size and background stay private to this module.
+/// The preview card's state.
 #[derive(Clone, Copy)]
 pub(super) struct PreviewState {
     pub(super) family: Signal<String>,
@@ -60,7 +54,6 @@ impl PreviewState {
     }
 }
 
-/// The sample card: the preview surface and its text/size/background bar.
 pub(super) fn card(preview: PreviewState, theme: Memo<Theme>) -> impl IntoElement {
     view()
         .mx(px(18.0))

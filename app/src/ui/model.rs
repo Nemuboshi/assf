@@ -1,5 +1,4 @@
-//! UI-facing rows: single-document and aggregate views, filters, counts and
-//! the “used in which subtitle” list.
+//! UI-facing rows: single/aggregate views, filters, counts.
 
 use std::{collections::BTreeSet, path::PathBuf};
 
@@ -200,8 +199,7 @@ impl TableRow {
 pub struct TableModel {
     /// Rows after the current filter and search.
     pub rows: Vec<TableRow>,
-    /// Every row before the filter and search; the selection resolves here so
-    /// a search with no hits does not clear the inspector.
+    /// Every row before filter/search (selection resolves here).
     pub all_rows: Vec<TableRow>,
     /// Counts before the current filter and search.
     pub counts: Counts,

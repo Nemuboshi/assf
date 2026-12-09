@@ -1,8 +1,4 @@
-//! P3 packing dialog and result page.
-//!
-//! The panel owns only pack UI state and the actions behind the dialog; the
-//! file work stays in `core::pack`. It is a separate module so the main shell
-//! does not grow another copy of the table/inspector layout.
+//! Packing dialog and result page.
 
 use std::{
     collections::BTreeSet,
@@ -18,7 +14,7 @@ use nsh_core::{
 
 use super::{
     theme::Theme,
-    tokens::{KeyVariant, key_skin, shadow, stroke},
+    tokens::{EMPHASIS, KeyVariant, key_skin, shadow, stroke},
     widgets::{icon, icon_button, keycap},
 };
 use crate::core::{
@@ -32,7 +28,6 @@ use crate::core::{
 };
 use crate::ui::model::LoadedDoc;
 
-/// Which part of the pack flow is shown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum PackStage {
     Setup,
@@ -40,7 +35,6 @@ pub(super) enum PackStage {
     Done,
 }
 
-/// State for the pack dialog.
 #[derive(Clone, Copy)]
 pub(super) struct PackUi {
     open: Signal<bool>,
@@ -88,12 +82,10 @@ impl PackUi {
         }
     }
 
-    /// Whether the dialog is open.
     pub(super) fn is_open(&self) -> bool {
         self.open.get()
     }
 
-    /// Builds the font list from the loaded documents and opens the dialog.
     pub(super) fn open_for(&self, docs: &[LoadedDoc], _backend: &str) {
         let fonts = collect_pack_fonts(docs);
         let selected = fonts
@@ -115,7 +107,6 @@ impl PackUi {
         self.open.set(true);
     }
 
-    /// Closes the dialog.
     pub(super) fn close(&self) {
         self.open.set(false);
         self.stage.set(PackStage::Setup);
@@ -123,7 +114,6 @@ impl PackUi {
         self.error.set(String::new());
     }
 
-    /// The dialog and result page.
     pub(super) fn view(
         &self,
         theme: Memo<Theme>,
@@ -471,7 +461,7 @@ fn pack_header(pack: PackUi, theme: Memo<Theme>) -> impl IntoElement {
                 .child(
                     text("打包字体")
                         .text_size(px(18.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text),
                 )
                 .child(
@@ -550,7 +540,7 @@ fn setup_view(
                 .child(
                     text("字体文件")
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text),
                 )
                 .child(
@@ -593,7 +583,7 @@ fn setup_view(
         .child(
             text("目标")
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(move || theme.get().text_secondary),
         )
         .child(
@@ -629,7 +619,7 @@ fn setup_view(
         .child(
             text("方式")
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(move || theme.get().text_secondary),
         )
         .child(
@@ -797,7 +787,7 @@ fn font_row(font: &PackFont, pack: PackUi, theme: Memo<Theme>) -> impl IntoEleme
                 .child(
                     text(name)
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text),
                 )
                 .child(

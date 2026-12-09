@@ -1,8 +1,4 @@
-//! Inspector view helpers: the right-panel tabs for metadata, character
-//! coverage and engine comparison (§5.2–§5.4).
-//!
-//! Kept separate from the shell (`app.rs`) so each inspector tab is one
-//! declarative builder with its own responsibility.
+//! Inspector view helpers: right-panel tabs for metadata, coverage, engines.
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -11,7 +7,7 @@ use nsh_core::prelude::*;
 
 use super::preview::{PreviewState, card};
 use super::table::status_view;
-use super::tokens::{MONO_FAMILY, stroke};
+use super::tokens::{EMPHASIS, MONO_FAMILY, stroke};
 use super::{model::TableRow, theme::Theme, widgets::icon};
 use crate::core::{
     face::Coverage,
@@ -20,7 +16,6 @@ use crate::core::{
     script::script_line,
 };
 
-/// Which right-inspector tab is shown (§5).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum InspectorTab {
     Meta,
@@ -77,7 +72,7 @@ fn tab_button(
         .child(
             text(item.label())
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(move || {
                     if active() {
                         theme.get().text
@@ -124,7 +119,7 @@ fn meta_group(
         .child(
             text(title)
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(move || theme.get().text_secondary),
         )
         .child(
@@ -308,7 +303,7 @@ pub(super) fn coverage_tab(
                     .child(
                         text(format!("主字体覆盖 {covered} / {requested} 个字符"))
                             .text_size(px(14.0))
-                            .font_weight(FontWeight::SEMIBOLD)
+                            .font_weight(EMPHASIS)
                             .text_color(move || theme.get().text),
                     )
                 .child(
@@ -358,7 +353,7 @@ pub(super) fn coverage_tab(
                             "逐字回退 {fallback_count} 个字面，补 {fallback_chars} 个字"
                         ))
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text_secondary),
                     )
                     .child(
@@ -376,7 +371,7 @@ pub(super) fn coverage_tab(
                     .child(
                         text("主字体缺失字符")
                             .text_size(px(14.0))
-                            .font_weight(FontWeight::SEMIBOLD)
+                            .font_weight(EMPHASIS)
                             .text_color(move || theme.get().text_secondary),
                     )
                     .child(
@@ -414,7 +409,7 @@ pub(super) fn coverage_tab(
                                     .child(
                                         text("仍缺字符")
                                             .text_size(px(14.0))
-                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .font_weight(EMPHASIS)
                                             .text_color(move || theme.get().red),
                                     )
                                     .child(
@@ -437,7 +432,7 @@ pub(super) fn coverage_tab(
                 .child(
                     text("包含字符")
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text_secondary),
                 )
                 .child(
@@ -493,7 +488,7 @@ fn fallback_block(
                 index.saturating_add(1)
             ))
             .text_size(px(14.0))
-            .font_weight(FontWeight::SEMIBOLD)
+            .font_weight(EMPHASIS)
             .text_color(move || theme.get().text_secondary),
         )
         .child(
@@ -521,7 +516,7 @@ pub(super) fn engines_tab(
         .child(
             text("不同查找方式的结果")
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(move || theme.get().text_secondary),
         )
         .child(dynamic(move || {
@@ -583,7 +578,7 @@ fn engine_row(engine: EngineOutcome, current: bool, theme: Memo<Theme>) -> impl 
             view().w(px(140.0)).child(
                 text(label)
                     .text_size(px(14.0))
-                    .font_weight(FontWeight::SEMIBOLD)
+                    .font_weight(EMPHASIS)
                     .text_color(move || theme.get().text_secondary),
             ),
         )
@@ -595,7 +590,7 @@ fn engine_row(engine: EngineOutcome, current: bool, theme: Memo<Theme>) -> impl 
                 .child(
                     text(headline)
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text_secondary)
                         .truncate(),
                 )
@@ -609,7 +604,7 @@ fn engine_row(engine: EngineOutcome, current: bool, theme: Memo<Theme>) -> impl 
             view().w(px(40.0)).items_end().child(
                 text(if current { "当前" } else { "" })
                     .text_size(px(14.0))
-                    .font_weight(FontWeight::SEMIBOLD)
+                    .font_weight(EMPHASIS)
                     .text_color(move || theme.get().accent_text),
             ),
         )
@@ -682,7 +677,7 @@ pub(super) fn inspector_body(
                 .child(
                     text(family)
                         .text_size(px(20.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text)
                         .truncate(),
                 )

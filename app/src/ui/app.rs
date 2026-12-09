@@ -1,5 +1,4 @@
-//! The nsh application shell: state, import/analysis actions and the native
-//! views that render the table, sidebar and inspector.
+//! The nsh application shell: state, import/analysis actions and views.
 
 use std::{
     cell::RefCell,
@@ -35,7 +34,10 @@ use super::{
     preview::PreviewState,
     table::{table_summary, table_view},
     theme::Theme,
-    tokens::{KeyVariant, Layout, os_label, radius, shadow, size as token_size, stroke},
+    tokens::{
+        EMPHASIS, KeyVariant, Layout, SANS_FAMILY, os_label, radius, shadow, size as token_size,
+        stroke,
+    },
     widgets::icon,
 };
 
@@ -292,7 +294,6 @@ impl Ui {
         }));
     }
 
-    /// The responsive layout for the current native window.
     fn layout(&self) -> Layout {
         let size = self.viewport.get();
         Layout::for_window(size.width.0, size.height.0)
@@ -316,6 +317,7 @@ impl Ui {
             .flex_1()
             .flex_col()
             .relative()
+            .font_family(SANS_FAMILY)
             .bg(move || theme.get().background)
             .on_key_down(move |event: &KeyEvent| {
                 if event.key.as_ref() == "Escape" && menu.get() {
@@ -558,7 +560,7 @@ impl Ui {
                     .child(
                         text("文件")
                             .text_size(px(14.0))
-                            .font_weight(FontWeight::SEMIBOLD)
+                            .font_weight(EMPHASIS)
                             .text_color(move || theme.get().text),
                     )
                     .child(
@@ -655,7 +657,7 @@ impl Ui {
                                     .child(
                                         text("筛选")
                                             .text_size(px(14.0))
-                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .font_weight(EMPHASIS)
                                             .text_color(move || theme.get().text_secondary),
                                     )
                                     .child(view().flex_1())
@@ -686,7 +688,7 @@ impl Ui {
                     .child(
                         text("查找设置")
                             .text_size(px(14.0))
-                            .font_weight(FontWeight::SEMIBOLD)
+                            .font_weight(EMPHASIS)
                             .text_color(move || theme.get().text),
                     )
                     .child(
@@ -709,7 +711,7 @@ impl Ui {
                         view().on_press(move || ui.rebuild_index()).child(
                             text("重新建立字体索引")
                                 .text_size(px(14.0))
-                                .font_weight(FontWeight::SEMIBOLD)
+                                .font_weight(EMPHASIS)
                                 .text_color(move || theme.get().accent_text),
                         ),
                     ),

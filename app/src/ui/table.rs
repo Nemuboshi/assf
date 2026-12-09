@@ -1,13 +1,10 @@
 //! Main table rendering: summary, header, rows and the compact empty card.
-//!
-//! Split from the shell so the row layout and the inspector can evolve
-//! without growing the shell module.
 
 use nsh_core::prelude::*;
 
 use super::{
     theme::Theme,
-    tokens::{Layout, MONO_FAMILY, size as token_size, stroke},
+    tokens::{EMPHASIS, Layout, MONO_FAMILY, size as token_size, stroke},
     widgets::icon,
 };
 use crate::core::font::LookupStatus;
@@ -31,7 +28,7 @@ pub(super) fn table_summary(theme: Memo<Theme>, aggregate: Signal<bool>) -> impl
                 }
             })
             .text_size(px(14.0))
-            .font_weight(FontWeight::SEMIBOLD)
+            .font_weight(EMPHASIS)
             .text_color(move || theme.get().text),
         )
 }
@@ -74,7 +71,7 @@ fn table_header(aggregate: Signal<bool>, theme: Memo<Theme>, layout: Layout) -> 
             view().w(px(single.name)).child(
                 text("字体")
                     .text_size(px(14.0))
-                    .font_weight(FontWeight::SEMIBOLD)
+                    .font_weight(EMPHASIS)
                     .text_color(move || theme.get().text_secondary),
             ),
         )
@@ -82,7 +79,7 @@ fn table_header(aggregate: Signal<bool>, theme: Memo<Theme>, layout: Layout) -> 
             view().w(px(single.status)).child(
                 text("检查结果")
                     .text_size(px(14.0))
-                    .font_weight(FontWeight::SEMIBOLD)
+                    .font_weight(EMPHASIS)
                     .text_color(move || theme.get().text_secondary),
             ),
         )
@@ -90,7 +87,7 @@ fn table_header(aggregate: Signal<bool>, theme: Memo<Theme>, layout: Layout) -> 
             view().flex_1().child(
                 text("字体文件")
                     .text_size(px(14.0))
-                    .font_weight(FontWeight::SEMIBOLD)
+                    .font_weight(EMPHASIS)
                     .text_color(move || theme.get().text_secondary),
             ),
         )
@@ -101,7 +98,7 @@ fn table_header(aggregate: Signal<bool>, theme: Memo<Theme>, layout: Layout) -> 
                     view().w(px(columns.used)).child(
                         text("用于")
                             .text_size(px(14.0))
-                            .font_weight(FontWeight::SEMIBOLD)
+                            .font_weight(EMPHASIS)
                             .text_color(move || theme.get().text_secondary),
                     )
                 },
@@ -167,7 +164,7 @@ fn table_row(
                 .child(
                     text(row.family)
                         .text_size(px(14.0))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .font_weight(EMPHASIS)
                         .text_color(move || theme.get().text)
                         .truncate(),
                 )
@@ -283,7 +280,7 @@ pub(super) fn status_view(status: LookupStatus, theme: Memo<Theme>) -> impl Into
         .child(
             text(status.label())
                 .text_size(px(14.0))
-                .font_weight(FontWeight::SEMIBOLD)
+                .font_weight(EMPHASIS)
                 .text_color(color),
         )
 }

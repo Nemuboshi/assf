@@ -1,15 +1,18 @@
-//! Design tokens measured from `design/preview.html` and mirrored by
-//! `src/ui/theme.ts`.
-//!
-//! The numbers here are the design contract, not preferences: change them only
-//! together with a fresh `app/tests/visual/contract/tokens.json`, which
-//! `tests/visual_contract.rs` checks. Views compose these tokens instead of
-//! writing their own colors, gaps, radii or shadows.
+//! Design tokens from `design/preview.html`/`src/ui/theme.ts`; change only with
+//! a fresh `contract/tokens.json` (checked by `tests/visual_contract.rs`).
 
-use nsh_core::prelude::{BoxShadow, Points, Rgba, rgb, rgba};
+use nsh_core::prelude::{BoxShadow, FontWeight, Points, Rgba, rgb, rgba};
 
-/// The typography floor: no UI copy below this size (preview §7.1).
+/// The typography floor: no UI copy below this size.
 pub const MIN_FONT: f32 = 14.0;
+
+/// The UI stack from `design/preview.html`; the platform picks its first
+/// installed family and fills missing glyphs from the rest.
+pub const SANS_FAMILY: &str = "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif";
+
+/// UI emphasis is Medium: Windows CJK faces have no Semibold, so 600 jumps
+/// to Bold and closes the counters at 14 px.
+pub const EMPHASIS: FontWeight = FontWeight::MEDIUM;
 
 /// The monospace stack for paths, as `design/preview.html` declares it; the
 /// platform picks the first installed face and fills missing glyphs from its
@@ -78,7 +81,7 @@ pub mod size {
     pub const SWITCH_H: f32 = 76.0;
 }
 
-/// Corner radii (preview §7.3 / `theme.ts` `radius`).
+/// Corner radii.
 pub mod radius {
     /// Keycap.
     pub const KEY: f32 = 10.0;
@@ -96,7 +99,7 @@ pub mod radius {
     pub const PILL: f32 = 999.0;
 }
 
-/// Border widths (preview §7.3).
+/// Border widths.
 pub mod stroke {
     /// Hairline separators.
     pub const HAIRLINE: f32 = 1.0;
@@ -285,7 +288,7 @@ pub struct Columns {
     pub used: f32,
 }
 
-/// The responsive layout resolved from the window size (preview §8).
+/// The responsive layout resolved from the window size.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Layout {
     /// Sidebar width; zero hides it.

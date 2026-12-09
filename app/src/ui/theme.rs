@@ -1,5 +1,4 @@
-//! The application palette: paper panels, ink outlines, blue keycaps and
-//! status colors, with a dark counterpart.
+//! The application palette, with a dark counterpart.
 
 use nsh_core::prelude::{Rgba, rgb};
 
